@@ -1,0 +1,26 @@
+{
+  "updated_at": "2026-12-01 20:00:00 CST",
+  "proxy_note": "宽基指数ETF每日净申购额代理口径（亿元）+ 上证指数收盘与涨跌幅",
+  "daily": [
+    { "date": "2026-11-03", "flow": 858.85, "ssec": 3608.10, "pct": -0.82, "note": "11月初下跌日大规模逆势抄底，宽基单日吸金858.85亿元。", "url": "http://stock.stockstar.com/RB2026110400007054.shtml" },
+    { "date": "2026-11-04", "flow": 503.40, "ssec": 3686.17, "pct": 2.16, "note": "沪指放量大涨2.16%，宽基ETF延续503.40亿元强势净流入。", "url": "http://stock.stockstar.com/RB2026110500006857.shtml" },
+    { "date": "2026-11-05", "flow": 104.08, "ssec": 3689.91, "pct": 0.10, "note": "指数高位震荡整理，宽基ETF保持百亿级温和净流入。", "url": "https://cj.sina.cn/articles/view/1850649324/6e4eaaec02002mq3i" },
+    { "date": "2026-11-06", "flow": 60.61, "ssec": 3649.18, "pct": -1.10, "note": "沪指回调1.10%，宽基ETF小幅净流入60.61亿元承接。", "url": "https://feng.ifeng.com/c/8xqhtVGAD5n" },
+    { "date": "2026-11-09", "flow": 5.06, "ssec": 3660.79, "pct": 0.32, "note": "市场情绪趋于观望，宽基ETF净流向基本走平。", "url": "https://feng.ifeng.com/c/8xvhNgGBbuX" },
+    { "date": "2026-11-10", "flow": -41.12, "ssec": 3663.72, "pct": 0.08, "note": "宽基ETF转为小幅净流出41.12亿元，护盘节奏暂缓。", "url": "https://feng.ifeng.com/c/8xxGFR994e4" },
+    { "date": "2026-11-11", "flow": -29.65, "ssec": 3680.64, "pct": 0.46, "note": "指数小涨0.46%，宽基ETF连续第2日微幅净流出。", "url": "https://feng.ifeng.com/c/8xyw6YAkkX0" },
+    { "date": "2026-11-12", "flow": -228.42, "ssec": 3655.83, "pct": -0.67, "note": "11月单日最大净流出（-228.42亿元），市场进入阶段调整。", "url": "https://feng.ifeng.com/c/8y0af13P0n4" },
+    { "date": "2026-11-13", "flow": -132.78, "ssec": 3634.35, "pct": -0.59, "note": "连续第4个交易日净流出，上半月资金节奏偏弱。", "url": "https://feng.ifeng.com/c/8y2IvXftNm3" },
+    { "date": "2026-11-16", "flow": 176.83, "ssec": 3602.57, "pct": -0.87, "note": "下半月首个交易日沪指逼近3600点，宽基ETF重启逆势托底。", "url": "https://feng.ifeng.com/c/8y7Fyv6qU5b" },
+    { "date": "2026-11-17", "flow": 191.53, "ssec": 3584.58, "pct": -0.50, "note": "沪指失守3600点整数关口，宽基ETF连续逆势净流入191.53亿元。", "url": "https://feng.ifeng.com/c/8y8ubWG9cCu" },
+    { "date": "2026-11-18", "flow": 125.31, "ssec": 3587.83, "pct": 0.09, "note": "指数缩量微涨，宽基ETF保持百亿级连续净申购。", "url": "https://feng.ifeng.com/c/8yAXRKnvbl0" },
+    { "date": "2026-11-19", "flow": 478.37, "ssec": 3577.62, "pct": -0.28, "note": "护盘强度显著跃升，单日宽基净流入放大至478.37亿元。", "url": "https://feng.ifeng.com/c/8yCDPTgbVqy" },
+    { "date": "2026-11-20", "flow": 923.63, "ssec": 3533.79, "pct": -1.22, "note": "全月单日净流入峰值（923.63亿元），下跌日触发极强逆势托底。", "url": "https://feng.ifeng.com/c/8yDuFfBVCtl" },
+    { "date": "2026-11-23", "flow": 174.34, "ssec": 3538.95, "pct": 0.15, "note": "宽基ETF延续放量承接，A股三大指数止跌企稳。", "url": "https://feng.ifeng.com/c/8yIuGdTeWUu" },
+    { "date": "2026-11-24", "flow": -116.67, "ssec": 3548.37, "pct": 0.27, "note": "高开回落震荡日，华泰柏瑞沪深300等宽基出现短暂净赎回。", "url": "https://feng.ifeng.com/c/8yKaQHDuOVB" },
+    { "date": "2026-11-25", "flow": 467.07, "ssec": 3476.47, "pct": -2.03, "note": "沪指急跌2.03%跌破3500点，国家队宽基单日逆势净流入467.07亿元。", "url": "https://feng.ifeng.com/c/8yMERSq2xXy" },
+    { "date": "2026-11-26", "flow": 108.39, "ssec": 3476.88, "pct": 0.01, "note": "三市成交缩量至近期低点（1.33万亿），宽基维持百亿承接。", "url": "https://feng.ifeng.com/c/8yNvF9b0L61" },
+    { "date": "2026-11-27", "flow": 423.44, "ssec": 3606.49, "pct": 3.73, "note": "国常会强调加力发挥“国家队”稳市作用，汇金重仓12只ETF占比达93.11%。", "url": "https://m.sohu.com/a/1107451054_115377" },
+    { "date": "2026-11-30", "flow": -155.97, "ssec": 3674.49, "pct": 1.89, "note": "两市放量至2.35万亿、沪指连涨两日后，宽基ETF顺势小幅净流出155.97亿元。", "url": "https://stock.stockstar.com/RB2026120100003779.shtml" }
+  ]
+}
