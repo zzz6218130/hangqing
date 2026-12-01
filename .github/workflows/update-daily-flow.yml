@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-daily-flow
+  cancel-in-progress: false
+
 jobs:
   update-etf-flow:
     runs-on: ubuntu-latest
@@ -34,9 +38,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/daily_flows.json
+          if [ -f data/etf_shares_cache.json ]; then
+            git add data/etf_shares_cache.json
+          fi
           if git diff --staged --quiet; then
             echo "今日暂无新数据变更，跳过提交。"
           else
             git commit -m "chore(data): 自动更新每日宽基ETF资金流向 ($(date -u +'%Y-%m-%d'))"
+            git pull --rebase
             git push
           fi
