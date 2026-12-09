@@ -511,6 +511,8 @@ def fetch_sector_flows(trade_date: str) -> dict | None:
         "industry_today": _split_top(industry_today, 12),
         "industry_5d": _split_top(industry_5d, 12),
         "concept_today": _split_top(concept_today, 12),
+        "_raw_industry_today": industry_today,
+        "_raw_industry_5d": industry_5d,
     }
 
 
@@ -635,6 +637,274 @@ def fetch_limit_up_ladder_for_date(date_str: str) -> dict | None:
     }
 
 
+def _match_industry_row(name: str, lookup: dict[str, dict]) -> dict | None:
+    """精确或模糊匹配东方财富行业名与同花顺行业名。"""
+    if not name:
+        return None
+    if name in lookup:
+        return lookup[name]
+    clean = re.sub(r"[ⅠⅡⅢIV0-9]+$", "", name).strip()
+    if clean in lookup:
+        return lookup[clean]
+    for k, v in lookup.items():
+        if clean and (clean in k or k in clean):
+            return v
+    return None
+
+
+def compute_market_intelligence(
+    trade_date: str,
+    industry_today_all: list[dict],
+    industry_5d_all: list[dict],
+    ladder_history: dict[str, dict],
+) -> dict:
+    """
+    交叉计算：
+    1) 短线情绪周期温度计（0-100）+ 连板晋级率
+    2) 当前最强题材共识榜（涨停家数 × 连板高度 × 当日资金 × 5日持续性）
+    3) 未来潜伏方向雷达（暗流潜伏 / 分歧吸筹 / 新题材萌芽）
+    """
+    dates = sorted(ladder_history.keys())
+    today_ladder = ladder_history.get(trade_date) or (ladder_history.get(dates[-1]) if dates else None)
+    prev_ladder = None
+    if today_ladder and len(dates) >= 2:
+        idx = dates.index(today_ladder["date"]) if today_ladder["date"] in dates else len(dates) - 1
+        if idx > 0:
+            prev_ladder = ladder_history.get(dates[idx - 1])
+
+    # --- 1. 短线情绪温度计 & 连板晋级率 ---
+    emotion = {
+        "date": today_ladder["date"] if today_ladder else trade_date,
+        "score": 50,
+        "stage": "震荡分化",
+        "tone": "amber",
+        "advice": "聚焦主线前排核心，控制追高节奏",
+        "promotion_rates": [],
+    }
+
+    if today_ladder:
+        sm = today_ladder.get("summary", {})
+        zt = sm.get("zt_count", 0)
+        lb = sm.get("lianban_count", 0)
+        mb = sm.get("max_boards", 0)
+        zbr = sm.get("zb_rate", 30.0)
+        dt = sm.get("dt_count", 0)
+
+        # 0-100 综合情绪分
+        raw_score = (
+            min(zt / 90.0, 1.2) * 32
+            + min(lb / 18.0, 1.2) * 20
+            + min(mb / 6.0, 1.2) * 18
+            + max(0.0, (45.0 - zbr) / 45.0) * 18
+            + max(0.0, (25.0 - dt) / 25.0) * 12
+        )
+        score = int(max(5, min(98, round(raw_score))))
+
+        if score >= 78:
+            stage, tone, advice = "情绪高潮", "red", "赚钱效应极强但防次日分化，持筹为主、忌盲目接力后排"
+        elif score >= 60:
+            stage, tone, advice = "主升发酵", "red", "主线共识明确，适合围绕最强题材前排与核心中军积极做多"
+        elif score >= 44:
+            stage, tone, advice = "分歧轮动", "amber", "题材快速轮动，重潜伏低吸与高切低，精选分歧转一致核心"
+        elif score >= 28:
+            stage, tone, advice = "退潮防守", "emerald", "炸板或跌停偏多，收缩仓位、回避中高位杂毛，等待新周期"
+        else:
+            stage, tone, advice = "冰点试错", "emerald", "情绪极度低迷，轻仓观察新题材首板试错与国家队托底信号"
+
+        # 计算连板晋级率（对比前一交易日各板数）
+        promo_list = []
+        if prev_ladder:
+            prev_by_b = {t["boards"]: t["count"] for t in prev_ladder.get("tiers", [])}
+            cur_by_b = {t["boards"]: t["count"] for t in today_ladder.get("tiers", [])}
+            for b_from, label in [(1, "1进2"), (2, "2进3"), (3, "3进4")]:
+                denom = prev_by_b.get(b_from, 0)
+                numer = cur_by_b.get(b_from + 1, 0)
+                if denom > 0:
+                    rate = round(min(100.0, numer / denom * 100.0), 1)
+                    promo_list.append({"label": label, "numer": numer, "denom": denom, "rate": rate})
+            # 高标晋级 (4板及以上)
+            high_denom = sum(cnt for b, cnt in prev_by_b.items() if b >= 4)
+            high_numer = sum(cnt for b, cnt in cur_by_b.items() if b >= 5)
+            if high_denom > 0:
+                promo_list.append({
+                    "label": "4进5+",
+                    "numer": high_numer,
+                    "denom": high_denom,
+                    "rate": round(min(100.0, high_numer / high_denom * 100.0), 1),
+                })
+
+        emotion.update({
+            "score": score,
+            "stage": stage,
+            "tone": tone,
+            "advice": advice,
+            "promotion_rates": promo_list,
+        })
+
+    # --- 2. 当前最强题材共识榜 (Top 6) ---
+    ind_today_map = {x["name"]: x for x in industry_today_all}
+    ind_5d_map = {x["name"]: x for x in industry_5d_all}
+
+    # 从涨停池按行业聚合
+    zt_by_ind: dict[str, list[dict]] = {}
+    if today_ladder:
+        for t in today_ladder.get("tiers", []):
+            for s in t.get("stocks", []):
+                zt_by_ind.setdefault(s["industry"], []).append(s)
+
+    prev_zt_counts: dict[str, int] = {}
+    if prev_ladder:
+        for t in prev_ladder.get("tiers", []):
+            for s in t.get("stocks", []):
+                prev_zt_counts[s["industry"]] = prev_zt_counts.get(s["industry"], 0) + 1
+
+    # 合并所有候选行业名
+    candidate_names = set(zt_by_ind.keys()) | {x["name"] for x in sorted(industry_today_all, key=lambda r: r["net"], reverse=True)[:15]}
+    theme_scores: list[dict] = []
+
+    for name in candidate_names:
+        if not name or name == "其他":
+            continue
+        stocks = zt_by_ind.get(name, [])
+        zt_cnt = len(stocks)
+        lb_cnt = sum(1 for s in stocks if s["boards"] >= 2)
+        max_b = max((s["boards"] for s in stocks), default=0)
+        stocks_sorted = sorted(stocks, key=lambda s: (-s["boards"], -s["seal_yi"]))
+        leader_stock = stocks_sorted[0]["name"] if stocks_sorted else ""
+
+        t_row = _match_industry_row(name, ind_today_map)
+        d5_row = _match_industry_row(name, ind_5d_map)
+
+        net_today = t_row["net"] if t_row else 0.0
+        pct_today = t_row["pct"] if t_row else 0.0
+        net_5d = d5_row["net"] if d5_row else 0.0
+        pct_5d = d5_row["pct"] if d5_row else 0.0
+        if not leader_stock and t_row and t_row.get("leader"):
+            leader_stock = t_row["leader"]
+
+        # 过滤既无涨停又无资金净流入的行业
+        if zt_cnt == 0 and net_today <= 2.0:
+            continue
+
+        # 四维共振评分 (0-100)
+        s_zt = min(zt_cnt * 7.5, 34.0)
+        s_lb = min(lb_cnt * 7.0 + max(0, max_b - 1) * 5.0, 26.0)
+        s_flow_today = max(-8.0, min(net_today * 1.4, 24.0))
+        s_flow_5d = max(-4.0, min(net_5d * 0.6, 16.0))
+        score = int(max(10, min(99, round(s_zt + s_lb + s_flow_today + s_flow_5d))))
+
+        if max_b >= 3 and zt_cnt >= 3 and net_today >= 0:
+            stage = "主升领涨"
+        elif zt_cnt >= 3 and (net_today > 0 or net_5d > 0):
+            stage = "强势发酵"
+        elif net_today >= 8 and pct_today <= 0.5:
+            stage = "分歧吸筹"
+        elif zt_cnt >= 2 and prev_zt_counts.get(name, 0) <= 1:
+            stage = "首日启动"
+        elif max_b >= 2:
+            stage = "梯队活跃"
+        else:
+            stage = "资金异动"
+
+        reasons = []
+        if zt_cnt > 0:
+            reasons.append(f"涨停{zt_cnt}家" + (f"(最高{max_b}板)" if max_b >= 2 else ""))
+        if net_today > 0:
+            reasons.append(f"当日净流入+{net_today:.1f}亿")
+        elif net_today < -5:
+            reasons.append(f"当日资金分歧{net_today:.1f}亿")
+        if net_5d > 2:
+            reasons.append(f"5日持续吸金+{net_5d:.1f}亿")
+
+        theme_scores.append({
+            "name": name,
+            "score": score,
+            "stage": stage,
+            "zt_count": zt_cnt,
+            "lianban_count": lb_cnt,
+            "max_boards": max_b,
+            "leader": leader_stock or "--",
+            "net_today": round(net_today, 2),
+            "pct_today": round(pct_today, 2),
+            "net_5d": round(net_5d, 2),
+            "pct_5d": round(pct_5d, 2),
+            "reason": " · ".join(reasons) or "资金与涨停共振活跃",
+        })
+
+    theme_scores.sort(key=lambda x: (-x["score"], -x["zt_count"], -x["net_today"]))
+    strongest_themes = theme_scores[:6]
+
+    # --- 3. 未来潜伏方向雷达 (3 大模型) ---
+    # 3a) 暗流潜伏：5日主力净流入 > 0 且 5日涨幅温和 (-4% ~ +4%)，尚未全面高潮
+    stealth_inflow = []
+    for row in industry_5d_all:
+        if row["net"] > 0.5 and -4.0 <= row["pct"] <= 4.5:
+            t_row = ind_today_map.get(row["name"], {})
+            zt_c = len(zt_by_ind.get(row["name"], []))
+            if zt_c <= 2:
+                stealth_inflow.append({
+                    "name": row["name"],
+                    "net_5d": round(row["net"], 2),
+                    "pct_5d": round(row["pct"], 2),
+                    "net_today": round(t_row.get("net", 0.0), 2),
+                    "pct_today": round(t_row.get("pct", 0.0), 2),
+                    "leader": t_row.get("leader", "--"),
+                    "signal": f"5日净流入 +{row['net']:.2f}亿，但5日仅涨 {row['pct']:+.2f}%，资金先于价格潜伏",
+                })
+    stealth_inflow.sort(key=lambda x: -x["net_5d"])
+    stealth_inflow = stealth_inflow[:6]
+
+    # 3b) 分歧吸筹：当日指数回调或横盘 (pct <= +0.5%) 但主力资金大幅净流入 (net >= 1.5亿)
+    divergence_buy = []
+    for row in industry_today_all:
+        if row["net"] >= 1.0 and row["pct"] <= 0.6:
+            d5 = ind_5d_map.get(row["name"], {})
+            divergence_buy.append({
+                "name": row["name"],
+                "net_today": round(row["net"], 2),
+                "pct_today": round(row["pct"], 2),
+                "net_5d": round(d5.get("net", 0.0), 2),
+                "pct_5d": round(d5.get("pct", 0.0), 2),
+                "leader": row.get("leader", "--"),
+                "signal": f"指数 {row['pct']:+.2f}% 震荡洗盘，主力逆势吸筹 +{row['net']:.2f}亿",
+            })
+    divergence_buy.sort(key=lambda x: -x["net_today"])
+    divergence_buy = divergence_buy[:6]
+
+    # 3c) 新题材萌芽：昨日涨停 <= 1 家，今日突然冒出 >= 2 家涨停（首板/低位试盘）
+    new_sprout = []
+    for name, stocks in zt_by_ind.items():
+        if not name or name == "其他":
+            continue
+        cur_c = len(stocks)
+        prev_c = prev_zt_counts.get(name, 0)
+        if cur_c >= 2 and prev_c <= 1:
+            t_row = _match_industry_row(name, ind_today_map) or {}
+            stocks_sorted = sorted(stocks, key=lambda s: (-s["boards"], -s["seal_yi"]))
+            new_sprout.append({
+                "name": name,
+                "zt_today": cur_c,
+                "zt_prev": prev_c,
+                "net_today": round(t_row.get("net", 0.0), 2),
+                "pct_today": round(t_row.get("pct", 0.0), 2),
+                "leader": stocks_sorted[0]["name"] if stocks_sorted else "--",
+                "signal": f"昨日涨停 {prev_c} 家 → 今日突增至 {cur_c} 家（领涨 {stocks_sorted[0]['name']}），新题材试盘异动",
+            })
+    new_sprout.sort(key=lambda x: (-x["zt_today"], -x["net_today"]))
+    new_sprout = new_sprout[:6]
+
+    return {
+        "emotion": emotion,
+        "strongest_themes": strongest_themes,
+        "future_radar": {
+            "date": trade_date,
+            "stealth_inflow": stealth_inflow,
+            "divergence_buy": divergence_buy,
+            "new_sprout": new_sprout,
+        },
+    }
+
+
 def _extract_etf_count(note: str) -> int:
     m = re.search(r"核心\s*(\d+)\s*只", note or "")
     return int(m.group(1)) if m else 0
@@ -681,7 +951,7 @@ def main() -> int:
     else:
         print(f"[INFO] 当日({trade_date})交易所份额尚未完整披露（命中 {ok_count}/{len(CORE_BROAD_ETFS)} 只），宽基日度台账保持不变。")
 
-    # 2. 更新综合复盘数据 data/market_review.json（宽基明细 + 每日板块资金 + 每日连板梯队）
+    # 2. 更新综合复盘数据 data/market_review.json
     review = _load_json(REVIEW_FILE)
     review["updated_at"] = now_cst().strftime("%Y-%m-%d %H:%M:%S CST")
     review["latest_trade_date"] = trade_date
@@ -715,28 +985,44 @@ def main() -> int:
     review["etf_breakdown"] = etf_section
 
     # 2b. 每日板块资金流向（同花顺）
-    sector_flow = fetch_sector_flows(trade_date)
-    if sector_flow:
-        review["sector_flow"] = sector_flow
+    sector_flow_full = fetch_sector_flows(trade_date)
+    ind_today_all: list[dict] = []
+    ind_5d_all: list[dict] = []
+    if sector_flow_full:
+        ind_today_all = sector_flow_full.pop("_raw_industry_today", [])
+        ind_5d_all = sector_flow_full.pop("_raw_industry_5d", [])
+        review["sector_flow"] = sector_flow_full
 
     # 2c. 每日连板梯队（保留最近 MAX_LADDER_HISTORY 个交易日）
     ladder_history: dict[str, dict] = review.get("limit_up_history", {})
     target_dates = recent_dates[-MAX_LADDER_HISTORY:]
     for d in target_dates:
-        # 最新交易日总是刷新（收盘后数据可能更新），历史日期缺失时自动补全
         if d == trade_date or d not in ladder_history:
             ladder = fetch_limit_up_ladder_for_date(d)
             if ladder:
                 ladder_history[d] = ladder
 
-    # 仅保留最近 MAX_LADDER_HISTORY 天
     kept_dates = sorted(ladder_history.keys())[-MAX_LADDER_HISTORY:]
     review["limit_up_history"] = {d: ladder_history[d] for d in kept_dates}
     if kept_dates:
         review["limit_up_latest_date"] = kept_dates[-1]
 
+    # 2d. 交叉生成：短线情绪温度计 + 最强题材共识榜 + 未来潜伏方向雷达
+    intel = compute_market_intelligence(
+        trade_date=trade_date,
+        industry_today_all=ind_today_all,
+        industry_5d_all=ind_5d_all,
+        ladder_history=review["limit_up_history"],
+    )
+    review["emotion"] = intel["emotion"]
+    review["strongest_themes"] = intel["strongest_themes"]
+    review["future_radar"] = intel["future_radar"]
+
     REVIEW_FILE.write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"[OK] 已更新 {REVIEW_FILE.name}（最新交易日 {trade_date}，连板梯队共保留 {len(kept_dates)} 日）")
+    print(
+        f"[OK] 已更新 {REVIEW_FILE.name}（情绪 {intel['emotion']['score']}分/{intel['emotion']['stage']}, "
+        f"最强题材 {len(intel['strongest_themes'])} 个, 潜伏信号 {len(intel['future_radar']['stealth_inflow'])}+{len(intel['future_radar']['divergence_buy'])}+{len(intel['future_radar']['new_sprout'])} 个）"
+    )
     return 0
 
 
