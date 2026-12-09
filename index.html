@@ -89,10 +89,17 @@
 
       <!-- Controls -->
       <div class="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-2">
-        <div class="inline-flex rounded-lg bg-slate-100 p-0.5 sm:p-1 text-[11px] sm:text-xs font-medium" role="group" aria-label="时间周期">
-          <button id="btn-range-5" type="button" class="range-btn rounded-md px-2 sm:px-2.5 py-1 sm:py-1.5 text-slate-600 transition hover:text-slate-900" data-range="5">近5日</button>
-          <button id="btn-range-10" type="button" class="range-btn rounded-md px-2 sm:px-2.5 py-1 sm:py-1.5 text-slate-600 transition hover:text-slate-900" data-range="10">近10日</button>
-          <button id="btn-range-20" type="button" class="range-btn rounded-md bg-white px-2 sm:px-2.5 py-1 sm:py-1.5 text-slate-900 shadow-sm transition" data-range="20">近20日</button>
+        <!-- Dual-Track Mode Switcher (短线 / 中长线 / 全部) -->
+        <div class="inline-flex rounded-lg bg-slate-100 p-0.5 sm:p-1 text-[11px] sm:text-xs font-medium" role="group" aria-label="投资视角切换">
+          <button type="button" class="track-btn rounded-md bg-white px-2 sm:px-2.5 py-1 sm:py-1.5 text-slate-900 shadow-sm transition" data-track-mode="all">全部</button>
+          <button type="button" class="track-btn rounded-md px-2 sm:px-2.5 py-1 sm:py-1.5 text-slate-600 transition hover:text-slate-900" data-track-mode="short">⚡短线</button>
+          <button type="button" class="track-btn rounded-md px-2 sm:px-2.5 py-1 sm:py-1.5 text-slate-600 transition hover:text-slate-900" data-track-mode="long">🛡️中长线</button>
+        </div>
+
+        <div class="hidden md:inline-flex rounded-lg bg-slate-100 p-1 text-xs font-medium" role="group" aria-label="时间周期">
+          <button id="btn-range-5" type="button" class="range-btn rounded-md px-2 py-1 text-slate-600 transition hover:text-slate-900" data-range="5">5日</button>
+          <button id="btn-range-10" type="button" class="range-btn rounded-md px-2 py-1 text-slate-600 transition hover:text-slate-900" data-range="10">10日</button>
+          <button id="btn-range-20" type="button" class="range-btn rounded-md bg-white px-2 py-1 text-slate-900 shadow-sm transition" data-range="20">20日</button>
         </div>
 
         <div class="flex items-center gap-1.5">
@@ -103,7 +110,7 @@
 
           <button id="btn-export-csv" type="button" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-medium text-slate-700 transition hover:bg-slate-50" title="导出CSV">
             <i data-lucide="download" class="h-3.5 w-3.5"></i>
-            <span class="hidden sm:inline">导出CSV</span>
+            <span class="hidden sm:inline">CSV</span>
           </button>
         </div>
       </div>
@@ -112,20 +119,112 @@
     <!-- Quick Section Navigation Bar -->
     <nav class="border-t border-slate-100 bg-slate-50/80" aria-label="页面模块导航">
       <div class="no-scrollbar mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-3 py-1.5 text-xs font-medium text-slate-600 sm:px-6">
+        <a href="#sec-themes" class="whitespace-nowrap rounded-md px-2.5 py-1 font-semibold text-red-700 bg-red-50/90 transition hover:bg-red-100/70">🔥 最强主线</a>
+        <a href="#sec-radar" class="whitespace-nowrap rounded-md px-2.5 py-1 font-semibold text-amber-800 bg-amber-50/90 transition hover:bg-amber-100/70">🎯 未来潜伏雷达</a>
+        <a href="#sec-ladder" class="whitespace-nowrap rounded-md px-2.5 py-1 transition hover:bg-white hover:text-slate-900">连板梯队</a>
+        <a href="#sec-sectors" class="whitespace-nowrap rounded-md px-2.5 py-1 transition hover:bg-white hover:text-slate-900">每日板块资金</a>
         <a href="#sec-daily" class="whitespace-nowrap rounded-md px-2.5 py-1 transition hover:bg-white hover:text-slate-900">国家队日度</a>
-        <a href="#sec-ladder" class="whitespace-nowrap rounded-md px-2.5 py-1 font-semibold text-red-700 bg-red-50/80 transition hover:bg-red-100/70">🔥 每日连板梯队</a>
-        <a href="#sec-sectors" class="whitespace-nowrap rounded-md px-2.5 py-1 font-semibold text-indigo-700 bg-indigo-50/80 transition hover:bg-indigo-100/70">📊 每日板块资金</a>
-        <a href="#sec-6m" class="whitespace-nowrap rounded-md px-2.5 py-1 transition hover:bg-white hover:text-slate-900">近6月溯源</a>
-        <a href="#sec-stats" class="whitespace-nowrap rounded-md px-2.5 py-1 transition hover:bg-white hover:text-slate-900">多维统计</a>
-        <a href="#sec-ledger" class="whitespace-nowrap rounded-md px-2.5 py-1 transition hover:bg-white hover:text-slate-900">宽基拆解与台账</a>
+        <a href="#sec-6m" class="whitespace-nowrap rounded-md px-2.5 py-1 transition hover:bg-white hover:text-slate-900">6月溯源</a>
+        <a href="#sec-ledger" class="whitespace-nowrap rounded-md px-2.5 py-1 transition hover:bg-white hover:text-slate-900">宽基与台账</a>
       </div>
     </nav>
   </header>
 
   <main class="mx-auto max-w-7xl space-y-5 sm:space-y-6 px-3 py-4 sm:px-6 sm:py-6">
 
-    <!-- KPI Summary Strip (2x2 on mobile, 4-col on desktop) -->
-    <section id="sec-daily" class="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4 scroll-mt-32">
+    <!-- 3-SECOND REVIEW OVERVIEW STRIP (Always Visible) -->
+    <section id="sec-overview" data-track="both" class="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4 scroll-mt-32">
+      <!-- Overview 1: 短线情绪温度计 -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 shadow-sm">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[11px] sm:text-xs font-medium text-slate-500">短线情绪温度</span>
+          <span id="ov-emo-stage" class="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold text-amber-700">--</span>
+        </div>
+        <div class="mt-1.5 flex items-baseline gap-2">
+          <span id="ov-emo-score" class="tabular-nums text-xl sm:text-2xl font-bold text-slate-900">--</span>
+          <span class="text-[11px] text-slate-400">/ 100</span>
+        </div>
+        <p id="ov-emo-advice" class="mt-1 line-clamp-2 text-[11px] leading-snug text-slate-500">正在同步最新情绪周期…</p>
+      </div>
+
+      <!-- Overview 2: 今日最强主线 Top 1 -->
+      <a href="#sec-themes" class="block rounded-2xl border border-red-200 bg-gradient-to-br from-red-50/75 to-white p-3 sm:p-4 shadow-sm transition hover:border-red-300">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[11px] sm:text-xs font-semibold text-red-800">今日最强主线</span>
+          <span id="ov-theme-score" class="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white">--分</span>
+        </div>
+        <div id="ov-theme-name" class="truncate mt-1.5 text-lg sm:text-2xl font-bold text-slate-900">--</div>
+        <p id="ov-theme-sub" class="mt-1 truncate text-[11px] text-slate-600">点击查看前6强共识榜 ↓</p>
+      </a>
+
+      <!-- Overview 3: 未来潜伏方向 Top 1 -->
+      <a href="#sec-radar" class="block rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50/75 to-white p-3 sm:p-4 shadow-sm transition hover:border-amber-300">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[11px] sm:text-xs font-semibold text-amber-900">未来潜伏雷达</span>
+          <span id="ov-radar-tag" class="rounded bg-amber-600 px-1.5 py-0.5 text-[10px] font-bold text-white">暗流吸筹</span>
+        </div>
+        <div id="ov-radar-name" class="truncate mt-1.5 text-lg sm:text-2xl font-bold text-slate-900">--</div>
+        <p id="ov-radar-sub" class="mt-1 truncate text-[11px] text-slate-600">资金先于价格潜伏 ↓</p>
+      </a>
+
+      <!-- Overview 4: 大盘锚点 & 国家队态度 -->
+      <a href="#sec-daily" class="block rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 shadow-sm transition hover:border-slate-300">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[11px] sm:text-xs font-medium text-slate-500">大盘锚 / 国家队</span>
+          <span id="ov-nt-signal" class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold text-slate-700">--</span>
+        </div>
+        <div class="mt-1.5 flex items-baseline gap-1.5">
+          <span id="ov-ssec-val" class="tabular-nums text-lg sm:text-2xl font-bold text-slate-900">--</span>
+          <span id="ov-ssec-pct" class="tabular-nums text-xs font-bold text-slate-500">--</span>
+        </div>
+        <p id="ov-nt-flow" class="mt-1 truncate text-[11px] text-slate-500 tabular-nums">国家队宽基：--</p>
+      </a>
+    </section>
+
+    <!-- MODULE A (SHORT-TERM CORE): 当前最强题材共识榜 -->
+    <section id="sec-themes" data-track="short" class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-sm scroll-mt-32">
+      <div class="mb-4 flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-base font-bold text-slate-900">🔥 当前最强题材共识榜（4维交叉验证）</h2>
+            <span id="themes-date-badge" class="rounded-full bg-red-50 px-2.5 py-0.5 text-[11px] font-semibold text-red-700 ring-1 ring-inset ring-red-200">涨停 × 连板 × 当日资金 × 5日持续性</span>
+          </div>
+          <p class="mt-0.5 text-xs text-slate-500">自动交叉比对涨停梯队与同花顺主力资金，3秒锁定真主线；点击任意卡片可直达该题材连板梯队</p>
+        </div>
+      </div>
+      <div id="strongest-themes-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="col-span-full rounded-xl border border-dashed border-slate-200 py-8 text-center text-xs text-slate-400">正在计算当日最强题材共识榜…</div>
+      </div>
+    </section>
+
+    <!-- MODULE B (SHORT-TERM + SWING): 未来潜伏方向雷达 -->
+    <section id="sec-radar" data-track="short" class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-sm scroll-mt-32">
+      <div class="mb-4 flex flex-wrap items-start justify-between gap-2.5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-base font-bold text-slate-900">🎯 未来潜伏方向雷达（提前捕捉下一波轮动）</h2>
+            <span id="radar-date-badge" class="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">量化潜伏模型 · 每日更新</span>
+          </div>
+          <p class="mt-0.5 text-xs text-slate-500">通过「5日资金暗流未涨」「跌价主力吸筹」「首板首次异动」三大模型，提前发现低位高赔率方向</p>
+        </div>
+        <div class="inline-flex w-full sm:w-auto rounded-lg bg-slate-100 p-1 text-xs font-medium" role="group" aria-label="潜伏模型切换">
+          <button type="button" class="radar-tab flex-1 sm:flex-none rounded-md bg-white px-2.5 py-1.5 text-slate-900 shadow-sm transition" data-rtab="stealth_inflow">暗流潜伏</button>
+          <button type="button" class="radar-tab flex-1 sm:flex-none rounded-md px-2.5 py-1.5 text-slate-600 transition hover:text-slate-900" data-rtab="divergence_buy">分歧吸筹</button>
+          <button type="button" class="radar-tab flex-1 sm:flex-none rounded-md px-2.5 py-1.5 text-slate-600 transition hover:text-slate-900" data-rtab="new_sprout">新题材萌芽</button>
+        </div>
+      </div>
+
+      <div id="radar-model-desc" class="mb-3 rounded-xl bg-amber-50/70 px-3 py-2 text-xs text-amber-900 border border-amber-100">
+        <strong>暗流潜伏模型：</strong>筛选近 5 日主力持续净流入、但 5 日板块涨幅温和（-4% ~ +4.5%）且尚未高潮的行业——典型机构悄悄建仓、资金先于价格启动信号。
+      </div>
+
+      <div id="future-radar-grid" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="col-span-full rounded-xl border border-dashed border-slate-200 py-8 text-center text-xs text-slate-400">正在扫描未来潜伏方向…</div>
+      </div>
+    </section>
+
+    <!-- KPI Summary Strip (Mid/Long-Term Anchor: 国家队宽基) -->
+    <section id="sec-daily" data-track="long" class="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4 scroll-mt-32">
       <!-- KPI 1 -->
       <div class="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 shadow-sm">
         <div class="flex items-center justify-between gap-1">
@@ -186,7 +285,7 @@
     </section>
 
     <!-- Main Chart 1: Daily Fund Flow vs Shanghai Composite + Day Inspector -->
-    <section class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <section data-track="long" class="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12">
       <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-8">
         <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -281,7 +380,7 @@
     </section>
 
     <!-- Main Chart 2: Daily Capital Intensity Index & Heatmap Ribbon -->
-    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section data-track="long" class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-sm">
       <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 class="text-base font-bold text-slate-900">每日资金强度指数（-100 至 +100）与强度热力带</h2>
@@ -315,21 +414,21 @@
     </section>
 
     <!-- NEW MODULE: 每日连板梯队 (Daily Consecutive Limit-Up Ladder) -->
-    <section id="sec-ladder" class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-sm scroll-mt-32">
+    <section id="sec-ladder" data-track="short" class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-sm scroll-mt-32">
       <div class="mb-4 flex flex-wrap items-start justify-between gap-2.5">
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h2 class="text-base font-bold text-slate-900">每日连板梯队与短线情绪</h2>
             <span id="ladder-date-badge" class="rounded-full bg-red-50 px-2.5 py-0.5 text-[11px] font-semibold text-red-700 ring-1 ring-inset ring-red-200">最新交易日自动更新</span>
           </div>
-          <p class="mt-0.5 text-xs text-slate-500">按连板高度分层展示涨停梯队、封板资金、首封时间与题材热点，支持切换近5个交易日复盘</p>
+          <p class="mt-0.5 text-xs text-slate-500">按连板高度分层展示涨停梯队、封板资金、首封时间与晋级率，支持切换近5个交易日复盘</p>
         </div>
         <!-- Recent 5-day switcher -->
         <div id="ladder-date-pills" class="no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-lg bg-slate-100 p-1 text-[11px] font-medium"></div>
       </div>
 
       <!-- 4 Short-Term Sentiment KPIs -->
-      <div class="mb-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
+      <div class="mb-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
         <div class="rounded-xl border border-red-200 bg-gradient-to-br from-red-50/80 to-white p-3">
           <div class="flex items-center justify-between text-[11px] text-red-700 font-medium">
             <span>市场连板高度</span>
@@ -358,6 +457,9 @@
         </div>
       </div>
 
+      <!-- 连板晋级率条 -->
+      <div id="ladder-promo-bar" class="mb-3 hidden flex-wrap items-center gap-2 rounded-xl border border-slate-100 bg-slate-50/90 px-3 py-2 text-xs"></div>
+
       <!-- Hot Limit-Up Industry Filter Pills -->
       <div class="mb-4 flex flex-wrap items-center gap-1.5">
         <span class="text-[11px] font-semibold text-slate-500">涨停题材聚焦：</span>
@@ -371,7 +473,7 @@
     </section>
 
     <!-- UPGRADED MODULE: 每日板块资金流向 (Daily Sector & Concept Capital Flow) -->
-    <section id="sec-sectors" class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-sm scroll-mt-32">
+    <section id="sec-sectors" data-track="short" class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-sm scroll-mt-32">
       <div class="mb-4 flex flex-wrap items-start justify-between gap-2.5">
         <div>
           <div class="flex flex-wrap items-center gap-2">
@@ -459,7 +561,7 @@
     </section>
 
     <!-- MODULE: 6-Month Historical Fund Flow Traceability (Auto-Rolling to Latest Month) -->
-    <section id="sec-6m" class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-sm scroll-mt-32">
+    <section id="sec-6m" data-track="long" class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-sm scroll-mt-32">
       <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <div class="flex flex-wrap items-center gap-2">
@@ -544,7 +646,7 @@
     </section>
 
     <!-- MODULE: Intuitive Multi-Dimensional Statistics Panel -->
-    <section id="sec-stats" class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-sm scroll-mt-32">
+    <section id="sec-stats" data-track="long" class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-sm scroll-mt-32">
       <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 class="text-base font-bold text-slate-900">多维资金统计分析（自定义区间 · 逆势特征量化）</h2>
@@ -665,7 +767,7 @@
     </section>
 
     <!-- Lower Analytics Grid: ETF Structural Breakdown & Daily Ledger Table -->
-    <section id="sec-ledger" class="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12 scroll-mt-32">
+    <section id="sec-ledger" data-track="long" class="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12 scroll-mt-32">
       <!-- Left: Core ETF Breakdown -->
       <div class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-sm lg:col-span-5">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -757,25 +859,25 @@
   <!-- Mobile Bottom Quick-Nav Bar (Phone only) -->
   <nav class="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur sm:hidden" aria-label="移动端快捷导航">
     <div class="grid grid-cols-5 text-[11px] font-medium text-slate-600">
-      <a href="#sec-daily" class="flex flex-col items-center gap-0.5 py-2 active:text-red-600">
-        <i data-lucide="activity" class="h-4 w-4"></i>
-        <span>国家队</span>
-      </a>
-      <a href="#sec-ladder" class="flex flex-col items-center gap-0.5 py-2 text-red-600 font-semibold">
+      <a href="#sec-themes" class="flex flex-col items-center gap-0.5 py-2 text-red-600 font-semibold">
         <i data-lucide="flame" class="h-4 w-4"></i>
-        <span>连板梯队</span>
+        <span>主线</span>
       </a>
-      <a href="#sec-sectors" class="flex flex-col items-center gap-0.5 py-2 text-indigo-600 font-semibold">
+      <a href="#sec-radar" class="flex flex-col items-center gap-0.5 py-2 text-amber-700 font-semibold">
+        <i data-lucide="radar" class="h-4 w-4"></i>
+        <span>潜伏</span>
+      </a>
+      <a href="#sec-ladder" class="flex flex-col items-center gap-0.5 py-2 active:text-red-600">
+        <i data-lucide="layers" class="h-4 w-4"></i>
+        <span>连板</span>
+      </a>
+      <a href="#sec-sectors" class="flex flex-col items-center gap-0.5 py-2 active:text-indigo-600">
         <i data-lucide="bar-chart-3" class="h-4 w-4"></i>
-        <span>板块资金</span>
+        <span>板块</span>
       </a>
-      <a href="#sec-6m" class="flex flex-col items-center gap-0.5 py-2 active:text-red-600">
-        <i data-lucide="calendar-range" class="h-4 w-4"></i>
-        <span>6月溯源</span>
-      </a>
-      <a href="#sec-ledger" class="flex flex-col items-center gap-0.5 py-2 active:text-red-600">
-        <i data-lucide="table-2" class="h-4 w-4"></i>
-        <span>台账</span>
+      <a href="#sec-daily" class="flex flex-col items-center gap-0.5 py-2 active:text-slate-900">
+        <i data-lucide="shield" class="h-4 w-4"></i>
+        <span>国家队</span>
       </a>
     </div>
   </nav>
@@ -1046,10 +1148,12 @@
       // Sector flow states
       sectorTab: 'industry_today',
       sectorDirFilter: 'all',
-      // Limit-up ladder states
+      // Limit-up ladder & dual-track states
       ladderDate: '',
       ladderIndustry: 'all',
-      ladderShowAllFirst: false
+      ladderShowAllFirst: false,
+      trackMode: 'all',
+      radarTab: 'stealth_inflow'
     };
 
     let flowChartInstance = null;
@@ -1810,6 +1914,194 @@
       }
     }
 
+    function applyTrackMode() {
+      const mode = state.trackMode || 'all';
+      document.querySelectorAll('section[data-track]').forEach(sec => {
+        const t = sec.dataset.track;
+        if (mode === 'all' || t === 'both' || t === mode) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+    }
+
+    function renderOverviewAndThemes() {
+      const rev = state.reviewData;
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+
+      // 1) Overview Card 4: 大盘锚 & 国家队态度
+      const enriched = computeEnrichedSeries(state.data || [], state.model);
+      const latestNT = enriched.length ? enriched[enriched.length - 1] : null;
+      const ssecObj = (rev && rev.ssec) || (latestNT ? { close: latestNT.ssec, pct: latestNT.pct, date: latestNT.date } : null);
+      if (ssecObj) {
+        setTxt('ov-ssec-val', Number(ssecObj.close).toFixed(2));
+        const pctEl = document.getElementById('ov-ssec-pct');
+        if (pctEl) {
+          pctEl.textContent = fmtPct(Number(ssecObj.pct || 0));
+          pctEl.className = `tabular-nums text-xs font-bold ${Number(ssecObj.pct) >= 0 ? 'text-red-600' : 'text-emerald-600'}`;
+        }
+      }
+      if (latestNT) {
+        setTxt('ov-nt-signal', latestNT.signal);
+        setTxt('ov-nt-flow', `${latestNT.date.slice(5)} 宽基 ${fmtFlow(latestNT.flow)}亿`);
+      }
+
+      // 2) Overview Card 1: 短线情绪温度计
+      const emo = rev && rev.emotion ? rev.emotion : null;
+      if (emo) {
+        const scEl = document.getElementById('ov-emo-score');
+        if (scEl) {
+          scEl.textContent = emo.score;
+          scEl.className = `tabular-nums text-xl sm:text-2xl font-bold ${emo.tone === 'red' ? 'text-red-600' : emo.tone === 'emerald' ? 'text-emerald-600' : 'text-amber-600'}`;
+        }
+        const stEl = document.getElementById('ov-emo-stage');
+        if (stEl) {
+          stEl.textContent = emo.stage;
+          stEl.className = emo.tone === 'red'
+            ? 'rounded-full bg-red-50 px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold text-red-700'
+            : emo.tone === 'emerald'
+              ? 'rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold text-emerald-700'
+              : 'rounded-full bg-amber-50 px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold text-amber-700';
+        }
+        setTxt('ov-emo-advice', emo.advice);
+      }
+
+      // 3) Strongest Themes Consensus Board (Top 6)
+      const themes = (rev && Array.isArray(rev.strongest_themes)) ? rev.strongest_themes : [];
+      const grid = document.getElementById('strongest-themes-grid');
+      if (themes.length) {
+        const top1 = themes[0];
+        setTxt('ov-theme-name', top1.name);
+        setTxt('ov-theme-score', `${top1.score}分`);
+        setTxt('ov-theme-sub', `龙头 ${top1.leader} · ${top1.stage}`);
+        const badge = document.getElementById('themes-date-badge');
+        if (badge && rev.latest_trade_date) {
+          badge.textContent = `${rev.latest_trade_date} 4维共振榜`;
+        }
+        if (grid) {
+          grid.innerHTML = themes.map((t, idx) => {
+            const rankBadge = idx === 0
+              ? 'bg-red-600 text-white'
+              : idx === 1
+                ? 'bg-orange-500 text-white'
+                : idx === 2
+                  ? 'bg-amber-500 text-white'
+                  : 'bg-slate-700 text-white';
+            const stageCls = t.stage.includes('主升') || t.stage.includes('发酵')
+              ? 'bg-red-50 text-red-700 border-red-200'
+              : t.stage.includes('吸筹')
+                ? 'bg-amber-50 text-amber-800 border-amber-200'
+                : 'bg-indigo-50 text-indigo-700 border-indigo-200';
+            return `
+              <div class="theme-card cursor-pointer rounded-xl border ${idx === 0 ? 'border-red-200 bg-red-50/30' : 'border-slate-200 bg-white'} p-3.5 transition hover:border-red-300 hover:shadow-sm" data-theme-name="${t.name}">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[11px] font-bold ${rankBadge}">${idx + 1}</span>
+                    <span class="truncate text-sm font-bold text-slate-900">${t.name}</span>
+                  </div>
+                  <span class="shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${stageCls}">${t.stage}</span>
+                </div>
+                <div class="mt-2 flex items-center gap-2">
+                  <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
+                    <div class="h-full rounded-full ${idx === 0 ? 'bg-red-600' : 'bg-rose-500'}" style="width: ${t.score}%"></div>
+                  </div>
+                  <span class="tabular-nums text-xs font-bold text-red-600">${t.score}分</span>
+                </div>
+                <div class="mt-2 grid grid-cols-3 gap-1.5 rounded-lg bg-slate-50/90 p-2 text-[11px] tabular-nums">
+                  <div>
+                    <div class="text-[10px] text-slate-400">龙头</div>
+                    <div class="truncate font-semibold text-slate-800">${t.leader}</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-slate-400">涨停/高度</div>
+                    <div class="font-semibold text-slate-800">${t.zt_count}家 / ${t.max_boards}板</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-slate-400">当日资金</div>
+                    <div class="font-semibold ${t.net_today >= 0 ? 'text-red-600' : 'text-emerald-600'}">${t.net_today >= 0 ? '+' : ''}${t.net_today.toFixed(1)}亿</div>
+                  </div>
+                </div>
+                <p class="mt-2 text-[11px] leading-snug text-slate-600">${t.reason}</p>
+              </div>
+            `;
+          }).join('');
+
+          grid.querySelectorAll('.theme-card').forEach(card => {
+            card.addEventListener('click', () => {
+              const tName = card.dataset.themeName;
+              state.ladderIndustry = tName;
+              renderLadderSection();
+              const target = document.getElementById('sec-ladder');
+              if (target) target.scrollIntoView({ behavior: 'smooth' });
+              showToast(`已定位连板梯队中的「${tName}」题材`);
+            });
+          });
+        }
+      }
+    }
+
+    function renderFutureRadar() {
+      const rev = state.reviewData;
+      const radar = rev && rev.future_radar ? rev.future_radar : null;
+      const grid = document.getElementById('future-radar-grid');
+      const descEl = document.getElementById('radar-model-desc');
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+
+      if (!radar) return;
+
+      const badge = document.getElementById('radar-date-badge');
+      if (badge && radar.date) badge.textContent = `${radar.date} 量化潜伏扫描`;
+
+      // Update Overview Card 3 with top stealth or divergence signal
+      const topRadar = (radar.stealth_inflow && radar.stealth_inflow[0]) || (radar.divergence_buy && radar.divergence_buy[0]);
+      if (topRadar) {
+        setTxt('ov-radar-name', topRadar.name);
+        setTxt('ov-radar-sub', topRadar.signal);
+      }
+
+      const tab = state.radarTab || 'stealth_inflow';
+      const descs = {
+        stealth_inflow: '<strong>暗流潜伏模型（5日吸筹未涨）：</strong>筛选近 5 日主力持续净流入、但 5 日涨幅温和（-4% ~ +4.5%）且尚未高潮的行业——资金先于价格潜伏，适合中短线逢低提前布局。',
+        divergence_buy: '<strong>分歧吸筹模型（跌价净流入）：</strong>筛选当日板块指数回调或横盘、但主力资金逆势大幅净流入的方向——典型洗盘吸筹，次日易出现反包或修复。',
+        new_sprout: '<strong>新题材萌芽模型（首板首次异动）：</strong>筛选昨日涨停 ≤ 1 家、今日突然冒出 ≥ 2 家涨停的行业——新催化首日试盘，方便次日盯盘确认是否晋级主线。'
+      };
+      if (descEl) descEl.innerHTML = descs[tab] || '';
+
+      const list = radar[tab] || [];
+      if (!grid) return;
+      if (!list.length) {
+        grid.innerHTML = '<div class="col-span-full rounded-xl border border-dashed border-slate-200 py-6 text-center text-xs text-slate-400">当前交易日该潜伏模型暂无明显触发标的</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        const mainMetric = tab === 'stealth_inflow'
+          ? `<span class="text-red-600 font-bold">5日 +${Number(item.net_5d).toFixed(2)}亿</span>`
+          : tab === 'divergence_buy'
+            ? `<span class="text-red-600 font-bold">当日 +${Number(item.net_today).toFixed(2)}亿</span>`
+            : `<span class="text-red-600 font-bold">涨停 ${item.zt_prev}→${item.zt_today}家</span>`;
+        const subMetric = tab === 'stealth_inflow'
+          ? `5日涨幅 ${fmtPct(item.pct_5d)}`
+          : tab === 'divergence_buy'
+            ? `当日涨跌 ${fmtPct(item.pct_today)}`
+            : `当日资金 ${item.net_today >= 0 ? '+' : ''}${Number(item.net_today).toFixed(1)}亿`;
+        return `
+          <div class="rounded-xl border border-amber-200/80 bg-gradient-to-br from-amber-50/40 to-white p-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="truncate text-sm font-bold text-slate-900">${item.name}</span>
+              <span class="tabular-nums shrink-0 text-xs">${mainMetric}</span>
+            </div>
+            <div class="mt-1 flex items-center justify-between text-[11px] text-slate-500 tabular-nums">
+              <span>${subMetric}</span>
+              <span class="truncate max-w-[120px]">关注龙头：${item.leader || '--'}</span>
+            </div>
+            <p class="mt-1.5 text-[11px] leading-snug text-slate-600">${item.signal}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderLadderSection() {
       const review = state.reviewData;
       const tiersEl = document.getElementById('ladder-tiers');
@@ -1867,6 +2159,26 @@
       setTxt('ld-zb-count', `炸板 ${sm.zb_count || 0} 家`);
       setTxt('ld-dt-count', `${sm.dt_count || 0} 家`);
       setTxt('ld-dt-sub', sm.max_dt_boards ? `最高连跌 ${sm.max_dt_boards} 板` : '跌停情绪平稳');
+
+      // Render 连板晋级率条 (for latest trading date)
+      const promoBar = document.getElementById('ladder-promo-bar');
+      const emo = review && review.emotion ? review.emotion : null;
+      if (promoBar) {
+        if (emo && emo.date === dayData.date && Array.isArray(emo.promotion_rates) && emo.promotion_rates.length) {
+          promoBar.classList.remove('hidden');
+          promoBar.classList.add('flex');
+          promoBar.innerHTML = `<span class="font-semibold text-slate-600">当日连板晋级率：</span>` + emo.promotion_rates.map(p => `
+            <span class="tabular-nums inline-flex items-center gap-1 rounded-md bg-white px-2 py-0.5 border border-slate-200 text-[11px]">
+              <span class="text-slate-500">${p.label}</span>
+              <strong class="${p.rate >= 30 ? 'text-red-600' : 'text-slate-800'}">${p.rate}%</strong>
+              <span class="text-[10px] text-slate-400">(${p.numer}/${p.denom})</span>
+            </span>
+          `).join('');
+        } else {
+          promoBar.classList.add('hidden');
+          promoBar.classList.remove('flex');
+        }
+      }
 
       // Hot industry filter pills
       if (indPillsEl) {
@@ -2265,14 +2577,40 @@
     // 9. Event Bindings
     // =========================================================================
     function initEvents() {
+      // Dual-track mode switcher (全部 / 短线 / 中长线)
+      document.querySelectorAll('.track-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.trackMode = btn.dataset.trackMode || 'all';
+          document.querySelectorAll('.track-btn').forEach(b => {
+            b.className = 'track-btn rounded-md px-2 sm:px-2.5 py-1 sm:py-1.5 text-slate-600 transition hover:text-slate-900';
+          });
+          btn.className = 'track-btn rounded-md bg-white px-2 sm:px-2.5 py-1 sm:py-1.5 text-slate-900 shadow-sm transition';
+          applyTrackMode();
+          const labelMap = { all: '全部视图', short: '短线复盘模式', long: '中长线配置模式' };
+          showToast(`已切换至「${labelMap[state.trackMode] || '全部视图'}」`);
+        });
+      });
+
+      // Future radar tabs
+      document.querySelectorAll('.radar-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.radarTab = btn.dataset.rtab || 'stealth_inflow';
+          document.querySelectorAll('.radar-tab').forEach(b => {
+            b.className = 'radar-tab flex-1 sm:flex-none rounded-md px-2.5 py-1.5 text-slate-600 transition hover:text-slate-900';
+          });
+          btn.className = 'radar-tab flex-1 sm:flex-none rounded-md bg-white px-2.5 py-1.5 text-slate-900 shadow-sm transition';
+          renderFutureRadar();
+        });
+      });
+
       // Time range buttons
       document.querySelectorAll('.range-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.range = Number(btn.dataset.range);
           document.querySelectorAll('.range-btn').forEach(b => {
-            b.className = 'range-btn rounded-md px-2 sm:px-2.5 py-1 sm:py-1.5 text-slate-600 transition hover:text-slate-900';
+            b.className = 'range-btn rounded-md px-2 py-1 text-slate-600 transition hover:text-slate-900';
           });
-          btn.className = 'range-btn rounded-md bg-white px-2 sm:px-2.5 py-1 sm:py-1.5 text-slate-900 shadow-sm transition';
+          btn.className = 'range-btn rounded-md bg-white px-2 py-1 text-slate-900 shadow-sm transition';
           renderAll();
         });
       });
@@ -2580,9 +2918,12 @@
       }
 
       renderAll();
+      renderOverviewAndThemes();
+      renderFutureRadar();
       renderLadderSection();
       renderSectorSection();
       renderETFChart();
+      applyTrackMode();
 
       if (syncedTime) {
         showToast('全模块已同步至最新数据（' + syncedTime.replace(' CST', '') + '）');
@@ -2594,9 +2935,12 @@
       if (window.lucide) lucide.createIcons();
       initEvents();
       renderAll();
+      renderOverviewAndThemes();
+      renderFutureRadar();
       renderLadderSection();
       renderSectorSection();
       renderETFChart();
+      applyTrackMode();
       syncCloudJson();
     });
   </script>
