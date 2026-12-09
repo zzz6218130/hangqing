@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09 17:33:36 CST",
+  "updated_at": "2026-12-09 21:04:15 CST",
   "latest_trade_date": "2026-12-09",
   "ssec": {
     "date": "2026-12-09",
@@ -531,7 +531,7 @@
       "total_count": 387,
       "in_count": 28,
       "out_count": 359,
-      "total_net": -9128.2,
+      "total_net": -9152.81,
       "top_in": [
         {
           "name": "国家大基金持股",
