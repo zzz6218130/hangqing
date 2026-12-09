@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09 21:04:15 CST",
+  "updated_at": "2026-12-09 21:28:30 CST",
   "latest_trade_date": "2026-12-09",
   "ssec": {
     "date": "2026-12-09",
@@ -531,7 +531,7 @@
       "total_count": 387,
       "in_count": 28,
       "out_count": 359,
-      "total_net": -9152.81,
+      "total_net": -9135.84,
       "top_in": [
         {
           "name": "国家大基金持股",
@@ -6595,5 +6595,286 @@
       ]
     }
   },
-  "limit_up_latest_date": "2026-12-09"
+  "limit_up_latest_date": "2026-12-09",
+  "emotion": {
+    "date": "2026-12-09",
+    "score": 66,
+    "stage": "主升发酵",
+    "tone": "red",
+    "advice": "主线共识明确，适合围绕最强题材前排与核心中军积极做多",
+    "promotion_rates": [
+      {
+        "label": "1进2",
+        "numer": 10,
+        "denom": 95,
+        "rate": 10.5
+      },
+      {
+        "label": "2进3",
+        "numer": 3,
+        "denom": 9,
+        "rate": 33.3
+      },
+      {
+        "label": "3进4",
+        "numer": 1,
+        "denom": 3,
+        "rate": 33.3
+      },
+      {
+        "label": "4进5+",
+        "numer": 1,
+        "denom": 1,
+        "rate": 100.0
+      }
+    ]
+  },
+  "strongest_themes": [
+    {
+      "name": "计算机设",
+      "score": 69,
+      "stage": "主升领涨",
+      "zt_count": 3,
+      "lianban_count": 1,
+      "max_boards": 5,
+      "leader": "电科网安",
+      "net_today": 8.02,
+      "pct_today": 0.37,
+      "net_5d": 14.99,
+      "pct_5d": 3.38,
+      "reason": "涨停3家(最高5板) · 当日净流入+8.0亿 · 5日持续吸金+15.0亿"
+    },
+    {
+      "name": "汽车零部",
+      "score": 53,
+      "stage": "主升领涨",
+      "zt_count": 4,
+      "lianban_count": 1,
+      "max_boards": 3,
+      "leader": "新坐标",
+      "net_today": 6.82,
+      "pct_today": -0.38,
+      "net_5d": -21.68,
+      "pct_5d": -1.98,
+      "reason": "涨停4家(最高3板) · 当日净流入+6.8亿"
+    },
+    {
+      "name": "半导体",
+      "score": 50,
+      "stage": "分歧吸筹",
+      "zt_count": 1,
+      "lianban_count": 1,
+      "max_boards": 2,
+      "leader": "诚邦股份",
+      "net_today": 44.58,
+      "pct_today": -0.32,
+      "net_5d": 11.19,
+      "pct_5d": -0.56,
+      "reason": "涨停1家(最高2板) · 当日净流入+44.6亿 · 5日持续吸金+11.2亿"
+    },
+    {
+      "name": "非白酒",
+      "score": 33,
+      "stage": "梯队活跃",
+      "zt_count": 1,
+      "lianban_count": 1,
+      "max_boards": 3,
+      "leader": "会稽山",
+      "net_today": -3.02,
+      "pct_today": -1.45,
+      "net_5d": 21.31,
+      "pct_5d": 6.33,
+      "reason": "涨停1家(最高3板) · 5日持续吸金+21.3亿"
+    },
+    {
+      "name": "酒店餐饮",
+      "score": 32,
+      "stage": "首日启动",
+      "zt_count": 2,
+      "lianban_count": 1,
+      "max_boards": 3,
+      "leader": "西安饮食",
+      "net_today": 0.0,
+      "pct_today": 0.0,
+      "net_5d": 0.0,
+      "pct_5d": 0.0,
+      "reason": "涨停2家(最高3板)"
+    },
+    {
+      "name": "IT服务Ⅱ",
+      "score": 30,
+      "stage": "强势发酵",
+      "zt_count": 3,
+      "lianban_count": 0,
+      "max_boards": 1,
+      "leader": "神州信息",
+      "net_today": -30.94,
+      "pct_today": -1.09,
+      "net_5d": 26.46,
+      "pct_5d": 2.05,
+      "reason": "涨停3家 · 当日资金分歧-30.9亿 · 5日持续吸金+26.5亿"
+    }
+  ],
+  "future_radar": {
+    "date": "2026-12-09",
+    "stealth_inflow": [
+      {
+        "name": "IT服务",
+        "net_5d": 26.46,
+        "pct_5d": 2.05,
+        "net_today": -30.94,
+        "pct_today": -1.09,
+        "leader": "慧博云通",
+        "signal": "5日净流入 +26.46亿，但5日仅涨 +2.05%，资金先于价格潜伏"
+      },
+      {
+        "name": "软件开发",
+        "net_5d": 16.18,
+        "pct_5d": 2.82,
+        "net_today": -11.36,
+        "pct_today": -0.29,
+        "leader": "ST信安",
+        "signal": "5日净流入 +16.18亿，但5日仅涨 +2.82%，资金先于价格潜伏"
+      },
+      {
+        "name": "计算机设备",
+        "net_5d": 14.99,
+        "pct_5d": 3.38,
+        "net_today": 8.02,
+        "pct_today": 0.37,
+        "leader": "飞天诚信",
+        "signal": "5日净流入 +14.99亿，但5日仅涨 +3.38%，资金先于价格潜伏"
+      },
+      {
+        "name": "半导体",
+        "net_5d": 11.19,
+        "pct_5d": -0.56,
+        "net_today": 44.58,
+        "pct_today": -0.32,
+        "leader": "诚邦股份",
+        "signal": "5日净流入 +11.19亿，但5日仅涨 -0.56%，资金先于价格潜伏"
+      },
+      {
+        "name": "零售",
+        "net_5d": 8.35,
+        "pct_5d": -1.05,
+        "net_today": -19.27,
+        "pct_today": -3.19,
+        "leader": "香江控股",
+        "signal": "5日净流入 +8.35亿，但5日仅涨 -1.05%，资金先于价格潜伏"
+      },
+      {
+        "name": "军工电子",
+        "net_5d": 7.81,
+        "pct_5d": 0.34,
+        "net_today": -11.58,
+        "pct_today": -1.65,
+        "leader": "奥普光电",
+        "signal": "5日净流入 +7.81亿，但5日仅涨 +0.34%，资金先于价格潜伏"
+      }
+    ],
+    "divergence_buy": [
+      {
+        "name": "半导体",
+        "net_today": 44.58,
+        "pct_today": -0.32,
+        "net_5d": 11.19,
+        "pct_5d": -0.56,
+        "leader": "诚邦股份",
+        "signal": "指数 -0.32% 震荡洗盘，主力逆势吸筹 +44.58亿"
+      },
+      {
+        "name": "计算机设备",
+        "net_today": 8.02,
+        "pct_today": 0.37,
+        "net_5d": 14.99,
+        "pct_5d": 3.38,
+        "leader": "飞天诚信",
+        "signal": "指数 +0.37% 震荡洗盘，主力逆势吸筹 +8.02亿"
+      },
+      {
+        "name": "汽车零部件",
+        "net_today": 6.82,
+        "pct_today": -0.38,
+        "net_5d": -21.68,
+        "pct_5d": -1.98,
+        "leader": "兆丰股份",
+        "signal": "指数 -0.38% 震荡洗盘，主力逆势吸筹 +6.82亿"
+      },
+      {
+        "name": "银行",
+        "net_today": 3.1,
+        "pct_today": -0.01,
+        "net_5d": -0.58,
+        "pct_5d": -0.34,
+        "leader": "浙商银行",
+        "signal": "指数 -0.01% 震荡洗盘，主力逆势吸筹 +3.10亿"
+      },
+      {
+        "name": "多元金融",
+        "net_today": 1.07,
+        "pct_today": 0.08,
+        "net_5d": 0.86,
+        "pct_5d": 2.07,
+        "leader": "浙江东方",
+        "signal": "指数 +0.08% 震荡洗盘，主力逆势吸筹 +1.07亿"
+      }
+    ],
+    "new_sprout": [
+      {
+        "name": "计算机设",
+        "zt_today": 3,
+        "zt_prev": 1,
+        "net_today": 8.02,
+        "pct_today": 0.37,
+        "leader": "电科网安",
+        "signal": "昨日涨停 1 家 → 今日突增至 3 家（领涨 电科网安），新题材试盘异动"
+      },
+      {
+        "name": "自动化设",
+        "zt_today": 3,
+        "zt_prev": 1,
+        "net_today": -5.71,
+        "pct_today": -0.04,
+        "leader": "快克智能",
+        "signal": "昨日涨停 1 家 → 今日突增至 3 家（领涨 快克智能），新题材试盘异动"
+      },
+      {
+        "name": "电机Ⅱ",
+        "zt_today": 2,
+        "zt_prev": 1,
+        "net_today": 0.61,
+        "pct_today": 1.66,
+        "leader": "华新精科",
+        "signal": "昨日涨停 1 家 → 今日突增至 2 家（领涨 华新精科），新题材试盘异动"
+      },
+      {
+        "name": "酒店餐饮",
+        "zt_today": 2,
+        "zt_prev": 1,
+        "net_today": 0.0,
+        "pct_today": 0.0,
+        "leader": "西安饮食",
+        "signal": "昨日涨停 1 家 → 今日突增至 2 家（领涨 西安饮食），新题材试盘异动"
+      },
+      {
+        "name": "照明设备",
+        "zt_today": 2,
+        "zt_prev": 0,
+        "net_today": 0.0,
+        "pct_today": 0.0,
+        "leader": "星光股份",
+        "signal": "昨日涨停 0 家 → 今日突增至 2 家（领涨 星光股份），新题材试盘异动"
+      },
+      {
+        "name": "旅游及景",
+        "zt_today": 2,
+        "zt_prev": 0,
+        "net_today": 0.0,
+        "pct_today": 0.0,
+        "leader": "峨眉山Ａ",
+        "signal": "昨日涨停 0 家 → 今日突增至 2 家（领涨 峨眉山Ａ），新题材试盘异动"
+      }
+    ]
+  }
 }
