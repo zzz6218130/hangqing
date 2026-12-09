@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A股“国家队”每日资金流向、6个月溯源与板块统计看板</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>A股复盘看板 · 国家队资金流向、每日板块资金与连板梯队</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -15,14 +15,23 @@
     }
     html {
       scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
     }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
       background-color: #f8fafc;
       color: #0f172a;
+      overflow-x: hidden;
     }
     .tabular-nums {
       font-variant-numeric: tabular-nums;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
     .heatmap-tile {
       transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -34,6 +43,9 @@
     .heatmap-tile.selected {
       outline: 2px solid #1e293b;
       outline-offset: 2px;
+    }
+    .safe-bottom {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
     }
     ::-webkit-scrollbar {
       width: 6px;
@@ -48,124 +60,127 @@
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-red-100 selection:text-red-900">
+<body class="min-h-screen antialiased pb-20 sm:pb-6 selection:bg-red-100 selection:text-red-900">
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-lg transition-all">
-    <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i>
+  <div id="toast" class="fixed bottom-20 right-4 sm:bottom-5 sm:right-5 z-50 hidden items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-xs sm:text-sm font-medium text-white shadow-lg transition-all">
+    <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400 shrink-0"></i>
     <span id="toast-msg">操作成功</span>
   </div>
 
   <!-- Top Sticky Header -->
   <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <div class="flex items-center gap-3">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-red-600 to-rose-700 text-white shadow-sm">
-          <i data-lucide="activity" class="h-5 w-5"></i>
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-3 py-2.5 sm:px-6 sm:py-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-red-600 to-rose-700 text-white shadow-sm">
+          <i data-lucide="activity" class="h-4 w-4 sm:h-5 sm:w-5"></i>
         </div>
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <h1 class="text-base font-bold tracking-tight text-slate-900 sm:text-lg">A股“国家队”资金流向、6月溯源与板块看板</h1>
-            <span class="inline-flex items-center gap-1 rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-200">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <h1 class="truncate text-sm font-bold tracking-tight text-slate-900 sm:text-lg">A股每日复盘 · 资金与连板看板</h1>
+            <span id="header-latest-badge" class="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[10px] sm:text-xs font-medium text-red-700 ring-1 ring-inset ring-red-200">
               <span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>
-              宽基ETF高频代理口径
+              <span>最新：加载中</span>
             </span>
           </div>
-          <p class="text-xs text-slate-500">月度溯源：2026-06 至 2026-11 · 日度实测：2026-11-03 至 2026-11-30（红流入 / 绿流出）</p>
+          <p id="header-subtitle" class="truncate text-[11px] sm:text-xs text-slate-500">全模块自动同步最新交易日 · 红流入 / 绿流出</p>
         </div>
       </div>
 
       <!-- Controls -->
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="inline-flex rounded-lg bg-slate-100 p-1 text-xs font-medium" role="group" aria-label="时间周期">
-          <button id="btn-range-5" type="button" class="range-btn rounded-md px-2.5 py-1.5 text-slate-600 transition hover:text-slate-900" data-range="5">近5日</button>
-          <button id="btn-range-10" type="button" class="range-btn rounded-md px-2.5 py-1.5 text-slate-600 transition hover:text-slate-900" data-range="10">近10日</button>
-          <button id="btn-range-20" type="button" class="range-btn rounded-md bg-white px-2.5 py-1.5 text-slate-900 shadow-sm transition" data-range="20">近20日</button>
+      <div class="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-2">
+        <div class="inline-flex rounded-lg bg-slate-100 p-0.5 sm:p-1 text-[11px] sm:text-xs font-medium" role="group" aria-label="时间周期">
+          <button id="btn-range-5" type="button" class="range-btn rounded-md px-2 sm:px-2.5 py-1 sm:py-1.5 text-slate-600 transition hover:text-slate-900" data-range="5">近5日</button>
+          <button id="btn-range-10" type="button" class="range-btn rounded-md px-2 sm:px-2.5 py-1 sm:py-1.5 text-slate-600 transition hover:text-slate-900" data-range="10">近10日</button>
+          <button id="btn-range-20" type="button" class="range-btn rounded-md bg-white px-2 sm:px-2.5 py-1 sm:py-1.5 text-slate-900 shadow-sm transition" data-range="20">近20日</button>
         </div>
 
-        <button id="btn-open-add" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-medium text-white shadow-sm transition hover:bg-slate-800">
-          <i data-lucide="plus" class="h-3.5 w-3.5"></i>
-          <span>录入今日数据</span>
-        </button>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-open-add" type="button" class="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-medium text-white shadow-sm transition hover:bg-slate-800">
+            <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+            <span>录入</span>
+          </button>
 
-        <button id="btn-export-csv" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50">
-          <i data-lucide="download" class="h-3.5 w-3.5"></i>
-          <span class="hidden sm:inline">导出CSV</span>
-        </button>
+          <button id="btn-export-csv" type="button" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-medium text-slate-700 transition hover:bg-slate-50" title="导出CSV">
+            <i data-lucide="download" class="h-3.5 w-3.5"></i>
+            <span class="hidden sm:inline">导出CSV</span>
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- Quick Section Navigation Bar -->
     <nav class="border-t border-slate-100 bg-slate-50/80" aria-label="页面模块导航">
-      <div class="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4 py-1.5 text-xs font-medium text-slate-600 sm:px-6">
-        <a href="#sec-daily" class="whitespace-nowrap rounded-md px-2.5 py-1 transition hover:bg-white hover:text-slate-900">日度流向与强度</a>
-        <a href="#sec-6m" class="whitespace-nowrap rounded-md px-2.5 py-1 transition hover:bg-white hover:text-slate-900">近6个月溯源</a>
-        <a href="#sec-stats" class="whitespace-nowrap rounded-md px-2.5 py-1 transition hover:bg-white hover:text-slate-900">多维统计分析</a>
-        <a href="#sec-sectors" class="whitespace-nowrap rounded-md px-2.5 py-1 transition hover:bg-white hover:text-slate-900">资金流向板块</a>
-        <a href="#sec-ledger" class="whitespace-nowrap rounded-md px-2.5 py-1 transition hover:bg-white hover:text-slate-900">核心宽基与每日台账</a>
+      <div class="no-scrollbar mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-3 py-1.5 text-xs font-medium text-slate-600 sm:px-6">
+        <a href="#sec-daily" class="whitespace-nowrap rounded-md px-2.5 py-1 transition hover:bg-white hover:text-slate-900">国家队日度</a>
+        <a href="#sec-ladder" class="whitespace-nowrap rounded-md px-2.5 py-1 font-semibold text-red-700 bg-red-50/80 transition hover:bg-red-100/70">🔥 每日连板梯队</a>
+        <a href="#sec-sectors" class="whitespace-nowrap rounded-md px-2.5 py-1 font-semibold text-indigo-700 bg-indigo-50/80 transition hover:bg-indigo-100/70">📊 每日板块资金</a>
+        <a href="#sec-6m" class="whitespace-nowrap rounded-md px-2.5 py-1 transition hover:bg-white hover:text-slate-900">近6月溯源</a>
+        <a href="#sec-stats" class="whitespace-nowrap rounded-md px-2.5 py-1 transition hover:bg-white hover:text-slate-900">多维统计</a>
+        <a href="#sec-ledger" class="whitespace-nowrap rounded-md px-2.5 py-1 transition hover:bg-white hover:text-slate-900">宽基拆解与台账</a>
       </div>
     </nav>
   </header>
 
-  <main class="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
+  <main class="mx-auto max-w-7xl space-y-5 sm:space-y-6 px-3 py-4 sm:px-6 sm:py-6">
 
-    <!-- KPI Summary Strip -->
-    <section id="sec-daily" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 scroll-mt-28">
+    <!-- KPI Summary Strip (2x2 on mobile, 4-col on desktop) -->
+    <section id="sec-daily" class="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4 scroll-mt-32">
       <!-- KPI 1 -->
-      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-500">区间宽基ETF累计净流入</span>
-          <span id="kpi-window-badge" class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">近20日</span>
+      <div class="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 shadow-sm">
+        <div class="flex items-center justify-between gap-1">
+          <span class="truncate text-[11px] sm:text-xs font-medium text-slate-500">区间宽基累计</span>
+          <span id="kpi-window-badge" class="shrink-0 rounded-md bg-slate-100 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-600">近20日</span>
         </div>
-        <div id="kpi-cum-flow" class="tabular-nums mt-2 text-2xl font-bold text-red-600">+3,896.30 亿</div>
-        <div class="mt-2 flex items-center justify-between text-xs text-slate-500">
-          <span id="kpi-pos-days">净流入天数：14 / 20 日</span>
+        <div id="kpi-cum-flow" class="tabular-nums mt-1.5 sm:mt-2 text-lg sm:text-2xl font-bold text-red-600">+3,896.30 亿</div>
+        <div class="mt-1.5 sm:mt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 text-[11px] sm:text-xs text-slate-500">
+          <span id="kpi-pos-days">净流入：14/20日</span>
           <span id="kpi-avg-flow" class="tabular-nums font-medium text-slate-700">日均 +194.8亿</span>
         </div>
       </div>
 
       <!-- KPI 2 -->
-      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-500">最新交易日资金强度</span>
-          <span id="kpi-latest-date" class="tabular-nums rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">2026-11-30</span>
+      <div class="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 shadow-sm">
+        <div class="flex items-center justify-between gap-1">
+          <span class="truncate text-[11px] sm:text-xs font-medium text-slate-500">最新交易日强度</span>
+          <span id="kpi-latest-date" class="tabular-nums shrink-0 rounded-md bg-slate-100 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-600">--</span>
         </div>
-        <div class="mt-2 flex items-baseline gap-2.5">
-          <span id="kpi-latest-intensity" class="tabular-nums text-2xl font-bold text-emerald-600">-30</span>
-          <span id="kpi-latest-signal" class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">顺势消化</span>
+        <div class="mt-1.5 sm:mt-2 flex flex-wrap items-baseline gap-1.5 sm:gap-2">
+          <span id="kpi-latest-intensity" class="tabular-nums text-lg sm:text-2xl font-bold text-emerald-600">0</span>
+          <span id="kpi-latest-signal" class="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] sm:text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">--</span>
         </div>
-        <div class="mt-2 flex items-center justify-between text-xs text-slate-500">
-          <span id="kpi-latest-flow" class="tabular-nums">当日流向：-155.97亿</span>
-          <span id="kpi-latest-ssec" class="tabular-nums">沪指：+1.89%</span>
+        <div class="mt-1.5 sm:mt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 text-[11px] sm:text-xs text-slate-500">
+          <span id="kpi-latest-flow" class="tabular-nums">流向：--</span>
+          <span id="kpi-latest-ssec" class="tabular-nums">沪指：--</span>
         </div>
       </div>
 
       <!-- KPI 3 -->
-      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-500">近5日滚动资金强度</span>
-          <span class="rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">短线持续性</span>
+      <div class="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 shadow-sm">
+        <div class="flex items-center justify-between gap-1">
+          <span class="truncate text-[11px] sm:text-xs font-medium text-slate-500">近5日滚动流向</span>
+          <span class="shrink-0 rounded-md bg-amber-50 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-amber-700">持续性</span>
         </div>
-        <div id="kpi-roll5-sum" class="tabular-nums mt-2 text-2xl font-bold text-red-600">+726.26 亿</div>
-        <div class="mt-2 flex items-center justify-between text-xs text-slate-500">
-          <span id="kpi-roll5-days">5日正流入：3 / 5 天</span>
-          <span id="kpi-counter-count" class="font-medium text-amber-700">区间逆势护盘 6 次</span>
+        <div id="kpi-roll5-sum" class="tabular-nums mt-1.5 sm:mt-2 text-lg sm:text-2xl font-bold text-red-600">--</div>
+        <div class="mt-1.5 sm:mt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 text-[11px] sm:text-xs text-slate-500">
+          <span id="kpi-roll5-days">5日正流入：--</span>
+          <span id="kpi-counter-count" class="font-medium text-amber-700">逆势护盘 -- 次</span>
         </div>
       </div>
 
-      <!-- KPI 4 -->
-      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-500">近6月股票ETF累计净流入</span>
-          <span class="rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-700">2026.06–11</span>
+      <!-- KPI 4 (Dynamic 6-Month Rolling) -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 shadow-sm">
+        <div class="flex items-center justify-between gap-1">
+          <span class="truncate text-[11px] sm:text-xs font-medium text-slate-500">近6月ETF累计</span>
+          <span id="kpi-6m-range" class="shrink-0 rounded-md bg-indigo-50 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-indigo-700">滚动6月</span>
         </div>
-        <div class="mt-2 flex items-baseline gap-2">
-          <span class="tabular-nums text-2xl font-bold text-red-600">+10,687.1 亿</span>
-          <span class="text-xs font-medium text-slate-500">4入/2出</span>
+        <div class="mt-1.5 sm:mt-2 flex flex-wrap items-baseline gap-1.5">
+          <span id="kpi-6m-sum" class="tabular-nums text-lg sm:text-2xl font-bold text-red-600">+10,687.1 亿</span>
+          <span id="kpi-6m-win" class="text-[11px] sm:text-xs font-medium text-slate-500">4入/2出</span>
         </div>
-        <div class="mt-2 flex items-center justify-between text-xs text-slate-500">
-          <span>汇金11月集中度：80.58%</span>
-          <a href="https://m.36kr.com/p/4086075972769671" target="_blank" rel="noopener noreferrer" class="font-medium text-indigo-600 hover:underline">Wind统计 ↗</a>
+        <div class="mt-1.5 sm:mt-2 flex items-center justify-between text-[11px] sm:text-xs text-slate-500">
+          <span id="kpi-6m-sub" class="truncate">自动滚动更新</span>
+          <a href="#sec-6m" class="shrink-0 font-medium text-indigo-600 hover:underline">溯源 ↓</a>
         </div>
       </div>
     </section>
@@ -299,20 +314,164 @@
       </div>
     </section>
 
-    <!-- NEW MODULE A: 6-Month Historical Fund Flow Traceability (2026-06 to 2026-11) -->
-    <section id="sec-6m" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm scroll-mt-28">
+    <!-- NEW MODULE: 每日连板梯队 (Daily Consecutive Limit-Up Ladder) -->
+    <section id="sec-ladder" class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-sm scroll-mt-32">
+      <div class="mb-4 flex flex-wrap items-start justify-between gap-2.5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-base font-bold text-slate-900">每日连板梯队与短线情绪</h2>
+            <span id="ladder-date-badge" class="rounded-full bg-red-50 px-2.5 py-0.5 text-[11px] font-semibold text-red-700 ring-1 ring-inset ring-red-200">最新交易日自动更新</span>
+          </div>
+          <p class="mt-0.5 text-xs text-slate-500">按连板高度分层展示涨停梯队、封板资金、首封时间与题材热点，支持切换近5个交易日复盘</p>
+        </div>
+        <!-- Recent 5-day switcher -->
+        <div id="ladder-date-pills" class="no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-lg bg-slate-100 p-1 text-[11px] font-medium"></div>
+      </div>
+
+      <!-- 4 Short-Term Sentiment KPIs -->
+      <div class="mb-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
+        <div class="rounded-xl border border-red-200 bg-gradient-to-br from-red-50/80 to-white p-3">
+          <div class="flex items-center justify-between text-[11px] text-red-700 font-medium">
+            <span>市场连板高度</span>
+            <span id="ld-leader-tag" class="truncate max-w-[90px] rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">--</span>
+          </div>
+          <div id="ld-max-boards" class="tabular-nums mt-1 text-xl sm:text-2xl font-bold text-red-600">-- 板</div>
+          <div id="ld-leaders" class="mt-0.5 truncate text-[11px] text-slate-600">龙头：加载中</div>
+        </div>
+
+        <div class="rounded-xl border border-amber-200 bg-gradient-to-br from-amber-50/70 to-white p-3">
+          <div class="text-[11px] text-amber-800 font-medium">涨停家数（连板 / 首板）</div>
+          <div id="ld-zt-count" class="tabular-nums mt-1 text-xl sm:text-2xl font-bold text-slate-900">-- 家</div>
+          <div id="ld-zt-split" class="mt-0.5 text-[11px] text-slate-600">连板 -- 家 · 首板 -- 家</div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+          <div class="text-[11px] text-slate-600 font-medium">炸板家数 / 炸板率</div>
+          <div id="ld-zb-rate" class="tabular-nums mt-1 text-xl sm:text-2xl font-bold text-slate-900">--%</div>
+          <div id="ld-zb-count" class="mt-0.5 text-[11px] text-slate-500">炸板 -- 家</div>
+        </div>
+
+        <div class="rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50/70 to-white p-3">
+          <div class="text-[11px] text-emerald-800 font-medium">跌停家数（亏钱效应）</div>
+          <div id="ld-dt-count" class="tabular-nums mt-1 text-xl sm:text-2xl font-bold text-emerald-600">-- 家</div>
+          <div id="ld-dt-sub" class="mt-0.5 text-[11px] text-slate-600">最高连跌 -- 板</div>
+        </div>
+      </div>
+
+      <!-- Hot Limit-Up Industry Filter Pills -->
+      <div class="mb-4 flex flex-wrap items-center gap-1.5">
+        <span class="text-[11px] font-semibold text-slate-500">涨停题材聚焦：</span>
+        <div id="ladder-industry-pills" class="no-scrollbar flex max-w-full items-center gap-1.5 overflow-x-auto py-0.5"></div>
+      </div>
+
+      <!-- Tiered Consecutive Limit-Up Cards -->
+      <div id="ladder-tiers" class="space-y-3">
+        <div class="rounded-xl border border-dashed border-slate-200 py-8 text-center text-xs text-slate-400">正在同步最新交易日连板梯队数据…</div>
+      </div>
+    </section>
+
+    <!-- UPGRADED MODULE: 每日板块资金流向 (Daily Sector & Concept Capital Flow) -->
+    <section id="sec-sectors" class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-sm scroll-mt-32">
+      <div class="mb-4 flex flex-wrap items-start justify-between gap-2.5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-base font-bold text-slate-900">每日板块资金流向（行业 × 热门概念多空分布）</h2>
+            <span id="sector-date-badge" class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-200">同花顺日度自动更新</span>
+          </div>
+          <p class="mt-0.5 text-xs text-slate-500">每日收盘自动更新行业与热门概念主力资金净流入/流出排行、板块涨跌幅与领涨龙头</p>
+        </div>
+        <div class="inline-flex w-full sm:w-auto rounded-lg bg-slate-100 p-1 text-xs font-medium" role="group" aria-label="板块视角切换">
+          <button type="button" class="sector-tab flex-1 sm:flex-none rounded-md bg-white px-2.5 py-1.5 text-slate-900 shadow-sm transition" data-stab="industry_today">当日行业</button>
+          <button type="button" class="sector-tab flex-1 sm:flex-none rounded-md px-2.5 py-1.5 text-slate-600 transition hover:text-slate-900" data-stab="industry_5d">5日行业</button>
+          <button type="button" class="sector-tab flex-1 sm:flex-none rounded-md px-2.5 py-1.5 text-slate-600 transition hover:text-slate-900" data-stab="concept_today">当日概念</button>
+        </div>
+      </div>
+
+      <!-- Top 3 Dynamic Sector Summary Cards -->
+      <div class="mb-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
+        <div class="rounded-xl border border-red-200 bg-gradient-to-br from-red-50/80 to-white p-3.5">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-bold text-red-900">主力净流入榜首</span>
+            <span id="sec-top-in-pct" class="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">--</span>
+          </div>
+          <div class="mt-1.5 flex items-baseline justify-between gap-2">
+            <span id="sec-top-in-name" class="truncate text-base sm:text-lg font-bold text-slate-900">--</span>
+            <span id="sec-top-in-val" class="tabular-nums shrink-0 text-lg sm:text-xl font-bold text-red-600">--</span>
+          </div>
+          <p id="sec-top-in-sub" class="mt-1 truncate text-[11px] text-slate-600">领涨股：--</p>
+        </div>
+
+        <div class="rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50/70 to-white p-3.5">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-bold text-emerald-900">主力净流出榜首</span>
+            <span id="sec-top-out-pct" class="rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">--</span>
+          </div>
+          <div class="mt-1.5 flex items-baseline justify-between gap-2">
+            <span id="sec-top-out-name" class="truncate text-base sm:text-lg font-bold text-slate-900">--</span>
+            <span id="sec-top-out-val" class="tabular-nums shrink-0 text-lg sm:text-xl font-bold text-emerald-600">--</span>
+          </div>
+          <p id="sec-top-out-sub" class="mt-1 truncate text-[11px] text-slate-600">领涨股：--</p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-bold text-slate-800">板块资金多空广度</span>
+            <span id="sec-breadth-ratio" class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-white">--</span>
+          </div>
+          <div id="sec-breadth-counts" class="tabular-nums mt-1.5 text-base sm:text-lg font-bold text-slate-900">-- 流入 / -- 流出</div>
+          <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-emerald-200">
+            <div id="sec-breadth-bar" class="h-full bg-red-500 transition-all duration-300" style="width: 50%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <!-- Diverging Horizontal Sector Bar Chart -->
+        <div class="lg:col-span-7">
+          <div class="mb-2 flex items-center justify-between text-xs">
+            <span id="sector-chart-title" class="font-semibold text-slate-800">当日行业主力资金净流向多空 TOP 对比（亿元）</span>
+            <span class="text-[11px] text-slate-400">红=流入 · 绿=流出</span>
+          </div>
+          <div class="relative h-72 sm:h-80">
+            <canvas id="sectorFlowChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Sector Rotation Matrix Cards -->
+        <div class="flex flex-col justify-between lg:col-span-5">
+          <div>
+            <div class="mb-2 flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-800">板块资金明细卡</span>
+              <div class="flex gap-1">
+                <button type="button" class="sec-dir-btn rounded bg-slate-900 px-2 py-0.5 text-[11px] font-medium text-white" data-sdir="all">全部</button>
+                <button type="button" class="sec-dir-btn rounded bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 hover:bg-slate-200" data-sdir="in">净流入</button>
+                <button type="button" class="sec-dir-btn rounded bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 hover:bg-slate-200" data-sdir="out">净流出</button>
+              </div>
+            </div>
+            <div id="sector-cards" class="grid max-h-80 grid-cols-1 gap-2 overflow-y-auto pr-0.5 sm:grid-cols-2"></div>
+          </div>
+          <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] text-slate-500">
+            <span id="sector-footer-note">数据来源：同花顺行业/概念资金流向（每日收盘自动更新）</span>
+            <a href="https://data.10jqka.com.cn/funds/hyzjl/" target="_blank" rel="noopener noreferrer" class="shrink-0 font-medium text-indigo-600 hover:underline">同花顺 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE: 6-Month Historical Fund Flow Traceability (Auto-Rolling to Latest Month) -->
+    <section id="sec-6m" class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-sm scroll-mt-32">
       <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-base font-bold text-slate-900">近6个月资金流向溯源（2026年6月 – 11月）</h2>
-            <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-200">Wind月度全口径 · 可点击月份下钻</span>
+            <h2 id="sec-6m-title" class="text-base font-bold text-slate-900">近6个月资金流向溯源（自动滚动至最新月份）</h2>
+            <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-200">历史Wind + 当月实测自动合并</span>
           </div>
-          <p class="mt-0.5 text-xs text-slate-500">还原2026年“上半年离场 → 7月年中大转向 → 8月逢高减持 → 10–11月国家队持续稳市”完整资金周期</p>
+          <p class="mt-0.5 text-xs text-slate-500">历史月度采用Wind全口径，最新月份由每日宽基ETF实测数据自动汇总滚动更新</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button id="toggle-6m-cum" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-indigo-300 bg-indigo-50 px-2.5 py-1.5 text-xs font-medium text-indigo-800 transition hover:bg-indigo-100">
             <span id="dot-6m-cum" class="h-2 w-2 rounded-full bg-indigo-500"></span>
-            <span>叠加6个月累计曲线</span>
+            <span>叠加累计曲线</span>
           </button>
           <button id="toggle-6m-theme" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50">
             <span id="dot-6m-theme" class="h-2 w-2 rounded-full bg-slate-300"></span>
@@ -321,33 +480,33 @@
         </div>
       </div>
 
-      <!-- 6-Month Summary Ribbon -->
-      <div class="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <!-- 6-Month Summary Ribbon (Dynamic) -->
+      <div class="mb-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
         <div class="rounded-xl border border-slate-100 bg-slate-50 p-3">
           <div class="text-[11px] text-slate-500">近6个月净流向合计</div>
-          <div class="tabular-nums mt-1 text-lg font-bold text-red-600">+10,687.10 亿</div>
-          <div class="mt-0.5 text-[11px] text-slate-500">7–11月下半年达 +12,104.28亿</div>
+          <div id="m6-sum" class="tabular-nums mt-1 text-base sm:text-lg font-bold text-red-600">--</div>
+          <div id="m6-sum-sub" class="mt-0.5 text-[11px] text-slate-500">--</div>
         </div>
         <div class="rounded-xl border border-slate-100 bg-slate-50 p-3">
           <div class="text-[11px] text-slate-500">月度流向胜率</div>
-          <div class="tabular-nums mt-1 text-lg font-bold text-slate-900">4 净流入 / 2 净流出</div>
-          <div class="mt-0.5 text-[11px] text-slate-500">月均净流入 +1,781.18亿</div>
+          <div id="m6-win" class="tabular-nums mt-1 text-base sm:text-lg font-bold text-slate-900">--</div>
+          <div id="m6-avg" class="mt-0.5 text-[11px] text-slate-500">--</div>
         </div>
         <div class="rounded-xl border border-slate-100 bg-slate-50 p-3">
           <div class="text-[11px] text-slate-500">单月峰值流入</div>
-          <div class="tabular-nums mt-1 text-lg font-bold text-red-600">+4,719.15 亿</div>
-          <div class="mt-0.5 text-[11px] text-slate-500">2026年7月（创单月历史记录）</div>
+          <div id="m6-peak" class="tabular-nums mt-1 text-base sm:text-lg font-bold text-red-600">--</div>
+          <div id="m6-peak-sub" class="mt-0.5 text-[11px] text-slate-500">--</div>
         </div>
         <div class="rounded-xl border border-slate-100 bg-slate-50 p-3">
           <div class="text-[11px] text-slate-500">单月最大流出</div>
-          <div class="tabular-nums mt-1 text-lg font-bold text-emerald-600">-1,417.18 亿</div>
-          <div class="mt-0.5 text-[11px] text-slate-500">2026年6月（上半年离场尾声）</div>
+          <div id="m6-trough" class="tabular-nums mt-1 text-base sm:text-lg font-bold text-emerald-600">--</div>
+          <div id="m6-trough-sub" class="mt-0.5 text-[11px] text-slate-500">--</div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <div class="lg:col-span-7">
-          <div class="relative h-72">
+          <div class="relative h-64 sm:h-72">
             <canvas id="sixMonthChart"></canvas>
           </div>
           <!-- Month Selector Pills -->
@@ -359,24 +518,24 @@
           <div>
             <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
               <div>
-                <span id="m-label" class="text-sm font-bold text-slate-900">2026年11月</span>
-                <span id="m-regime" class="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold text-red-700">国常会加力稳市</span>
+                <span id="m-label" class="text-sm font-bold text-slate-900">--</span>
+                <span id="m-regime" class="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold text-red-700">--</span>
               </div>
-              <span id="m-flow" class="tabular-nums text-base font-bold text-red-600">+4,262.10 亿</span>
+              <span id="m-flow" class="tabular-nums text-base font-bold text-red-600">--</span>
             </div>
 
             <p id="m-summary" class="mt-3 text-xs leading-relaxed text-slate-700"></p>
 
             <div class="mt-3 space-y-2">
-              <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">当月核心流向结构（已核验实测）</div>
+              <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">当月核心流向结构</div>
               <div id="m-breakdown" class="space-y-1.5"></div>
             </div>
           </div>
 
           <div class="mt-4 flex items-center justify-between border-t border-slate-200 pt-2.5 text-[11px] text-slate-500">
-            <span id="m-theme-note">行业主题ETF：-112.09亿</span>
-            <a id="m-source" href="https://m.cls.cn/detail/2548560" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-indigo-600 hover:underline">
-              <span>溯源报道</span>
+            <span id="m-theme-note">--</span>
+            <a id="m-source" href="https://www.sse.com.cn/assortment/fund/etf/list/scale/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-indigo-600 hover:underline">
+              <span>数据来源</span>
               <i data-lucide="external-link" class="h-3 w-3"></i>
             </a>
           </div>
@@ -384,27 +543,27 @@
       </div>
     </section>
 
-    <!-- NEW MODULE B: Intuitive Multi-Dimensional Statistics Panel -->
-    <section id="sec-stats" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm scroll-mt-28">
+    <!-- MODULE: Intuitive Multi-Dimensional Statistics Panel -->
+    <section id="sec-stats" class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-sm scroll-mt-32">
       <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 class="text-base font-bold text-slate-900">多维资金统计分析（自定义区间 · 逆势特征量化）</h2>
-          <p class="mt-0.5 text-xs text-slate-500">选择任意起止日期或快捷阶段，直观统计资金胜率、极值分布、强度分级以及“下跌日 vs 上涨日”护盘行为差异</p>
+          <p class="mt-0.5 text-xs text-slate-500">自动同步最新交易日，支持按任意区间或快捷周期统计资金胜率与逆势护盘特征</p>
         </div>
         <!-- Custom Date Range Picker & Presets -->
         <div class="flex flex-wrap items-center gap-2 text-xs">
-          <div class="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1">
+          <div class="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1">
             <label for="stat-start" class="text-slate-500">起</label>
             <input id="stat-start" type="date" value="2026-11-03" class="bg-transparent font-medium text-slate-800 focus:outline-none" />
             <span class="text-slate-300">→</span>
             <label for="stat-end" class="text-slate-500">止</label>
-            <input id="stat-end" type="date" value="2026-11-30" class="bg-transparent font-medium text-slate-800 focus:outline-none" />
+            <input id="stat-end" type="date" value="2026-12-09" class="bg-transparent font-medium text-slate-800 focus:outline-none" />
           </div>
           <div class="flex flex-wrap gap-1">
             <button type="button" class="stat-preset rounded-md bg-slate-900 px-2.5 py-1.5 font-medium text-white transition" data-preset="all">全区间</button>
-            <button type="button" class="stat-preset rounded-md bg-slate-100 px-2.5 py-1.5 font-medium text-slate-700 transition hover:bg-slate-200" data-preset="first-half">11月上半月</button>
-            <button type="button" class="stat-preset rounded-md bg-slate-100 px-2.5 py-1.5 font-medium text-slate-700 transition hover:bg-slate-200" data-preset="second-half">11月下半月</button>
-            <button type="button" class="stat-preset rounded-md bg-slate-100 px-2.5 py-1.5 font-medium text-slate-700 transition hover:bg-slate-200" data-preset="last-week">近一周</button>
+            <button type="button" class="stat-preset rounded-md bg-slate-100 px-2.5 py-1.5 font-medium text-slate-700 transition hover:bg-slate-200" data-preset="this-month">本月至今</button>
+            <button type="button" class="stat-preset rounded-md bg-slate-100 px-2.5 py-1.5 font-medium text-slate-700 transition hover:bg-slate-200" data-preset="last-10">近10日</button>
+            <button type="button" class="stat-preset rounded-md bg-slate-100 px-2.5 py-1.5 font-medium text-slate-700 transition hover:bg-slate-200" data-preset="last-week">近5日</button>
           </div>
         </div>
       </div>
@@ -505,100 +664,21 @@
       </div>
     </section>
 
-    <!-- NEW MODULE C: Sector & Style Capital Flow Section (资金流向板块) -->
-    <section id="sec-sectors" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm scroll-mt-28">
-      <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-base font-bold text-slate-900">资金流向板块全景（风格大类 × 热门行业多空分布）</h2>
-            <span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-semibold text-rose-700 ring-1 ring-inset ring-rose-200">宽基吸金 vs 行业与红利失血</span>
-          </div>
-          <p class="mt-0.5 text-xs text-slate-500">区分“国家队托底宽基”与“市场机构调仓行业板块”的资金流向分化，把握主线与避雷失血板块</p>
-        </div>
-        <div class="inline-flex rounded-lg bg-slate-100 p-1 text-xs font-medium" role="group" aria-label="板块视角切换">
-          <button type="button" class="sector-tab rounded-md bg-white px-2.5 py-1.5 text-slate-900 shadow-sm transition" data-stab="etf-sector">行业主题多空榜</button>
-          <button type="button" class="sector-tab rounded-md px-2.5 py-1.5 text-slate-600 transition hover:text-slate-900" data-stab="index-h2">下半年宽基指数吸金榜</button>
-        </div>
-      </div>
-
-      <!-- Top 3 Broad Category Comparison Cards -->
-      <div class="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div class="rounded-xl border border-red-200 bg-gradient-to-br from-red-50/80 to-white p-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-red-900">宽基指数板块（国家队主力）</span>
-            <span class="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">强力吸金</span>
-          </div>
-          <div class="tabular-nums mt-2 text-2xl font-bold text-red-600">+4,573.87 亿</div>
-          <p class="mt-1 text-[11px] text-slate-600">2026年11月创单月历史新高（招商证券），沪深300为主轴，中证1000/500接棒。</p>
-        </div>
-
-        <div class="rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50/70 to-white p-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-emerald-900">行业与主题板块（机构博弈）</span>
-            <span class="rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">整体流出</span>
-          </div>
-          <div class="tabular-nums mt-2 text-2xl font-bold text-emerald-600">-112.09 亿</div>
-          <p class="mt-1 text-[11px] text-slate-600">11月截至27日整体净流出（财联社/Wind），内部高度分化：机器人/AI吸金，证券/煤炭/银行流出。</p>
-        </div>
-
-        <div class="rounded-xl border border-teal-200 bg-gradient-to-br from-teal-50/70 to-white p-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-teal-900">红利/策略指数板块</span>
-            <span class="rounded bg-teal-700 px-1.5 py-0.5 text-[10px] font-semibold text-white">显著失血</span>
-          </div>
-          <div class="tabular-nums mt-2 text-2xl font-bold text-emerald-600">-139.49 亿</div>
-          <p class="mt-1 text-[11px] text-slate-600">11月为年内净流出第二高月份（财联社），高股息红利低波遭兑现，资金转向超跌成长与宽基。</p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <!-- Diverging Horizontal Sector Bar Chart -->
-        <div class="lg:col-span-7">
-          <div class="mb-2 flex items-center justify-between text-xs">
-            <span id="sector-chart-title" class="font-semibold text-slate-800">近期热门行业/策略代表ETF净流向多空对比（亿元）</span>
-            <span class="text-[11px] text-slate-400">红=净流入 · 绿=净流出</span>
-          </div>
-          <div class="relative h-72">
-            <canvas id="sectorFlowChart"></canvas>
-          </div>
-        </div>
-
-        <!-- Sector Rotation Matrix Cards -->
-        <div class="flex flex-col justify-between lg:col-span-5">
-          <div>
-            <div class="mb-2 flex items-center justify-between text-xs">
-              <span class="font-semibold text-slate-800">重点板块资金风向标（点击筛选查看逻辑）</span>
-              <div class="flex gap-1">
-                <button type="button" class="sec-dir-btn rounded bg-slate-900 px-2 py-0.5 text-[11px] font-medium text-white" data-sdir="all">全部</button>
-                <button type="button" class="sec-dir-btn rounded bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 hover:bg-slate-200" data-sdir="in">净流入</button>
-                <button type="button" class="sec-dir-btn rounded bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 hover:bg-slate-200" data-sdir="out">净流出</button>
-              </div>
-            </div>
-            <div id="sector-cards" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
-          </div>
-          <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] text-slate-500">
-            <span>注：行业流入取11/23–11/27周度，红利/券商取11月实测</span>
-            <a href="https://www.nbd.com.cn/articles/2026-11-28/4661916.html" target="_blank" rel="noopener noreferrer" class="font-medium text-indigo-600 hover:underline">每经周报 ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Lower Analytics Grid: ETF Structural Breakdown & Daily Ledger Table -->
-    <section id="sec-ledger" class="grid grid-cols-1 gap-6 lg:grid-cols-12 scroll-mt-28">
+    <section id="sec-ledger" class="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12 scroll-mt-32">
       <!-- Left: Core ETF Breakdown -->
-      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-5">
+      <div class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-sm lg:col-span-5">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-bold text-slate-900">国家队重仓宽基结构拆解</h2>
-            <p id="etf-sub" class="mt-0.5 text-xs text-slate-500">截至2026-11-30 近20日净流入TOP5宽基ETF（亿元）</p>
+            <p id="etf-sub" class="mt-0.5 text-xs text-slate-500">自动同步最新交易日核心宽基ETF净流向拆解（亿元）</p>
           </div>
         </div>
 
         <div class="mb-4 inline-flex w-full rounded-lg bg-slate-100 p-1 text-xs font-medium">
-          <button type="button" class="etf-tab flex-1 rounded-md bg-white px-2 py-1.5 text-slate-900 shadow-sm transition" data-tab="top20d">近20日TOP5</button>
-          <button type="button" class="etf-tab flex-1 rounded-md px-2 py-1.5 text-slate-600 transition hover:text-slate-900" data-tab="nov27">11/27稳市日</button>
-          <button type="button" class="etf-tab flex-1 rounded-md px-2 py-1.5 text-slate-600 transition hover:text-slate-900" data-tab="phase">阶段结构迁移</button>
+          <button type="button" class="etf-tab flex-1 rounded-md bg-white px-2 py-1.5 text-slate-900 shadow-sm transition" data-tab="latest_daily">最新单日</button>
+          <button type="button" class="etf-tab flex-1 rounded-md px-2 py-1.5 text-slate-600 transition hover:text-slate-900" data-tab="rolling_5d">近5日累计</button>
+          <button type="button" class="etf-tab flex-1 rounded-md px-2 py-1.5 text-slate-600 transition hover:text-slate-900" data-tab="top20d">11月基准</button>
         </div>
 
         <div class="relative h-64">
@@ -673,6 +753,32 @@
       </div>
     </footer>
   </main>
+
+  <!-- Mobile Bottom Quick-Nav Bar (Phone only) -->
+  <nav class="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur sm:hidden" aria-label="移动端快捷导航">
+    <div class="grid grid-cols-5 text-[11px] font-medium text-slate-600">
+      <a href="#sec-daily" class="flex flex-col items-center gap-0.5 py-2 active:text-red-600">
+        <i data-lucide="activity" class="h-4 w-4"></i>
+        <span>国家队</span>
+      </a>
+      <a href="#sec-ladder" class="flex flex-col items-center gap-0.5 py-2 text-red-600 font-semibold">
+        <i data-lucide="flame" class="h-4 w-4"></i>
+        <span>连板梯队</span>
+      </a>
+      <a href="#sec-sectors" class="flex flex-col items-center gap-0.5 py-2 text-indigo-600 font-semibold">
+        <i data-lucide="bar-chart-3" class="h-4 w-4"></i>
+        <span>板块资金</span>
+      </a>
+      <a href="#sec-6m" class="flex flex-col items-center gap-0.5 py-2 active:text-red-600">
+        <i data-lucide="calendar-range" class="h-4 w-4"></i>
+        <span>6月溯源</span>
+      </a>
+      <a href="#sec-ledger" class="flex flex-col items-center gap-0.5 py-2 active:text-red-600">
+        <i data-lucide="table-2" class="h-4 w-4"></i>
+        <span>台账</span>
+      </a>
+    </div>
+  </nav>
 
   <!-- Modal: Add / Update Daily Record & Reset -->
   <div id="add-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
@@ -921,22 +1027,29 @@
     // =========================================================================
     let state = {
       data: [],
+      reviewData: null,
+      updatedAt: '',
       range: 20,
       model: 'balanced',
       showCum5: false,
       highlightCounter: true,
-      selectedDate: '2026-11-27',
-      etfTab: 'top20d',
+      selectedDate: '2026-11-30',
+      etfTab: 'latest_daily',
       tableFilter: 'all',
       tableSort: 'date-desc',
-      // New states
-      selectedMonthIdx: 5, // 2026-11
+      // Rolling 6-month & stats
+      selectedMonthIdx: -1, // -1 means auto-select latest month
       show6mCum: true,
       show6mTheme: false,
       statStart: '2026-11-03',
-      statEnd: '2026-11-30',
-      sectorTab: 'etf-sector',
-      sectorDirFilter: 'all'
+      statEnd: '2026-12-09',
+      // Sector flow states
+      sectorTab: 'industry_today',
+      sectorDirFilter: 'all',
+      // Limit-up ladder states
+      ladderDate: '',
+      ladderIndustry: 'all',
+      ladderShowAllFirst: false
     };
 
     let flowChartInstance = null;
@@ -1339,17 +1452,104 @@
     }
 
     // =========================================================================
-    // 5. Render Functions (NEW: 6-Month Traceability)
+    // 5. Render Functions (Dynamic Rolling 6-Month Traceability)
     // =========================================================================
+    function getDynamicSixMonthData() {
+      const base = SIX_MONTH_DATA.map(m => ({ ...m }));
+      const baseMonths = new Set(base.map(m => m.month));
+
+      // Aggregate any months beyond 2026-11 from live daily_flows.json
+      const extraByMonth = {};
+      (state.data || []).forEach(d => {
+        if (!d.date || d.date.length < 7) return;
+        const ym = d.date.slice(0, 7);
+        if (baseMonths.has(ym)) return;
+        if (!extraByMonth[ym]) extraByMonth[ym] = [];
+        extraByMonth[ym].push(d);
+      });
+
+      Object.keys(extraByMonth).sort().forEach(ym => {
+        const rows = extraByMonth[ym].sort((a, b) => a.date.localeCompare(b.date));
+        const total = Number(rows.reduce((acc, r) => acc + Number(r.flow || 0), 0).toFixed(2));
+        const posDays = rows.filter(r => r.flow > 0).length;
+        const negDays = rows.length - posDays;
+        const peak = rows.reduce((best, r) => (r.flow > best.flow ? r : best), rows[0]);
+        const trough = rows.reduce((best, r) => (r.flow < best.flow ? r : best), rows[0]);
+        const [y, m] = ym.split('-');
+        const lastDate = rows[rows.length - 1].date;
+        base.push({
+          month: ym,
+          label: `${y}年${Number(m)}月`,
+          stockEtf: total,
+          themeEtf: null,
+          regime: total >= 0 ? '当月实测净流入' : '当月实测净流出',
+          regimeTone: total >= 0 ? 'red' : 'green',
+          summary: `截至 ${lastDate}，本月已统计 ${rows.length} 个交易日（核心宽基ETF官方交易所份额口径），累计净${total >= 0 ? '流入' : '流出'} ${Math.abs(total).toFixed(2)} 亿元，其中净流入 ${posDays} 日、净流出 ${negDays} 日。`,
+          themeNote: `当月日度实测汇总（截至 ${lastDate}）`,
+          breakdown: [
+            { name: `本月已交易天数（截至 ${lastDate.slice(5)}）`, val: `${rows.length} 个交易日 (${posDays}入/${negDays}出)`, tone: total >= 0 ? 'red' : 'green' },
+            { name: `单日最大净流入（${peak.date.slice(5)}）`, val: `${fmtFlow(peak.flow)} 亿元`, tone: peak.flow >= 0 ? 'red' : 'green' },
+            { name: `单日最大净流出（${trough.date.slice(5)}）`, val: `${fmtFlow(trough.flow)} 亿元`, tone: trough.flow >= 0 ? 'red' : 'green' }
+          ],
+          url: 'https://www.sse.com.cn/assortment/fund/etf/list/scale/'
+        });
+      });
+
+      return base.slice(-6);
+    }
+
     function renderSixMonthSection() {
+      const monthList = getDynamicSixMonthData();
+      if (!monthList.length) return;
+      if (state.selectedMonthIdx < 0 || state.selectedMonthIdx >= monthList.length) {
+        state.selectedMonthIdx = monthList.length - 1;
+      }
+
+      // Update Section Title, Summary Ribbon & KPI 4 dynamically
+      const firstM = monthList[0];
+      const lastM = monthList[monthList.length - 1];
+      const total6m = monthList.reduce((acc, m) => acc + m.stockEtf, 0);
+      const inMonths = monthList.filter(m => m.stockEtf >= 0).length;
+      const outMonths = monthList.length - inMonths;
+      const avg6m = total6m / monthList.length;
+      const peakM = monthList.reduce((b, m) => (m.stockEtf > b.stockEtf ? m : b), monthList[0]);
+      const troughM = monthList.reduce((b, m) => (m.stockEtf < b.stockEtf ? m : b), monthList[0]);
+
+      const titleEl = document.getElementById('sec-6m-title');
+      if (titleEl) titleEl.textContent = `近6个月资金流向溯源（${firstM.label} – ${lastM.label}）`;
+
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      const sumEl = document.getElementById('m6-sum');
+      if (sumEl) {
+        sumEl.textContent = `${fmtFlow(total6m)} 亿`;
+        sumEl.className = `tabular-nums mt-1 text-base sm:text-lg font-bold ${total6m >= 0 ? 'text-red-600' : 'text-emerald-600'}`;
+      }
+      setTxt('m6-sum-sub', `${firstM.month} 至 ${lastM.month} 滚动6月`);
+      setTxt('m6-win', `${inMonths} 净流入 / ${outMonths} 净流出`);
+      setTxt('m6-avg', `月均 ${fmtFlow(avg6m)}亿`);
+      setTxt('m6-peak', `${fmtFlow(peakM.stockEtf)} 亿`);
+      setTxt('m6-peak-sub', `${peakM.label}（${peakM.regime}）`);
+      setTxt('m6-trough', `${fmtFlow(troughM.stockEtf)} 亿`);
+      setTxt('m6-trough-sub', `${troughM.label}（${troughM.regime}）`);
+
+      // Sync KPI 4
+      setTxt('kpi-6m-range', `${firstM.month.slice(2).replace('-', '.')}–${lastM.month.slice(5)}`);
+      const kpiSum = document.getElementById('kpi-6m-sum');
+      if (kpiSum) {
+        kpiSum.textContent = `${fmtFlow(total6m)} 亿`;
+        kpiSum.className = `tabular-nums text-lg sm:text-2xl font-bold ${total6m >= 0 ? 'text-red-600' : 'text-emerald-600'}`;
+      }
+      setTxt('kpi-6m-win', `${inMonths}入/${outMonths}出`);
+      setTxt('kpi-6m-sub', `${lastM.label}：${fmtFlow(lastM.stockEtf)}亿`);
+
       const ctx = document.getElementById('sixMonthChart').getContext('2d');
-      const labels = SIX_MONTH_DATA.map(m => m.month);
-      const flows = SIX_MONTH_DATA.map(m => m.stockEtf);
+      const labels = monthList.map(m => m.month);
+      const flows = monthList.map(m => m.stockEtf);
 
       let running = 0;
       const cumFlows = flows.map(v => { running += v; return Number(running.toFixed(2)); });
 
-      const barColors = SIX_MONTH_DATA.map((m, idx) => {
+      const barColors = monthList.map((m, idx) => {
         if (idx === state.selectedMonthIdx) return m.stockEtf >= 0 ? '#991b1b' : '#065f46';
         return m.stockEtf >= 0 ? 'rgba(220, 38, 38, 0.82)' : 'rgba(16, 185, 129, 0.82)';
       });
@@ -1357,7 +1557,7 @@
       const datasets = [
         {
           type: 'bar',
-          label: '股票型ETF月度净流向（亿元）',
+          label: '月度宽基/股票ETF净流向（亿元）',
           data: flows,
           backgroundColor: barColors,
           borderRadius: 6,
@@ -1370,8 +1570,8 @@
         datasets.push({
           type: 'bar',
           label: '行业主题ETF月度流向（已披露月份，亿元）',
-          data: SIX_MONTH_DATA.map(m => m.themeEtf),
-          backgroundColor: SIX_MONTH_DATA.map(m => (m.themeEtf !== null && m.themeEtf >= 0) ? '#f59e0b' : '#0d9488'),
+          data: monthList.map(m => m.themeEtf),
+          backgroundColor: monthList.map(m => (m.themeEtf !== null && m.themeEtf >= 0) ? '#f59e0b' : '#0d9488'),
           borderRadius: 5,
           yAxisID: 'y',
           order: 1
@@ -1408,13 +1608,13 @@
             }
           },
           plugins: {
-            legend: { position: 'top', align: 'start', labels: { boxWidth: 12, usePointStyle: true, font: { size: 11 } } },
+            legend: { position: 'top', align: 'start', labels: { boxWidth: 10, usePointStyle: true, font: { size: 11 } } },
             tooltip: {
               backgroundColor: 'rgba(15, 23, 42, 0.94)',
               padding: 10,
               callbacks: {
                 title: (items) => {
-                  const m = SIX_MONTH_DATA[items[0].dataIndex];
+                  const m = monthList[items[0].dataIndex];
                   return `${m.label} · ${m.regime}`;
                 }
               }
@@ -1422,8 +1622,8 @@
           },
           scales: {
             x: { grid: { display: false }, ticks: { font: { size: 11 }, color: '#64748b' } },
-            y: { position: 'left', title: { display: true, text: '月度净流向（亿元）', font: { size: 11 }, color: '#64748b' }, grid: { color: '#f1f5f9' }, ticks: { font: { size: 11 }, color: '#64748b' } },
-            y1: { position: 'right', display: state.show6mCum, title: { display: true, text: '6月累计（亿元）', font: { size: 11 }, color: '#4f46e5' }, grid: { drawOnChartArea: false }, ticks: { font: { size: 11 }, color: '#4f46e5' } }
+            y: { position: 'left', grid: { color: '#f1f5f9' }, ticks: { font: { size: 10 }, color: '#64748b' } },
+            y1: { position: 'right', display: state.show6mCum, grid: { drawOnChartArea: false }, ticks: { font: { size: 10 }, color: '#4f46e5' } }
           }
         }
       });
@@ -1431,7 +1631,7 @@
       // Month selector pills
       const pillsEl = document.getElementById('month-pills');
       pillsEl.innerHTML = '';
-      SIX_MONTH_DATA.forEach((m, idx) => {
+      monthList.forEach((m, idx) => {
         const b = document.createElement('button');
         b.type = 'button';
         const active = idx === state.selectedMonthIdx;
@@ -1447,7 +1647,7 @@
       });
 
       // Detail Card
-      const cur = SIX_MONTH_DATA[state.selectedMonthIdx] || SIX_MONTH_DATA[5];
+      const cur = monthList[state.selectedMonthIdx] || lastM;
       document.getElementById('m-label').textContent = cur.label;
       const regEl = document.getElementById('m-regime');
       regEl.textContent = cur.regime;
@@ -1590,11 +1790,271 @@
     }
 
     // =========================================================================
-    // 7. Render Functions (NEW: Sector Capital Flow Section)
+    // 7A. Render Functions (Header Meta & Daily Limit-Up Ladder 每日连板梯队)
+    // =========================================================================
+    function updateHeaderMeta() {
+      const sorted = [...(state.data || [])].sort((a, b) => a.date.localeCompare(b.date));
+      const dailyLatest = sorted.length ? sorted[sorted.length - 1].date : '--';
+      const dailyFirst = sorted.length ? sorted[0].date : '--';
+      const reviewLatest = (state.reviewData && state.reviewData.latest_trade_date) || dailyLatest;
+      const latestDate = reviewLatest > dailyLatest ? reviewLatest : dailyLatest;
+
+      const badge = document.getElementById('header-latest-badge');
+      if (badge) {
+        badge.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-red-500"></span><span>最新：${latestDate}</span>`;
+      }
+      const sub = document.getElementById('header-subtitle');
+      if (sub) {
+        const syncTime = (state.reviewData && state.reviewData.updated_at) || state.updatedAt || '';
+        sub.textContent = `日度实测：${dailyFirst} 至 ${dailyLatest}${syncTime ? ' · 更新于 ' + syncTime.replace(' CST', '') : ''}`;
+      }
+    }
+
+    function renderLadderSection() {
+      const review = state.reviewData;
+      const tiersEl = document.getElementById('ladder-tiers');
+      const pillsEl = document.getElementById('ladder-date-pills');
+      const indPillsEl = document.getElementById('ladder-industry-pills');
+      if (!tiersEl) return;
+
+      const history = review && review.limit_up_history ? review.limit_up_history : null;
+      const dates = history ? Object.keys(history).sort() : [];
+      if (!dates.length) {
+        tiersEl.innerHTML = '<div class="rounded-xl border border-dashed border-slate-200 py-8 text-center text-xs text-slate-400">暂无连板梯队数据，请先运行 GitHub Actions 抓取最新交易日数据。</div>';
+        return;
+      }
+
+      if (!state.ladderDate || !history[state.ladderDate]) {
+        state.ladderDate = dates[dates.length - 1];
+      }
+
+      const dayData = history[state.ladderDate];
+      const sm = dayData.summary || {};
+
+      // Date badge & 5-day switcher pills
+      const badge = document.getElementById('ladder-date-badge');
+      if (badge) badge.textContent = `交易日：${dayData.date}（自动更新）`;
+
+      if (pillsEl) {
+        pillsEl.innerHTML = '';
+        dates.slice().reverse().forEach(d => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          const active = d === state.ladderDate;
+          b.className = active
+            ? 'whitespace-nowrap rounded-md bg-white px-2.5 py-1 text-slate-900 font-semibold shadow-sm transition'
+            : 'whitespace-nowrap rounded-md px-2.5 py-1 text-slate-600 transition hover:text-slate-900';
+          b.textContent = d.slice(5);
+          b.addEventListener('click', () => {
+            state.ladderDate = d;
+            state.ladderIndustry = 'all';
+            state.ladderShowAllFirst = false;
+            renderLadderSection();
+          });
+          pillsEl.appendChild(b);
+        });
+      }
+
+      // 4 Sentiment KPI cards
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setTxt('ld-max-boards', `${sm.max_boards || 0} 连板`);
+      const leaders = (sm.leaders && sm.leaders.length) ? sm.leaders : [];
+      setTxt('ld-leader-tag', leaders[0] || '无连板');
+      setTxt('ld-leaders', leaders.length ? `空间龙头：${leaders.join(' / ')}` : '当日无2板以上个股');
+      setTxt('ld-zt-count', `${sm.zt_count || 0} 家`);
+      setTxt('ld-zt-split', `连板 ${sm.lianban_count || 0} 家 · 首板 ${sm.first_board_count || 0} 家`);
+      setTxt('ld-zb-rate', `${(sm.zb_rate || 0).toFixed(1)}%`);
+      setTxt('ld-zb-count', `炸板 ${sm.zb_count || 0} 家`);
+      setTxt('ld-dt-count', `${sm.dt_count || 0} 家`);
+      setTxt('ld-dt-sub', sm.max_dt_boards ? `最高连跌 ${sm.max_dt_boards} 板` : '跌停情绪平稳');
+
+      // Hot industry filter pills
+      if (indPillsEl) {
+        indPillsEl.innerHTML = '';
+        const makePill = (label, key, count) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          const active = state.ladderIndustry === key;
+          b.className = active
+            ? 'whitespace-nowrap rounded-full bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white transition'
+            : 'whitespace-nowrap rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600 transition hover:bg-slate-200';
+          b.textContent = count !== undefined ? `${label} (${count})` : label;
+          b.addEventListener('click', () => {
+            state.ladderIndustry = active ? 'all' : key;
+            renderLadderSection();
+          });
+          indPillsEl.appendChild(b);
+        };
+        makePill('全部题材', 'all', sm.zt_count || 0);
+        (dayData.hot_industries || []).forEach(ind => makePill(ind.name, ind.name, ind.count));
+      }
+
+      // Render tiers (highest board -> 1st board)
+      const tiers = dayData.tiers || [];
+      const htmlParts = [];
+
+      tiers.forEach(tier => {
+        const filteredStocks = state.ladderIndustry === 'all'
+          ? tier.stocks
+          : tier.stocks.filter(s => s.industry === state.ladderIndustry);
+        if (!filteredStocks.length) return;
+
+        const b = tier.boards;
+        const isTop = b === sm.max_boards && b >= 2;
+        const isFirst = b === 1;
+
+        let badgeCls = 'bg-slate-800 text-white';
+        let wrapCls = 'border-slate-200 bg-slate-50/50';
+        if (isTop) {
+          badgeCls = 'bg-gradient-to-r from-red-600 to-rose-600 text-white shadow-xs';
+          wrapCls = 'border-red-200 bg-red-50/40';
+        } else if (b >= 3) {
+          badgeCls = 'bg-orange-600 text-white';
+          wrapCls = 'border-orange-200 bg-orange-50/35';
+        } else if (b === 2) {
+          badgeCls = 'bg-amber-500 text-white';
+          wrapCls = 'border-amber-200 bg-amber-50/30';
+        }
+
+        const limit = (isFirst && !state.ladderShowAllFirst) ? 12 : filteredStocks.length;
+        const shownStocks = filteredStocks.slice(0, limit);
+
+        const cardsHtml = shownStocks.map(s => `
+          <div class="rounded-xl border border-slate-200/90 bg-white p-2.5 shadow-2xs transition hover:border-slate-300">
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="truncate text-xs sm:text-[13px] font-bold text-slate-900">${s.name}</span>
+                <span class="tabular-nums shrink-0 text-[10px] text-slate-400">${s.code}</span>
+              </div>
+              <span class="shrink-0 rounded bg-red-50 px-1.5 py-0.5 text-[10px] font-semibold text-red-700">${s.industry}</span>
+            </div>
+            <div class="mt-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] text-slate-500 tabular-nums">
+              <span>首封 <strong class="text-slate-700">${s.first_time}</strong></span>
+              <span>封单 <strong class="text-red-600">${s.seal_yi >= 0.01 ? s.seal_yi.toFixed(2) + '亿' : '<0.01亿'}</strong></span>
+              <span>换手 ${s.turnover_rate.toFixed(1)}%</span>
+              ${s.open_times > 0 ? `<span class="text-amber-700">炸${s.open_times}次</span>` : '<span class="text-emerald-600">回封稳</span>'}
+            </div>
+            ${b >= 2 ? `<div class="mt-1 flex items-center justify-between text-[10px] text-slate-400 tabular-nums"><span>涨停统计：${s.stats}</span><span>现价 ${s.price.toFixed(2)} · 流通 ${s.mkt_cap_yi}亿</span></div>` : ''}
+          </div>
+        `).join('');
+
+        const expandBtnHtml = (isFirst && filteredStocks.length > 12)
+          ? `<div class="mt-2.5 text-center">
+               <button type="button" id="btn-toggle-first-boards" class="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50">
+                 ${state.ladderShowAllFirst ? '收起首板列表 ▲' : `展开剩余 ${filteredStocks.length - 12} 只首板涨停股 ▼`}
+               </button>
+             </div>`
+          : '';
+
+        htmlParts.push(`
+          <div class="rounded-xl border ${wrapCls} p-3">
+            <div class="mb-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center rounded-lg px-2.5 py-0.5 text-xs font-bold ${badgeCls}">
+                  ${isFirst ? '首板 (1连板)' : `${b} 连板`}
+                </span>
+                <span class="text-xs font-semibold text-slate-600">${filteredStocks.length} 只</span>
+                ${isTop ? '<span class="rounded bg-red-100 px-1.5 py-0.5 text-[10px] font-semibold text-red-700">最高空间板</span>' : ''}
+              </div>
+              <span class="text-[11px] text-slate-400">按首封时间排序</span>
+            </div>
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              ${cardsHtml}
+            </div>
+            ${expandBtnHtml}
+          </div>
+        `);
+      });
+
+      tiersEl.innerHTML = htmlParts.length
+        ? htmlParts.join('')
+        : '<div class="rounded-xl border border-dashed border-slate-200 py-6 text-center text-xs text-slate-400">当前筛选题材下暂无涨停个股</div>';
+
+      const toggleBtn = document.getElementById('btn-toggle-first-boards');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          state.ladderShowAllFirst = !state.ladderShowAllFirst;
+          renderLadderSection();
+        });
+      }
+    }
+
+    // =========================================================================
+    // 7B. Render Functions (Dynamic Daily Sector Capital Flow 每日板块资金流向)
     // =========================================================================
     function renderSectorSection() {
-      const cfg = SECTOR_CHART_DATA[state.sectorTab];
-      document.getElementById('sector-chart-title').textContent = cfg.title;
+      const sf = state.reviewData && state.reviewData.sector_flow ? state.reviewData.sector_flow : null;
+      const tabKey = state.sectorTab || 'industry_today';
+      const bucket = sf && sf[tabKey] ? sf[tabKey] : null;
+
+      const badge = document.getElementById('sector-date-badge');
+      if (badge && sf && sf.date) {
+        badge.textContent = `数据日期：${sf.date}（同花顺自动更新）`;
+      }
+
+      const tabNames = {
+        industry_today: '当日行业主力资金净流向 TOP 对比（亿元）',
+        industry_5d: '近5日行业主力资金累计净流向 TOP 对比（亿元）',
+        concept_today: '当日热门概念主力资金净流向 TOP 对比（亿元）'
+      };
+      const titleEl = document.getElementById('sector-chart-title');
+      if (titleEl) titleEl.textContent = tabNames[tabKey] || '板块资金净流向对比（亿元）';
+
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+
+      if (!bucket || (!bucket.top_in.length && !bucket.top_out.length)) {
+        // Fallback to static snapshot when offline
+        const fallback = SECTOR_CHART_DATA['etf-sector'];
+        const ctx = document.getElementById('sectorFlowChart').getContext('2d');
+        if (sectorFlowChartInstance) sectorFlowChartInstance.destroy();
+        sectorFlowChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: fallback.labels,
+            datasets: [{
+              label: '净流向（亿元）',
+              data: fallback.values,
+              backgroundColor: fallback.values.map(v => v >= 0 ? 'rgba(220, 38, 38, 0.85)' : 'rgba(16, 185, 129, 0.85)'),
+              borderRadius: 6
+            }]
+          },
+          options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+        });
+        return;
+      }
+
+      // Update Top 3 Summary Cards
+      const topIn = bucket.top_in[0];
+      const topOut = bucket.top_out[0];
+      if (topIn) {
+        setTxt('sec-top-in-name', topIn.name);
+        setTxt('sec-top-in-val', `+${topIn.net.toFixed(2)} 亿`);
+        setTxt('sec-top-in-pct', fmtPct(topIn.pct));
+        setTxt('sec-top-in-sub', topIn.leader ? `领涨：${topIn.leader} (${fmtPct(topIn.leader_pct || 0)})` : `成分股 ${topIn.count || '--'} 家 · 阶段 ${fmtPct(topIn.pct)}`);
+      }
+      if (topOut) {
+        setTxt('sec-top-out-name', topOut.name);
+        setTxt('sec-top-out-val', `${topOut.net.toFixed(2)} 亿`);
+        setTxt('sec-top-out-pct', fmtPct(topOut.pct));
+        setTxt('sec-top-out-sub', topOut.leader ? `领涨：${topOut.leader} (${fmtPct(topOut.leader_pct || 0)})` : `成分股 ${topOut.count || '--'} 家 · 阶段 ${fmtPct(topOut.pct)}`);
+      }
+
+      const inCnt = bucket.in_count || 0;
+      const outCnt = bucket.out_count || 0;
+      const totalCnt = Math.max(1, inCnt + outCnt);
+      const inRatio = Math.round((inCnt / totalCnt) * 100);
+      setTxt('sec-breadth-counts', `${inCnt} 流入 / ${outCnt} 流出`);
+      setTxt('sec-breadth-ratio', `流入占比 ${inRatio}%`);
+      const barEl = document.getElementById('sec-breadth-bar');
+      if (barEl) barEl.style.width = `${inRatio}%`;
+
+      // Chart data: Top 7 inflow + Top 7 outflow
+      const chartRows = [
+        ...bucket.top_in.slice(0, 7),
+        ...bucket.top_out.slice(0, 7).reverse()
+      ];
+      const labels = chartRows.map(r => r.name);
+      const values = chartRows.map(r => r.net);
 
       const ctx = document.getElementById('sectorFlowChart').getContext('2d');
       if (sectorFlowChartInstance) sectorFlowChartInstance.destroy();
@@ -1602,13 +2062,13 @@
       sectorFlowChartInstance = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels: cfg.labels,
+          labels,
           datasets: [{
-            label: '净流向（亿元）',
-            data: cfg.values,
-            backgroundColor: cfg.values.map(v => v >= 0 ? 'rgba(220, 38, 38, 0.85)' : 'rgba(16, 185, 129, 0.85)'),
-            borderRadius: 6,
-            barThickness: 22
+            label: '主力净额（亿元）',
+            data: values,
+            backgroundColor: values.map(v => v >= 0 ? 'rgba(220, 38, 38, 0.85)' : 'rgba(16, 185, 129, 0.85)'),
+            borderRadius: 5,
+            barThickness: 16
           }]
         },
         options: {
@@ -1619,12 +2079,16 @@
             legend: { display: false },
             tooltip: {
               callbacks: {
-                label: (c) => ` 净流向：${c.raw >= 0 ? '+' : ''}${c.raw.toFixed(2)} 亿元`
+                label: (c) => {
+                  const row = chartRows[c.dataIndex];
+                  const pctStr = row ? ` · 涨跌 ${fmtPct(row.pct)}` : '';
+                  return ` 净额：${c.raw >= 0 ? '+' : ''}${c.raw.toFixed(2)} 亿${pctStr}`;
+                }
               }
             }
           },
           scales: {
-            x: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 11 }, color: '#64748b' } },
+            x: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 10 }, color: '#64748b' } },
             y: { grid: { display: false }, ticks: { font: { size: 11 }, color: '#334155' } }
           }
         }
@@ -1632,78 +2096,98 @@
 
       // Render Sector Cards
       const cardsEl = document.getElementById('sector-cards');
-      const list = SECTOR_CARDS_DATA.filter(s => state.sectorDirFilter === 'all' || s.dir === state.sectorDirFilter);
-      cardsEl.innerHTML = list.map(s => `
-        <div class="rounded-xl border ${s.dir === 'in' ? 'border-red-100 bg-red-50/40' : 'border-emerald-100 bg-emerald-50/40'} p-2.5">
-          <div class="flex items-center justify-between gap-1">
-            <span class="text-xs font-bold text-slate-900">${s.name}</span>
-            <span class="tabular-nums text-[11px] font-bold ${s.dir === 'in' ? 'text-red-600' : 'text-emerald-600'}">${s.flow}</span>
+      let cardList = [];
+      if (state.sectorDirFilter === 'in') cardList = bucket.top_in;
+      else if (state.sectorDirFilter === 'out') cardList = bucket.top_out;
+      else cardList = [...bucket.top_in.slice(0, 6), ...bucket.top_out.slice(0, 6)];
+
+      cardsEl.innerHTML = cardList.map(s => {
+        const isIn = s.net >= 0;
+        return `
+          <div class="rounded-xl border ${isIn ? 'border-red-100 bg-red-50/40' : 'border-emerald-100 bg-emerald-50/40'} p-2.5">
+            <div class="flex items-center justify-between gap-1">
+              <span class="truncate text-xs font-bold text-slate-900">${s.name}</span>
+              <span class="tabular-nums shrink-0 text-[11px] font-bold ${isIn ? 'text-red-600' : 'text-emerald-600'}">${isIn ? '+' : ''}${s.net.toFixed(2)}亿</span>
+            </div>
+            <div class="mt-1 flex items-center justify-between text-[11px] text-slate-500 tabular-nums">
+              <span>涨跌 <strong class="${s.pct >= 0 ? 'text-red-600' : 'text-emerald-600'}">${fmtPct(s.pct)}</strong></span>
+              ${s.leader ? `<span class="truncate max-w-[110px]">领涨：${s.leader}</span>` : `<span>${s.count || '--'} 家公司</span>`}
+            </div>
           </div>
-          <div class="mt-0.5 text-[10px] font-medium text-slate-500">代表：${s.rep}</div>
-          <p class="mt-1 text-[11px] leading-snug text-slate-600">${s.logic}</p>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     // =========================================================================
-    // 8. Render Functions (Core ETF Breakdown & Daily Table)
+    // 8. Render Functions (Dynamic Core ETF Breakdown & Daily Table)
     // =========================================================================
     function renderETFChart() {
       const ctx = document.getElementById('etfChart').getContext('2d');
-      const cfg = ETF_BREAKDOWN[state.etfTab];
-      document.getElementById('etf-sub').textContent = cfg.sub;
-      document.getElementById('etf-insight').innerHTML = cfg.insight;
+      const eb = state.reviewData && state.reviewData.etf_breakdown ? state.reviewData.etf_breakdown : null;
+      let labels = [];
+      let values = [];
+      let colors = [];
+      let sub = '';
+      let insight = '';
+
+      if (state.etfTab === 'latest_daily' && eb && eb.latest_daily && eb.latest_daily.items && eb.latest_daily.items.length) {
+        const ld = eb.latest_daily;
+        labels = ld.items.map(x => `${x.name} (${x.code})`);
+        values = ld.items.map(x => x.flow);
+        colors = values.map(v => v >= 0 ? 'rgba(220, 38, 38, 0.85)' : 'rgba(16, 185, 129, 0.85)');
+        sub = `最新交易日 ${ld.date} 核心 ${ld.count} 只宽基ETF逐只净流向（亿元 · 交易所份额口径）`;
+        const top = ld.items[0];
+        const bottom = ld.items[ld.items.length - 1];
+        insight = `<strong>${ld.date} 宽基拆解：</strong>合计净${ld.total_flow >= 0 ? '流入' : '流出'} <strong>${Math.abs(ld.total_flow).toFixed(2)} 亿元</strong>；净流入居首为 <strong>${top.name} (${fmtFlow(top.flow)}亿)</strong>，净流出最大为 <strong>${bottom.name} (${fmtFlow(bottom.flow)}亿)</strong>。`;
+      } else if (state.etfTab === 'rolling_5d' && eb && eb.rolling_5d && eb.rolling_5d.items && eb.rolling_5d.items.length) {
+        const r5 = eb.rolling_5d;
+        labels = r5.items.map(x => `${x.name} (${x.code})`);
+        values = r5.items.map(x => x.flow);
+        colors = values.map(v => v >= 0 ? 'rgba(220, 38, 38, 0.85)' : 'rgba(16, 185, 129, 0.85)');
+        sub = `${r5.start_date} 至 ${r5.end_date} 近${r5.days}个交易日宽基ETF累计净流向（亿元）`;
+        const sum5 = r5.items.reduce((a, b) => a + b.flow, 0);
+        const top = r5.items[0];
+        insight = `<strong>近${r5.days}日结构主线：</strong>核心宽基累计净${sum5 >= 0 ? '流入' : '流出'} <strong>${Math.abs(sum5).toFixed(2)} 亿元</strong>，持续吸金首位为 <strong>${top.name} (${fmtFlow(top.flow)}亿)</strong>。`;
+      } else {
+        const cfg = ETF_BREAKDOWN.top20d;
+        labels = cfg.labels;
+        values = cfg.values;
+        colors = cfg.colors;
+        sub = cfg.sub;
+        insight = cfg.insight;
+      }
+
+      document.getElementById('etf-sub').textContent = sub;
+      document.getElementById('etf-insight').innerHTML = insight;
 
       if (etfChartInstance) etfChartInstance.destroy();
 
-      if (state.etfTab === 'phase') {
-        etfChartInstance = new Chart(ctx, {
-          type: 'bar',
-          data: {
-            labels: cfg.labels,
-            datasets: [
-              { label: cfg.series1Label, data: cfg.series1, backgroundColor: '#dc2626', borderRadius: 6 },
-              { label: cfg.series2Label, data: cfg.series2, backgroundColor: '#f59e0b', borderRadius: 6 }
-            ]
+      etfChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: '净流向（亿元）',
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 6,
+            barThickness: 18
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (c) => ` 净流向：${c.raw >= 0 ? '+' : ''}${c.raw.toFixed(2)} 亿元` } }
           },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
-            scales: {
-              x: { grid: { display: false }, ticks: { font: { size: 11 } } },
-              y: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 11 } } }
-            }
+          scales: {
+            x: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 10 } } },
+            y: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#334155' } }
           }
-        });
-      } else {
-        etfChartInstance = new Chart(ctx, {
-          type: 'bar',
-          data: {
-            labels: cfg.labels,
-            datasets: [{
-              label: '净流入（亿元）',
-              data: cfg.values,
-              backgroundColor: cfg.colors,
-              borderRadius: 6,
-              barThickness: 22
-            }]
-          },
-          options: {
-            indexAxis: 'y',
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              tooltip: { callbacks: { label: (c) => ` 净流入：+${c.raw.toFixed(2)} 亿元` } }
-            },
-            scales: {
-              x: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 11 } } },
-              y: { grid: { display: false }, ticks: { font: { size: 11 }, color: '#334155' } }
-            }
-          }
-        });
-      }
+        }
+      });
     }
 
     function renderTable(series) {
@@ -1771,8 +2255,10 @@
       renderFlowChart(series);
       renderHeatmap(series);
       renderIntensityChart(series);
+      renderSixMonthSection();
       renderStatsPanel();
       renderTable(series);
+      updateHeaderMeta();
     }
 
     // =========================================================================
@@ -1784,9 +2270,9 @@
         btn.addEventListener('click', () => {
           state.range = Number(btn.dataset.range);
           document.querySelectorAll('.range-btn').forEach(b => {
-            b.className = 'range-btn rounded-md px-2.5 py-1.5 text-slate-600 transition hover:text-slate-900';
+            b.className = 'range-btn rounded-md px-2 sm:px-2.5 py-1 sm:py-1.5 text-slate-600 transition hover:text-slate-900';
           });
-          btn.className = 'range-btn rounded-md bg-white px-2.5 py-1.5 text-slate-900 shadow-sm transition';
+          btn.className = 'range-btn rounded-md bg-white px-2 sm:px-2.5 py-1 sm:py-1.5 text-slate-900 shadow-sm transition';
           renderAll();
         });
       });
@@ -1872,7 +2358,7 @@
         renderSixMonthSection();
       });
 
-      // Custom stats date range & presets
+      // Custom stats date range & dynamic presets
       document.getElementById('stat-start').addEventListener('change', (e) => {
         state.statStart = e.target.value;
         renderStatsPanel();
@@ -1886,18 +2372,21 @@
           const sorted = [...state.data].sort((a, b) => a.date.localeCompare(b.date));
           if (!sorted.length) return;
           const p = btn.dataset.preset;
+          const last = sorted[sorted.length - 1].date;
           if (p === 'all') {
             state.statStart = sorted[0].date;
-            state.statEnd = sorted[sorted.length - 1].date;
-          } else if (p === 'first-half') {
-            state.statStart = '2026-11-03';
-            state.statEnd = '2026-11-13';
-          } else if (p === 'second-half') {
-            state.statStart = '2026-11-16';
-            state.statEnd = '2026-11-30';
+            state.statEnd = last;
+          } else if (p === 'this-month') {
+            const ym = last.slice(0, 7);
+            const firstOfMonth = sorted.find(d => d.date.startsWith(ym));
+            state.statStart = firstOfMonth ? firstOfMonth.date : sorted[0].date;
+            state.statEnd = last;
+          } else if (p === 'last-10') {
+            state.statStart = sorted[Math.max(0, sorted.length - 10)].date;
+            state.statEnd = last;
           } else if (p === 'last-week') {
             state.statStart = sorted[Math.max(0, sorted.length - 5)].date;
-            state.statEnd = sorted[sorted.length - 1].date;
+            state.statEnd = last;
           }
           document.getElementById('stat-start').value = state.statStart;
           document.getElementById('stat-end').value = state.statEnd;
@@ -1914,9 +2403,9 @@
         btn.addEventListener('click', () => {
           state.sectorTab = btn.dataset.stab;
           document.querySelectorAll('.sector-tab').forEach(b => {
-            b.className = 'sector-tab rounded-md px-2.5 py-1.5 text-slate-600 transition hover:text-slate-900';
+            b.className = 'sector-tab flex-1 sm:flex-none rounded-md px-2.5 py-1.5 text-slate-600 transition hover:text-slate-900';
           });
-          btn.className = 'sector-tab rounded-md bg-white px-2.5 py-1.5 text-slate-900 shadow-sm transition';
+          btn.className = 'sector-tab flex-1 sm:flex-none rounded-md bg-white px-2.5 py-1.5 text-slate-900 shadow-sm transition';
           renderSectorSection();
         });
       });
@@ -1970,6 +2459,12 @@
       const closeModal = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
 
       document.getElementById('btn-open-add').addEventListener('click', () => {
+        const sorted = [...state.data].sort((a, b) => a.date.localeCompare(b.date));
+        if (sorted.length) {
+          const last = sorted[sorted.length - 1];
+          const dateEl = document.getElementById('inp-date');
+          if (dateEl) dateEl.value = last.date;
+        }
         modal.classList.remove('hidden');
         modal.classList.add('flex');
       });
@@ -2007,14 +2502,15 @@
       document.getElementById('btn-reset-data').addEventListener('click', () => {
         state.data = BASELINE_DAILY_DATA.map(d => ({ ...d }));
         saveData(state.data);
-        state.selectedDate = '2026-11-27';
+        state.selectedDate = '2026-11-30';
         state.statStart = '2026-11-03';
         state.statEnd = '2026-11-30';
+        state.selectedMonthIdx = -1;
         document.getElementById('stat-start').value = state.statStart;
         document.getElementById('stat-end').value = state.statEnd;
         closeModal();
         renderAll();
-        showToast('已恢复2026年11月实测基准数据');
+        showToast('已恢复基准数据');
       });
 
       // CSV export
@@ -2042,27 +2538,54 @@
     // 10. Boot (Cloud JSON Auto-Sync + Local Fallback)
     // =========================================================================
     async function syncCloudJson() {
-      try {
-        const res = await fetch('./data/daily_flows.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return;
-        const json = await res.json();
-        if (json && Array.isArray(json.daily) && json.daily.length > 0) {
-          state.data = json.daily;
-          const latest = state.data[state.data.length - 1];
-          if (latest && latest.date) {
-            state.selectedDate = latest.date;
-            state.statStart = state.data[0].date;
-            state.statEnd = latest.date;
-            const sEl = document.getElementById('stat-start');
-            const eEl = document.getElementById('stat-end');
-            if (sEl) sEl.value = state.statStart;
-            if (eEl) eEl.value = state.statEnd;
+      const ts = Date.now();
+      const [flowRes, reviewRes] = await Promise.allSettled([
+        fetch('./data/daily_flows.json?t=' + ts, { cache: 'no-store' }),
+        fetch('./data/market_review.json?t=' + ts, { cache: 'no-store' })
+      ]);
+
+      let syncedTime = '';
+
+      if (flowRes.status === 'fulfilled' && flowRes.value.ok) {
+        try {
+          const json = await flowRes.value.json();
+          if (json && Array.isArray(json.daily) && json.daily.length > 0) {
+            state.data = json.daily;
+            state.updatedAt = json.updated_at || '';
+            syncedTime = state.updatedAt;
+            const latest = state.data[state.data.length - 1];
+            if (latest && latest.date) {
+              state.selectedDate = latest.date;
+              state.statStart = state.data[0].date;
+              state.statEnd = latest.date;
+              state.selectedMonthIdx = -1;
+              const sEl = document.getElementById('stat-start');
+              const eEl = document.getElementById('stat-end');
+              if (sEl) sEl.value = state.statStart;
+              if (eEl) eEl.value = state.statEnd;
+            }
           }
-          renderAll();
-          showToast('已同步云端最新资金数据（' + (json.updated_at || '最新') + '）');
-        }
-      } catch (e) {
-        // 本地直接双击打开或离线时静默回退至内置实测数据
+        } catch (e) {}
+      }
+
+      if (reviewRes.status === 'fulfilled' && reviewRes.value.ok) {
+        try {
+          const rev = await reviewRes.value.json();
+          if (rev && typeof rev === 'object') {
+            state.reviewData = rev;
+            if (rev.limit_up_latest_date) state.ladderDate = rev.limit_up_latest_date;
+            if (rev.updated_at) syncedTime = rev.updated_at;
+          }
+        } catch (e) {}
+      }
+
+      renderAll();
+      renderLadderSection();
+      renderSectorSection();
+      renderETFChart();
+
+      if (syncedTime) {
+        showToast('全模块已同步至最新数据（' + syncedTime.replace(' CST', '') + '）');
       }
     }
 
@@ -2071,7 +2594,7 @@
       if (window.lucide) lucide.createIcons();
       initEvents();
       renderAll();
-      renderSixMonthSection();
+      renderLadderSection();
       renderSectorSection();
       renderETFChart();
       syncCloudJson();
