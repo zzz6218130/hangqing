@@ -41,10 +41,13 @@ jobs:
           if [ -f data/etf_shares_cache.json ]; then
             git add data/etf_shares_cache.json
           fi
+          if [ -f data/market_review.json ]; then
+            git add data/market_review.json
+          fi
           if git diff --staged --quiet; then
             echo "今日暂无新数据变更，跳过提交。"
           else
-            git commit -m "chore(data): 自动更新每日宽基ETF资金流向 ($(date -u +'%Y-%m-%d'))"
+            git commit -m "chore(data): 自动更新每日宽基ETF、板块资金与连板梯队 ($(date -u +'%Y-%m-%d'))"
             git pull --rebase
             git push
           fi
