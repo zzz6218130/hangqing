@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09 21:28:30 CST",
+  "updated_at": "2026-12-10 09:55:48 CST",
   "latest_trade_date": "2026-12-09",
   "ssec": {
     "date": "2026-12-09",
@@ -8,96 +8,112 @@
   },
   "etf_breakdown": {
     "latest_daily": {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "count": 8,
-      "total_flow": 10.73,
+      "total_flow": -75.56,
       "items": [
-        {
-          "code": "512100",
-          "name": "南方中证1000ETF",
-          "flow": 22.5
-        },
-        {
-          "code": "560010",
-          "name": "广发中证1000ETF",
-          "flow": 7.06
-        },
-        {
-          "code": "510500",
-          "name": "南方中证500ETF",
-          "flow": 6.94
-        },
         {
           "code": "510330",
           "name": "华夏沪深300ETF",
-          "flow": 0.61
-        },
-        {
-          "code": "588000",
-          "name": "华夏科创50ETF",
-          "flow": -2.83
+          "flow": -0.8,
+          "price": 4.257,
+          "delta_shares_wan": -1890.0
         },
         {
           "code": "510310",
           "name": "易方达沪深300ETF",
-          "flow": -6.24
+          "flow": -1.82,
+          "price": 3.965,
+          "delta_shares_wan": -4590.0
         },
         {
           "code": "510050",
           "name": "华夏上证50ETF",
-          "flow": -8.43
+          "flow": -1.98,
+          "price": 2.89,
+          "delta_shares_wan": -6840.0
+        },
+        {
+          "code": "560010",
+          "name": "广发中证1000ETF",
+          "flow": -2.19,
+          "price": 2.551,
+          "delta_shares_wan": -8600.0
         },
         {
           "code": "510300",
           "name": "华泰柏瑞沪深300ETF",
-          "flow": -8.88
+          "flow": -4.37,
+          "price": 4.08,
+          "delta_shares_wan": -10710.0
+        },
+        {
+          "code": "588000",
+          "name": "华夏科创50ETF",
+          "flow": -18.29,
+          "price": 1.469,
+          "delta_shares_wan": -124500.0
+        },
+        {
+          "code": "510500",
+          "name": "南方中证500ETF",
+          "flow": -18.88,
+          "price": 6.548,
+          "delta_shares_wan": -28840.0
+        },
+        {
+          "code": "512100",
+          "name": "南方中证1000ETF",
+          "flow": -27.22,
+          "price": 2.488,
+          "delta_shares_wan": -109400.0
         }
       ]
     },
     "rolling_5d": {
-      "start_date": "2026-12-02",
-      "end_date": "2026-12-08",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-09",
       "days": 5,
       "items": [
         {
           "code": "510300",
           "name": "华泰柏瑞沪深300ETF",
-          "flow": 136.2
+          "flow": 151.64
         },
         {
           "code": "510310",
           "name": "易方达沪深300ETF",
-          "flow": 85.62
-        },
-        {
-          "code": "512100",
-          "name": "南方中证1000ETF",
-          "flow": 27.32
+          "flow": 61.64
         },
         {
           "code": "510500",
           "name": "南方中证500ETF",
-          "flow": 20.45
+          "flow": 16.79
         },
         {
           "code": "560010",
           "name": "广发中证1000ETF",
-          "flow": 4.04
+          "flow": 3.12
         },
         {
           "code": "510330",
           "name": "华夏沪深300ETF",
-          "flow": -2.25
+          "flow": -2.55
         },
         {
           "code": "510050",
           "name": "华夏上证50ETF",
-          "flow": -2.66
+          "flow": -5.28
         },
         {
           "code": "588000",
           "name": "华夏科创50ETF",
-          "flow": -10.41
+          "flow": -13.45
+        },
+        {
+          "code": "512100",
+          "name": "南方中证1000ETF",
+          "flow": -14.32
         }
       ]
     }
@@ -107,675 +123,463 @@
     "source": "同花顺行业/概念资金流向",
     "industry_today": {
       "total_count": 90,
-      "in_count": 9,
-      "out_count": 81,
-      "total_net": -467.17,
+      "in_count": 33,
+      "out_count": 56,
+      "total_net": -89.38,
       "top_in": [
         {
-          "name": "半导体",
-          "pct": -0.32,
-          "net": 44.58,
-          "inflow": 807.4,
-          "outflow": 762.83,
-          "count": 190,
-          "leader": "诚邦股份",
-          "leader_pct": 10.0
+          "name": "黑色家电",
+          "pct": 0.43,
+          "net": 10.23,
+          "inflow": 28.6,
+          "outflow": 18.37,
+          "count": 9,
+          "leader": "四川长虹",
+          "leader_pct": 6.52
         },
         {
-          "name": "计算机设备",
-          "pct": 0.37,
-          "net": 8.02,
-          "inflow": 120.66,
-          "outflow": 112.63,
-          "count": 83,
-          "leader": "飞天诚信",
-          "leader_pct": 19.97
-        },
-        {
-          "name": "汽车零部件",
-          "pct": -0.38,
-          "net": 6.82,
-          "inflow": 127.92,
-          "outflow": 121.1,
-          "count": 277,
-          "leader": "兆丰股份",
-          "leader_pct": 13.94
-        },
-        {
-          "name": "油气开采及服务",
-          "pct": 0.74,
-          "net": 3.4,
-          "inflow": 12.41,
-          "outflow": 9.01,
+          "name": "白酒",
+          "pct": 3.32,
+          "net": 7.39,
+          "inflow": 23.85,
+          "outflow": 16.46,
           "count": 19,
-          "leader": "海油工程",
-          "leader_pct": 5.66
+          "leader": "舍得酒业",
+          "leader_pct": 9.99
         },
         {
-          "name": "银行",
-          "pct": -0.01,
-          "net": 3.1,
-          "inflow": 132.72,
-          "outflow": 129.62,
-          "count": 84,
-          "leader": "浙商银行",
-          "leader_pct": 3.01
+          "name": "证券",
+          "pct": 0.62,
+          "net": 5.61,
+          "inflow": 13.6,
+          "outflow": 7.99,
+          "count": 48,
+          "leader": "中银证券",
+          "leader_pct": 3.3
         },
         {
-          "name": "多元金融",
-          "pct": 0.08,
-          "net": 1.07,
-          "inflow": 12.19,
-          "outflow": 11.12,
+          "name": "零售",
+          "pct": 1.2,
+          "net": 4.66,
+          "inflow": 13.64,
+          "outflow": 8.98,
+          "count": 71,
+          "leader": "南宁百货",
+          "leader_pct": 9.93
+        },
+        {
+          "name": "电池",
+          "pct": 0.46,
+          "net": 3.9,
+          "inflow": 23.43,
+          "outflow": 19.54,
+          "count": 107,
+          "leader": "浙江恒威",
+          "leader_pct": 13.5
+        },
+        {
+          "name": "旅游及酒店",
+          "pct": 3.98,
+          "net": 3.01,
+          "inflow": 14.39,
+          "outflow": 11.39,
+          "count": 35,
+          "leader": "西安饮食",
+          "leader_pct": 10.07
+        },
+        {
+          "name": "食品加工制造",
+          "pct": 1.73,
+          "net": 3.0,
+          "inflow": 8.72,
+          "outflow": 5.72,
+          "count": 66,
+          "leader": "一致魔芋",
+          "leader_pct": 8.2
+        },
+        {
+          "name": "饮料制造",
+          "pct": 1.82,
+          "net": 2.7,
+          "inflow": 13.06,
+          "outflow": 10.37,
+          "count": 48,
+          "leader": "会稽山",
+          "leader_pct": 6.61
+        },
+        {
+          "name": "保险",
+          "pct": 0.97,
+          "net": 2.23,
+          "inflow": 4.95,
+          "outflow": 2.72,
+          "count": 5,
+          "leader": "中国太保",
+          "leader_pct": 1.75
+        },
+        {
+          "name": "医疗器械",
+          "pct": 0.53,
+          "net": 1.77,
+          "inflow": 6.96,
+          "outflow": 5.19,
+          "count": 142,
+          "leader": "爱博医疗",
+          "leader_pct": 5.28
+        },
+        {
+          "name": "化学制药",
+          "pct": 0.43,
+          "net": 1.69,
+          "inflow": 12.82,
+          "outflow": 11.13,
+          "count": 161,
+          "leader": "哈药股份",
+          "leader_pct": 5.79
+        },
+        {
+          "name": "小家电",
+          "pct": 0.58,
+          "net": 1.66,
+          "inflow": 7.1,
+          "outflow": 5.44,
           "count": 26,
-          "leader": "浙江东方",
-          "leader_pct": 10.02
-        },
-        {
-          "name": "电机",
-          "pct": 1.66,
-          "net": 0.61,
-          "inflow": 12.75,
-          "outflow": 12.14,
-          "count": 26,
-          "leader": "迪贝电气",
-          "leader_pct": 10.0
-        },
-        {
-          "name": "医药商业",
-          "pct": -0.86,
-          "net": 0.1,
-          "inflow": 9.23,
-          "outflow": 9.13,
-          "count": 32,
-          "leader": "合富中国",
-          "leader_pct": 10.03
-        },
-        {
-          "name": "工程机械",
-          "pct": -0.54,
-          "net": 0.04,
-          "inflow": 22.87,
-          "outflow": 22.83,
-          "count": 36,
-          "leader": "恒立液压",
-          "leader_pct": 4.99
+          "leader": "科沃斯",
+          "leader_pct": 4.59
         }
       ],
       "top_out": [
         {
-          "name": "元件",
-          "pct": -2.79,
-          "net": -35.42,
-          "inflow": 142.87,
-          "outflow": 178.29,
-          "count": 63,
-          "leader": "超声电子",
-          "leader_pct": 0.75
+          "name": "半导体",
+          "pct": -0.22,
+          "net": -21.15,
+          "inflow": 191.48,
+          "outflow": 212.63,
+          "count": 190,
+          "leader": "臻宝科技",
+          "leader_pct": 13.12
         },
         {
           "name": "IT服务",
-          "pct": -1.09,
-          "net": -30.94,
-          "inflow": 205.39,
-          "outflow": 236.33,
+          "pct": -0.62,
+          "net": -18.71,
+          "inflow": 80.56,
+          "outflow": 99.28,
           "count": 129,
-          "leader": "慧博云通",
-          "leader_pct": 12.0
+          "leader": "荣联科技",
+          "leader_pct": 7.06
         },
         {
-          "name": "通信设备",
-          "pct": -0.87,
-          "net": -25.59,
-          "inflow": 274.46,
-          "outflow": 300.05,
-          "count": 93,
-          "leader": "东信和平",
-          "leader_pct": 10.04
-        },
-        {
-          "name": "零售",
-          "pct": -3.19,
-          "net": -19.27,
-          "inflow": 28.66,
-          "outflow": 47.93,
-          "count": 71,
-          "leader": "香江控股",
-          "leader_pct": 2.25
-        },
-        {
-          "name": "光学光电子",
-          "pct": -0.97,
-          "net": -18.41,
-          "inflow": 83.08,
-          "outflow": 101.5,
-          "count": 106,
-          "leader": "茂莱光学",
-          "leader_pct": 11.35
-        },
-        {
-          "name": "汽车整车",
-          "pct": -1.45,
-          "net": -17.44,
-          "inflow": 20.41,
-          "outflow": 37.86,
-          "count": 23,
-          "leader": "中集车辆",
-          "leader_pct": 4.63
-        },
-        {
-          "name": "医疗服务",
-          "pct": -1.39,
-          "net": -16.33,
-          "inflow": 58.74,
-          "outflow": 75.08,
-          "count": 56,
-          "leader": "阳光诺和",
-          "leader_pct": 9.17
+          "name": "汽车零部件",
+          "pct": -0.56,
+          "net": -8.84,
+          "inflow": 29.86,
+          "outflow": 38.7,
+          "count": 277,
+          "leader": "远东传动",
+          "leader_pct": 10.06
         },
         {
           "name": "通用设备",
-          "pct": -0.38,
-          "net": -15.14,
-          "inflow": 142.75,
-          "outflow": 157.89,
+          "pct": -0.55,
+          "net": -7.15,
+          "inflow": 45.05,
+          "outflow": 52.2,
           "count": 255,
-          "leader": "同星科技",
-          "leader_pct": 20.0
+          "leader": "柯力传感",
+          "leader_pct": 7.2
         },
         {
-          "name": "化学制药",
-          "pct": -1.75,
-          "net": -15.14,
-          "inflow": 47.25,
-          "outflow": 62.39,
-          "count": 161,
-          "leader": "健友股份",
-          "leader_pct": 4.96
+          "name": "软件开发",
+          "pct": -0.39,
+          "net": -6.49,
+          "inflow": 47.76,
+          "outflow": 54.25,
+          "count": 139,
+          "leader": "盛邦安全",
+          "leader_pct": 17.34
         },
         {
           "name": "消费电子",
-          "pct": -1.54,
-          "net": -14.84,
-          "inflow": 77.75,
-          "outflow": 92.59,
+          "pct": -0.52,
+          "net": -6.43,
+          "inflow": 16.32,
+          "outflow": 22.75,
           "count": 96,
-          "leader": "胜蓝股份",
-          "leader_pct": 6.71
+          "leader": "春秋电子",
+          "leader_pct": 10.05
         },
         {
-          "name": "文化传媒",
-          "pct": -1.81,
-          "net": -14.14,
-          "inflow": 51.65,
-          "outflow": 65.79,
-          "count": 85,
-          "leader": "兆讯传媒",
-          "leader_pct": 2.27
+          "name": "元件",
+          "pct": -0.07,
+          "net": -5.25,
+          "inflow": 43.62,
+          "outflow": 48.87,
+          "count": 63,
+          "leader": "中京电子",
+          "leader_pct": 4.64
         },
         {
-          "name": "房地产",
-          "pct": -2.23,
-          "net": -12.66,
-          "inflow": 38.72,
-          "outflow": 51.38,
-          "count": 88,
-          "leader": "张江高科",
-          "leader_pct": 7.21
+          "name": "通信服务",
+          "pct": -0.46,
+          "net": -5.16,
+          "inflow": 10.39,
+          "outflow": 15.55,
+          "count": 43,
+          "leader": "北纬科技",
+          "leader_pct": 10.05
+        },
+        {
+          "name": "光学光电子",
+          "pct": -0.5,
+          "net": -4.74,
+          "inflow": 26.84,
+          "outflow": 31.59,
+          "count": 106,
+          "leader": "海洋王",
+          "leader_pct": 9.96
+        },
+        {
+          "name": "工程机械",
+          "pct": -0.1,
+          "net": -4.63,
+          "inflow": 3.23,
+          "outflow": 7.86,
+          "count": 36,
+          "leader": "华东重机",
+          "leader_pct": 10.0
+        },
+        {
+          "name": "计算机设备",
+          "pct": -0.38,
+          "net": -4.47,
+          "inflow": 35.45,
+          "outflow": 39.92,
+          "count": 83,
+          "leader": "声迅股份",
+          "leader_pct": 10.0
+        },
+        {
+          "name": "专用设备",
+          "pct": -0.24,
+          "net": -4.23,
+          "inflow": 17.96,
+          "outflow": 22.18,
+          "count": 203,
+          "leader": "银宝山新",
+          "leader_pct": 9.94
         }
       ]
     },
     "industry_5d": {
       "total_count": 90,
-      "in_count": 27,
-      "out_count": 63,
-      "total_net": -170.26,
+      "in_count": 20,
+      "out_count": 69,
+      "total_net": -481.27,
       "top_in": [
         {
-          "name": "IT服务",
-          "pct": 2.05,
-          "net": 26.46,
-          "inflow": 236.29,
-          "outflow": 209.82,
-          "count": 129
-        },
-        {
-          "name": "白酒",
-          "pct": 6.33,
-          "net": 21.31,
-          "inflow": 69.6,
-          "outflow": 48.29,
-          "count": 19
+          "name": "贵金属",
+          "pct": 5.16,
+          "net": 12.59,
+          "inflow": 66.29,
+          "outflow": 53.69,
+          "count": 14
         },
         {
           "name": "软件开发",
-          "pct": 2.82,
-          "net": 16.18,
-          "inflow": 185.42,
-          "outflow": 169.24,
+          "pct": -1.56,
+          "net": 9.36,
+          "inflow": 218.23,
+          "outflow": 208.87,
           "count": 139
         },
         {
-          "name": "计算机设备",
-          "pct": 3.38,
-          "net": 14.99,
-          "inflow": 94.81,
-          "outflow": 79.81,
-          "count": 83
+          "name": "服装家纺",
+          "pct": 0.38,
+          "net": 6.46,
+          "inflow": 28.93,
+          "outflow": 22.47,
+          "count": 74
         },
         {
-          "name": "半导体",
-          "pct": -0.56,
-          "net": 11.19,
-          "inflow": 1034.7,
-          "outflow": 1023.51,
-          "count": 190
+          "name": "白酒",
+          "pct": 7.17,
+          "net": 3.49,
+          "inflow": 42.87,
+          "outflow": 39.38,
+          "count": 19
         },
         {
-          "name": "零售",
-          "pct": -1.05,
-          "net": 8.35,
-          "inflow": 43.66,
-          "outflow": 35.31,
-          "count": 71
-        },
-        {
-          "name": "军工电子",
-          "pct": 0.34,
-          "net": 7.81,
-          "inflow": 73.78,
-          "outflow": 65.97,
-          "count": 62
+          "name": "多元金融",
+          "pct": 0.91,
+          "net": 3.31,
+          "inflow": 14.71,
+          "outflow": 11.41,
+          "count": 26
         },
         {
           "name": "其他电子",
-          "pct": -0.51,
-          "net": 4.23,
-          "inflow": 48.92,
-          "outflow": 44.69,
+          "pct": -3.91,
+          "net": 2.38,
+          "inflow": 44.97,
+          "outflow": 42.59,
           "count": 34
         },
         {
-          "name": "元件",
-          "pct": -8.81,
-          "net": 4.15,
-          "inflow": 353.27,
-          "outflow": 349.12,
-          "count": 63
+          "name": "工业金属",
+          "pct": -1.41,
+          "net": 1.98,
+          "inflow": 50.17,
+          "outflow": 48.19,
+          "count": 55
         },
         {
-          "name": "光学光电子",
-          "pct": -2.14,
-          "net": 3.37,
-          "inflow": 114.78,
-          "outflow": 111.4,
-          "count": 106
+          "name": "机场航运",
+          "pct": 2.55,
+          "net": 1.83,
+          "inflow": 7.5,
+          "outflow": 5.67,
+          "count": 13
         },
         {
-          "name": "农产品加工",
-          "pct": -1.71,
-          "net": 2.74,
-          "inflow": 26.22,
-          "outflow": 23.49,
-          "count": 43
+          "name": "工程机械",
+          "pct": -0.82,
+          "net": 1.37,
+          "inflow": 20.36,
+          "outflow": 18.99,
+          "count": 36
+        },
+        {
+          "name": "农化制品",
+          "pct": -0.99,
+          "net": 1.33,
+          "inflow": 35.25,
+          "outflow": 33.93,
+          "count": 61
         },
         {
           "name": "饮料制造",
-          "pct": 3.35,
-          "net": 2.44,
-          "inflow": 22.93,
-          "outflow": 20.49,
+          "pct": 3.32,
+          "net": 0.88,
+          "inflow": 21.36,
+          "outflow": 20.47,
           "count": 48
+        },
+        {
+          "name": "小家电",
+          "pct": 0.02,
+          "net": 0.65,
+          "inflow": 24.53,
+          "outflow": 23.88,
+          "count": 26
         }
       ],
       "top_out": [
         {
-          "name": "电池",
-          "pct": -4.14,
-          "net": -27.26,
-          "inflow": 122.15,
-          "outflow": 149.41,
-          "count": 107
+          "name": "半导体",
+          "pct": -3.68,
+          "net": -92.33,
+          "inflow": 716.27,
+          "outflow": 808.6,
+          "count": 190
+        },
+        {
+          "name": "IT服务",
+          "pct": -3.37,
+          "net": -59.56,
+          "inflow": 239.71,
+          "outflow": 299.27,
+          "count": 129
+        },
+        {
+          "name": "元件",
+          "pct": -11.79,
+          "net": -47.97,
+          "inflow": 286.95,
+          "outflow": 334.93,
+          "count": 63
         },
         {
           "name": "通信设备",
-          "pct": -1.92,
-          "net": -24.77,
-          "inflow": 380.17,
-          "outflow": 404.94,
+          "pct": -5.27,
+          "net": -27.61,
+          "inflow": 408.66,
+          "outflow": 436.27,
           "count": 93
         },
         {
+          "name": "文化传媒",
+          "pct": -4.48,
+          "net": -21.3,
+          "inflow": 82.6,
+          "outflow": 103.9,
+          "count": 85
+        },
+        {
+          "name": "自动化设备",
+          "pct": -4.73,
+          "net": -17.22,
+          "inflow": 133.91,
+          "outflow": 151.13,
+          "count": 103
+        },
+        {
           "name": "汽车零部件",
-          "pct": -1.98,
-          "net": -21.68,
-          "inflow": 116.94,
-          "outflow": 138.62,
+          "pct": -3.34,
+          "net": -16.79,
+          "inflow": 112.76,
+          "outflow": 129.56,
           "count": 277
         },
         {
-          "name": "汽车整车",
-          "pct": -2.88,
-          "net": -19.28,
-          "inflow": 15.46,
-          "outflow": 34.74,
-          "count": 23
+          "name": "银行",
+          "pct": -0.34,
+          "net": -16.02,
+          "inflow": 94.95,
+          "outflow": 110.97,
+          "count": 84
         },
         {
-          "name": "军工装备",
-          "pct": -2.9,
-          "net": -11.53,
-          "inflow": 68.5,
-          "outflow": 80.03,
-          "count": 82
+          "name": "通用设备",
+          "pct": -3.6,
+          "net": -15.81,
+          "inflow": 155.13,
+          "outflow": 170.94,
+          "count": 255
         },
         {
           "name": "消费电子",
-          "pct": -2.86,
-          "net": -11.27,
-          "inflow": 126.91,
-          "outflow": 138.18,
+          "pct": -5.48,
+          "net": -10.49,
+          "inflow": 98.29,
+          "outflow": 108.78,
           "count": 96
         },
         {
-          "name": "贵金属",
-          "pct": 5.23,
-          "net": -10.87,
-          "inflow": 39.63,
-          "outflow": 50.5,
-          "count": 14
-        },
-        {
-          "name": "证券",
-          "pct": -1.57,
-          "net": -10.85,
-          "inflow": 44.3,
-          "outflow": 55.15,
-          "count": 48
-        },
-        {
           "name": "化学制品",
-          "pct": -2.39,
-          "net": -10.03,
-          "inflow": 69.86,
-          "outflow": 79.88,
+          "pct": -3.14,
+          "net": -9.21,
+          "inflow": 108.5,
+          "outflow": 117.72,
           "count": 184
         },
         {
-          "name": "工程机械",
-          "pct": -0.55,
-          "net": -9.43,
-          "inflow": 20.13,
-          "outflow": 29.57,
-          "count": 36
-        },
-        {
-          "name": "电力",
-          "pct": -1.54,
-          "net": -8.28,
-          "inflow": 54.94,
-          "outflow": 63.21,
-          "count": 110
-        },
-        {
-          "name": "煤炭开采加工",
-          "pct": -1.73,
-          "net": -8.09,
-          "inflow": 26.24,
-          "outflow": 34.33,
-          "count": 34
+          "name": "建筑装饰",
+          "pct": -3.02,
+          "net": -8.84,
+          "inflow": 44.35,
+          "outflow": 53.19,
+          "count": 144
         }
       ]
     },
     "concept_today": {
-      "total_count": 387,
-      "in_count": 28,
-      "out_count": 359,
-      "total_net": -9135.84,
-      "top_in": [
-        {
-          "name": "国家大基金持股",
-          "pct": 0.02,
-          "net": 36.26,
-          "inflow": 379.32,
-          "outflow": 343.06,
-          "count": 53,
-          "leader": "盛科通信",
-          "leader_pct": 7.08
-        },
-        {
-          "name": "存储芯片",
-          "pct": -0.5,
-          "net": 11.65,
-          "inflow": 678.43,
-          "outflow": 666.78,
-          "count": 205,
-          "leader": "同有科技",
-          "leader_pct": 12.02
-        },
-        {
-          "name": "同花顺新质50",
-          "pct": -0.51,
-          "net": 10.65,
-          "inflow": 295.11,
-          "outflow": 284.46,
-          "count": 50,
-          "leader": "奥普光电",
-          "leader_pct": 10.01
-        },
-        {
-          "name": "国产操作系统",
-          "pct": 0.46,
-          "net": 10.5,
-          "inflow": 235.87,
-          "outflow": 225.37,
-          "count": 134,
-          "leader": "飞天诚信",
-          "leader_pct": 19.97
-        },
-        {
-          "name": "小米汽车",
-          "pct": -0.56,
-          "net": 10.47,
-          "inflow": 129.03,
-          "outflow": 118.56,
-          "count": 125,
-          "leader": "慧博云通",
-          "leader_pct": 12.0
-        },
-        {
-          "name": "科创次新股",
-          "pct": -0.18,
-          "net": 10.32,
-          "inflow": 121.59,
-          "outflow": 111.27,
-          "count": 27,
-          "leader": "百奥赛图",
-          "leader_pct": 5.62
-        },
-        {
-          "name": "中芯国际概念",
-          "pct": -0.18,
-          "net": 10.14,
-          "inflow": 272.61,
-          "outflow": 262.47,
-          "count": 91,
-          "leader": "浙江东方",
-          "leader_pct": 10.02
-        },
-        {
-          "name": "丙烯酸",
-          "pct": -0.52,
-          "net": 7.14,
-          "inflow": 18.62,
-          "outflow": 11.48,
-          "count": 20,
-          "leader": "国恩股份",
-          "leader_pct": 5.23
-        },
-        {
-          "name": "POE胶膜",
-          "pct": -0.55,
-          "net": 6.77,
-          "inflow": 24.6,
-          "outflow": 17.83,
-          "count": 28,
-          "leader": "鹿山新材",
-          "leader_pct": 8.5
-        },
-        {
-          "name": "注册制次新股",
-          "pct": -0.76,
-          "net": 6.06,
-          "inflow": 157.02,
-          "outflow": 150.96,
-          "count": 81,
-          "leader": "电科思仪",
-          "leader_pct": 8.9
-        },
-        {
-          "name": "环氧丙烷",
-          "pct": -0.8,
-          "net": 5.71,
-          "inflow": 20.3,
-          "outflow": 14.59,
-          "count": 26,
-          "leader": "国恩股份",
-          "leader_pct": 5.23
-        },
-        {
-          "name": "电子身份证",
-          "pct": 1.57,
-          "net": 4.19,
-          "inflow": 53.67,
-          "outflow": 49.48,
-          "count": 39,
-          "leader": "ST信安",
-          "leader_pct": 12.4
-        }
-      ],
-      "top_out": [
-        {
-          "name": "融资融券",
-          "pct": -1.05,
-          "net": -356.54,
-          "inflow": 3784.73,
-          "outflow": 4141.28,
-          "count": 3896,
-          "leader": "伟创电气",
-          "leader_pct": 20.0
-        },
-        {
-          "name": "深股通",
-          "pct": -0.98,
-          "net": -256.49,
-          "inflow": 1842.02,
-          "outflow": 2098.51,
-          "count": 1896,
-          "leader": "电科院",
-          "leader_pct": 20.0
-        },
-        {
-          "name": "华为概念",
-          "pct": -1.08,
-          "net": -220.25,
-          "inflow": 1148.98,
-          "outflow": 1369.23,
-          "count": 1010,
-          "leader": "菲沃泰",
-          "leader_pct": 13.04
-        },
-        {
-          "name": "国企改革",
-          "pct": -1.03,
-          "net": -171.62,
-          "inflow": 1120.37,
-          "outflow": 1291.99,
-          "count": 2942,
-          "leader": "海峡创新",
-          "leader_pct": 10.15
-        },
-        {
-          "name": "机器人概念",
-          "pct": -0.69,
-          "net": -139.57,
-          "inflow": 1086.37,
-          "outflow": 1225.94,
-          "count": 1245,
-          "leader": "伟创电气",
-          "leader_pct": 20.0
-        },
-        {
-          "name": "DeepSeek概念",
-          "pct": -0.95,
-          "net": -124.94,
-          "inflow": 862.2,
-          "outflow": 987.13,
-          "count": 770,
-          "leader": "ST信安",
-          "leader_pct": 12.4
-        },
-        {
-          "name": "人工智能",
-          "pct": -0.99,
-          "net": -120.19,
-          "inflow": 1165.35,
-          "outflow": 1285.55,
-          "count": 1088,
-          "leader": "伟创电气",
-          "leader_pct": 20.0
-        },
-        {
-          "name": "数据中心(AIDC)",
-          "pct": -0.98,
-          "net": -118.28,
-          "inflow": 1106.57,
-          "outflow": 1224.85,
-          "count": 667,
-          "leader": "同星科技",
-          "leader_pct": 20.0
-        },
-        {
-          "name": "2026中报预增",
-          "pct": -1.06,
-          "net": -114.22,
-          "inflow": 872.86,
-          "outflow": 987.08,
-          "count": 514,
-          "leader": "浙江东方",
-          "leader_pct": 10.02
-        },
-        {
-          "name": "5G",
-          "pct": -1.25,
-          "net": -109.42,
-          "inflow": 766.67,
-          "outflow": 876.09,
-          "count": 454,
-          "leader": "慧博云通",
-          "leader_pct": 12.0
-        },
-        {
-          "name": "共封装光学(CPO)",
-          "pct": -1.34,
-          "net": -106.49,
-          "inflow": 674.44,
-          "outflow": 780.93,
-          "count": 240,
-          "leader": "菲沃泰",
-          "leader_pct": 13.04
-        },
-        {
-          "name": "沪股通",
-          "pct": -0.71,
-          "net": -105.95,
-          "inflow": 1984.33,
-          "outflow": 2090.28,
-          "count": 1651,
-          "leader": "伟创电气",
-          "leader_pct": 20.0
-        }
-      ]
+      "total_count": 0,
+      "in_count": 0,
+      "out_count": 0,
+      "total_net": 0,
+      "top_in": [],
+      "top_out": []
     }
   },
   "limit_up_history": {
@@ -6632,59 +6436,45 @@
   "strongest_themes": [
     {
       "name": "计算机设",
-      "score": 69,
-      "stage": "主升领涨",
+      "score": 41,
+      "stage": "首日启动",
       "zt_count": 3,
       "lianban_count": 1,
       "max_boards": 5,
       "leader": "电科网安",
-      "net_today": 8.02,
-      "pct_today": 0.37,
-      "net_5d": 14.99,
-      "pct_5d": 3.38,
-      "reason": "涨停3家(最高5板) · 当日净流入+8.0亿 · 5日持续吸金+15.0亿"
-    },
-    {
-      "name": "汽车零部",
-      "score": 53,
-      "stage": "主升领涨",
-      "zt_count": 4,
-      "lianban_count": 1,
-      "max_boards": 3,
-      "leader": "新坐标",
-      "net_today": 6.82,
+      "net_today": -4.47,
       "pct_today": -0.38,
-      "net_5d": -21.68,
-      "pct_5d": -1.98,
-      "reason": "涨停4家(最高3板) · 当日净流入+6.8亿"
-    },
-    {
-      "name": "半导体",
-      "score": 50,
-      "stage": "分歧吸筹",
-      "zt_count": 1,
-      "lianban_count": 1,
-      "max_boards": 2,
-      "leader": "诚邦股份",
-      "net_today": 44.58,
-      "pct_today": -0.32,
-      "net_5d": 11.19,
-      "pct_5d": -0.56,
-      "reason": "涨停1家(最高2板) · 当日净流入+44.6亿 · 5日持续吸金+11.2亿"
+      "net_5d": -1.46,
+      "pct_5d": -0.24,
+      "reason": "涨停3家(最高5板)"
     },
     {
       "name": "非白酒",
-      "score": 33,
+      "score": 37,
       "stage": "梯队活跃",
       "zt_count": 1,
       "lianban_count": 1,
       "max_boards": 3,
       "leader": "会稽山",
-      "net_today": -3.02,
-      "pct_today": -1.45,
-      "net_5d": 21.31,
-      "pct_5d": 6.33,
-      "reason": "涨停1家(最高3板) · 5日持续吸金+21.3亿"
+      "net_today": 7.39,
+      "pct_today": 3.32,
+      "net_5d": 3.49,
+      "pct_5d": 7.17,
+      "reason": "涨停1家(最高3板) · 当日净流入+7.4亿 · 5日持续吸金+3.5亿"
+    },
+    {
+      "name": "汽车零部",
+      "score": 35,
+      "stage": "梯队活跃",
+      "zt_count": 4,
+      "lianban_count": 1,
+      "max_boards": 3,
+      "leader": "新坐标",
+      "net_today": -8.84,
+      "pct_today": -0.56,
+      "net_5d": -16.79,
+      "pct_5d": -3.34,
+      "reason": "涨停4家(最高3板) · 当日资金分歧-8.8亿"
     },
     {
       "name": "酒店餐饮",
@@ -6701,152 +6491,166 @@
       "reason": "涨停2家(最高3板)"
     },
     {
-      "name": "IT服务Ⅱ",
-      "score": 30,
-      "stage": "强势发酵",
-      "zt_count": 3,
-      "lianban_count": 0,
-      "max_boards": 1,
-      "leader": "神州信息",
-      "net_today": -30.94,
-      "pct_today": -1.09,
-      "net_5d": 26.46,
-      "pct_5d": 2.05,
-      "reason": "涨停3家 · 当日资金分歧-30.9亿 · 5日持续吸金+26.5亿"
+      "name": "白色家电",
+      "score": 25,
+      "stage": "梯队活跃",
+      "zt_count": 1,
+      "lianban_count": 1,
+      "max_boards": 4,
+      "leader": "长虹美菱",
+      "net_today": -1.44,
+      "pct_today": -0.48,
+      "net_5d": -4.8,
+      "pct_5d": -0.78,
+      "reason": "涨停1家(最高4板)"
+    },
+    {
+      "name": "渔业",
+      "score": 20,
+      "stage": "梯队活跃",
+      "zt_count": 1,
+      "lianban_count": 1,
+      "max_boards": 2,
+      "leader": "好当家",
+      "net_today": 0.0,
+      "pct_today": 0.0,
+      "net_5d": 0.0,
+      "pct_5d": 0.0,
+      "reason": "涨停1家(最高2板)"
     }
   ],
   "future_radar": {
     "date": "2026-12-09",
     "stealth_inflow": [
       {
-        "name": "IT服务",
-        "net_5d": 26.46,
-        "pct_5d": 2.05,
-        "net_today": -30.94,
-        "pct_today": -1.09,
-        "leader": "慧博云通",
-        "signal": "5日净流入 +26.46亿，但5日仅涨 +2.05%，资金先于价格潜伏"
-      },
-      {
         "name": "软件开发",
-        "net_5d": 16.18,
-        "pct_5d": 2.82,
-        "net_today": -11.36,
-        "pct_today": -0.29,
-        "leader": "ST信安",
-        "signal": "5日净流入 +16.18亿，但5日仅涨 +2.82%，资金先于价格潜伏"
+        "net_5d": 9.36,
+        "pct_5d": -1.56,
+        "net_today": -6.49,
+        "pct_today": -0.39,
+        "leader": "盛邦安全",
+        "signal": "5日净流入 +9.36亿，但5日仅涨 -1.56%，资金先于价格潜伏"
       },
       {
-        "name": "计算机设备",
-        "net_5d": 14.99,
-        "pct_5d": 3.38,
-        "net_today": 8.02,
-        "pct_today": 0.37,
-        "leader": "飞天诚信",
-        "signal": "5日净流入 +14.99亿，但5日仅涨 +3.38%，资金先于价格潜伏"
+        "name": "服装家纺",
+        "net_5d": 6.46,
+        "pct_5d": 0.38,
+        "net_today": -0.08,
+        "pct_today": 0.41,
+        "leader": "地素时尚",
+        "signal": "5日净流入 +6.46亿，但5日仅涨 +0.38%，资金先于价格潜伏"
       },
       {
-        "name": "半导体",
-        "net_5d": 11.19,
-        "pct_5d": -0.56,
-        "net_today": 44.58,
-        "pct_today": -0.32,
-        "leader": "诚邦股份",
-        "signal": "5日净流入 +11.19亿，但5日仅涨 -0.56%，资金先于价格潜伏"
+        "name": "多元金融",
+        "net_5d": 3.31,
+        "pct_5d": 0.91,
+        "net_today": -0.34,
+        "pct_today": -0.44,
+        "leader": "香溢融通",
+        "signal": "5日净流入 +3.31亿，但5日仅涨 +0.91%，资金先于价格潜伏"
       },
       {
-        "name": "零售",
-        "net_5d": 8.35,
-        "pct_5d": -1.05,
-        "net_today": -19.27,
-        "pct_today": -3.19,
-        "leader": "香江控股",
-        "signal": "5日净流入 +8.35亿，但5日仅涨 -1.05%，资金先于价格潜伏"
+        "name": "其他电子",
+        "net_5d": 2.38,
+        "pct_5d": -3.91,
+        "net_today": 0.52,
+        "pct_today": -0.46,
+        "leader": "香农芯创",
+        "signal": "5日净流入 +2.38亿，但5日仅涨 -3.91%，资金先于价格潜伏"
       },
       {
-        "name": "军工电子",
-        "net_5d": 7.81,
-        "pct_5d": 0.34,
-        "net_today": -11.58,
-        "pct_today": -1.65,
-        "leader": "奥普光电",
-        "signal": "5日净流入 +7.81亿，但5日仅涨 +0.34%，资金先于价格潜伏"
+        "name": "工业金属",
+        "net_5d": 1.98,
+        "pct_5d": -1.41,
+        "net_today": -2.0,
+        "pct_today": -0.11,
+        "leader": "闽发铝业",
+        "signal": "5日净流入 +1.98亿，但5日仅涨 -1.41%，资金先于价格潜伏"
+      },
+      {
+        "name": "机场航运",
+        "net_5d": 1.83,
+        "pct_5d": 2.55,
+        "net_today": 1.61,
+        "pct_today": 1.42,
+        "leader": "华夏航空",
+        "signal": "5日净流入 +1.83亿，但5日仅涨 +2.55%，资金先于价格潜伏"
       }
     ],
     "divergence_buy": [
       {
-        "name": "半导体",
-        "net_today": 44.58,
-        "pct_today": -0.32,
-        "net_5d": 11.19,
-        "pct_5d": -0.56,
-        "leader": "诚邦股份",
-        "signal": "指数 -0.32% 震荡洗盘，主力逆势吸筹 +44.58亿"
+        "name": "黑色家电",
+        "net_today": 10.23,
+        "pct_today": 0.43,
+        "net_5d": -1.99,
+        "pct_5d": 3.94,
+        "leader": "四川长虹",
+        "signal": "指数 +0.43% 震荡洗盘，主力逆势吸筹 +10.23亿"
       },
       {
-        "name": "计算机设备",
-        "net_today": 8.02,
-        "pct_today": 0.37,
-        "net_5d": 14.99,
-        "pct_5d": 3.38,
-        "leader": "飞天诚信",
-        "signal": "指数 +0.37% 震荡洗盘，主力逆势吸筹 +8.02亿"
+        "name": "电池",
+        "net_today": 3.9,
+        "pct_today": 0.46,
+        "net_5d": 0.07,
+        "pct_5d": -4.37,
+        "leader": "浙江恒威",
+        "signal": "指数 +0.46% 震荡洗盘，主力逆势吸筹 +3.90亿"
       },
       {
-        "name": "汽车零部件",
-        "net_today": 6.82,
-        "pct_today": -0.38,
-        "net_5d": -21.68,
-        "pct_5d": -1.98,
-        "leader": "兆丰股份",
-        "signal": "指数 -0.38% 震荡洗盘，主力逆势吸筹 +6.82亿"
+        "name": "医疗器械",
+        "net_today": 1.77,
+        "pct_today": 0.53,
+        "net_5d": -0.02,
+        "pct_5d": -1.11,
+        "leader": "爱博医疗",
+        "signal": "指数 +0.53% 震荡洗盘，主力逆势吸筹 +1.77亿"
       },
       {
-        "name": "银行",
-        "net_today": 3.1,
-        "pct_today": -0.01,
-        "net_5d": -0.58,
-        "pct_5d": -0.34,
-        "leader": "浙商银行",
-        "signal": "指数 -0.01% 震荡洗盘，主力逆势吸筹 +3.10亿"
+        "name": "化学制药",
+        "net_today": 1.69,
+        "pct_today": 0.43,
+        "net_5d": -8.28,
+        "pct_5d": -2.15,
+        "leader": "哈药股份",
+        "signal": "指数 +0.43% 震荡洗盘，主力逆势吸筹 +1.69亿"
       },
       {
-        "name": "多元金融",
-        "net_today": 1.07,
-        "pct_today": 0.08,
-        "net_5d": 0.86,
-        "pct_5d": 2.07,
-        "leader": "浙江东方",
-        "signal": "指数 +0.08% 震荡洗盘，主力逆势吸筹 +1.07亿"
+        "name": "小家电",
+        "net_today": 1.66,
+        "pct_today": 0.58,
+        "net_5d": 0.65,
+        "pct_5d": 0.02,
+        "leader": "科沃斯",
+        "signal": "指数 +0.58% 震荡洗盘，主力逆势吸筹 +1.66亿"
+      },
+      {
+        "name": "能源金属",
+        "net_today": 1.46,
+        "pct_today": 0.44,
+        "net_5d": 0.5,
+        "pct_5d": -5.68,
+        "leader": "华友钴业",
+        "signal": "指数 +0.44% 震荡洗盘，主力逆势吸筹 +1.46亿"
       }
     ],
     "new_sprout": [
       {
-        "name": "计算机设",
-        "zt_today": 3,
-        "zt_prev": 1,
-        "net_today": 8.02,
-        "pct_today": 0.37,
-        "leader": "电科网安",
-        "signal": "昨日涨停 1 家 → 今日突增至 3 家（领涨 电科网安），新题材试盘异动"
-      },
-      {
         "name": "自动化设",
         "zt_today": 3,
         "zt_prev": 1,
-        "net_today": -5.71,
-        "pct_today": -0.04,
+        "net_today": -4.01,
+        "pct_today": -0.31,
         "leader": "快克智能",
         "signal": "昨日涨停 1 家 → 今日突增至 3 家（领涨 快克智能），新题材试盘异动"
       },
       {
-        "name": "电机Ⅱ",
-        "zt_today": 2,
+        "name": "计算机设",
+        "zt_today": 3,
         "zt_prev": 1,
-        "net_today": 0.61,
-        "pct_today": 1.66,
-        "leader": "华新精科",
-        "signal": "昨日涨停 1 家 → 今日突增至 2 家（领涨 华新精科），新题材试盘异动"
+        "net_today": -4.47,
+        "pct_today": -0.38,
+        "leader": "电科网安",
+        "signal": "昨日涨停 1 家 → 今日突增至 3 家（领涨 电科网安），新题材试盘异动"
       },
       {
         "name": "酒店餐饮",
@@ -6874,6 +6678,15 @@
         "pct_today": 0.0,
         "leader": "峨眉山Ａ",
         "signal": "昨日涨停 0 家 → 今日突增至 2 家（领涨 峨眉山Ａ），新题材试盘异动"
+      },
+      {
+        "name": "电机Ⅱ",
+        "zt_today": 2,
+        "zt_prev": 1,
+        "net_today": -1.06,
+        "pct_today": -0.75,
+        "leader": "华新精科",
+        "signal": "昨日涨停 1 家 → 今日突增至 2 家（领涨 华新精科），新题材试盘异动"
       }
     ]
   }
