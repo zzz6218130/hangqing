@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 20:21:56 CST",
+  "updated_at": "2026-12-17 09:11:59 CST",
   "latest_trade_date": "2026-12-16",
   "ssec": {
     "date": "2026-12-16",
@@ -550,254 +550,12 @@
       ]
     },
     "concept_today": {
-      "total_count": 387,
-      "in_count": 182,
-      "out_count": 205,
-      "total_net": 2448.7,
-      "top_in": [
-        {
-          "name": "数据中心(AIDC)",
-          "pct": 0.01,
-          "net": 133.35,
-          "inflow": 1297.38,
-          "outflow": 1164.03,
-          "count": 671,
-          "leader": "思特奇",
-          "leader_pct": 19.98
-        },
-        {
-          "name": "共封装光学(CPO)",
-          "pct": 1.31,
-          "net": 126.35,
-          "inflow": 930.8,
-          "outflow": 804.45,
-          "count": 242,
-          "leader": "源杰科技",
-          "leader_pct": 11.96
-        },
-        {
-          "name": "人民币贬值受益",
-          "pct": -0.25,
-          "net": 118.27,
-          "inflow": 873.38,
-          "outflow": 755.11,
-          "count": 614,
-          "leader": "兆龙互连",
-          "leader_pct": 10.41
-        },
-        {
-          "name": "芯片概念",
-          "pct": 0.18,
-          "net": 118.17,
-          "inflow": 1953.19,
-          "outflow": 1835.02,
-          "count": 948,
-          "leader": "卡莱特",
-          "leader_pct": 19.99
-        },
-        {
-          "name": "5G",
-          "pct": 0.49,
-          "net": 114.75,
-          "inflow": 1003.63,
-          "outflow": 888.89,
-          "count": 454,
-          "leader": "思特奇",
-          "leader_pct": 19.98
-        },
-        {
-          "name": "华为概念",
-          "pct": 0.05,
-          "net": 100.44,
-          "inflow": 1293.8,
-          "outflow": 1193.36,
-          "count": 1009,
-          "leader": "思特奇",
-          "leader_pct": 19.98
-        },
-        {
-          "name": "人形机器人",
-          "pct": 0.89,
-          "net": 92.02,
-          "inflow": 888.34,
-          "outflow": 796.32,
-          "count": 507,
-          "leader": "维宏股份",
-          "leader_pct": 20.0
-        },
-        {
-          "name": "机器人概念",
-          "pct": 0.13,
-          "net": 79.5,
-          "inflow": 1337.31,
-          "outflow": 1257.81,
-          "count": 1247,
-          "leader": "维宏股份",
-          "leader_pct": 20.0
-        },
-        {
-          "name": "汽车电子",
-          "pct": 0.5,
-          "net": 66.62,
-          "inflow": 695.22,
-          "outflow": 628.6,
-          "count": 399,
-          "leader": "兆威机电",
-          "leader_pct": 10.0
-        },
-        {
-          "name": "液冷服务器",
-          "pct": 0.06,
-          "net": 66.07,
-          "inflow": 480.78,
-          "outflow": 414.71,
-          "count": 244,
-          "leader": "鸣志电器",
-          "leader_pct": 10.01
-        },
-        {
-          "name": "同花顺新质50",
-          "pct": 0.83,
-          "net": 63.55,
-          "inflow": 415.2,
-          "outflow": 351.64,
-          "count": 50,
-          "leader": "鸣志电器",
-          "leader_pct": 10.01
-        },
-        {
-          "name": "深股通",
-          "pct": -0.44,
-          "net": 61.36,
-          "inflow": 2068.53,
-          "outflow": 2007.17,
-          "count": 1896,
-          "leader": "卡莱特",
-          "leader_pct": 19.99
-        }
-      ],
-      "top_out": [
-        {
-          "name": "国企改革",
-          "pct": -1.03,
-          "net": -126.74,
-          "inflow": 978.63,
-          "outflow": 1105.37,
-          "count": 2938,
-          "leader": "华控赛格",
-          "leader_pct": 10.19
-        },
-        {
-          "name": "央企国企改革",
-          "pct": -0.95,
-          "net": -62.11,
-          "inflow": 290.36,
-          "outflow": 352.47,
-          "count": 782,
-          "leader": "电科芯片",
-          "leader_pct": 9.98
-        },
-        {
-          "name": "沪股通",
-          "pct": -0.47,
-          "net": -33.54,
-          "inflow": 1896.96,
-          "outflow": 1930.51,
-          "count": 1651,
-          "leader": "德马科技",
-          "leader_pct": 12.14
-        },
-        {
-          "name": "同花顺中特估100",
-          "pct": -0.8,
-          "net": -33.04,
-          "inflow": 192.11,
-          "outflow": 225.15,
-          "count": 100,
-          "leader": "山东路桥",
-          "leader_pct": 2.01
-        },
-        {
-          "name": "乡村振兴",
-          "pct": -1.16,
-          "net": -32.21,
-          "inflow": 269.74,
-          "outflow": 301.95,
-          "count": 441,
-          "leader": "*ST田野",
-          "leader_pct": 27.91
-        },
-        {
-          "name": "高股息精选",
-          "pct": -1.06,
-          "net": -31.24,
-          "inflow": 249.15,
-          "outflow": 280.39,
-          "count": 285,
-          "leader": "晋控煤业",
-          "leader_pct": 6.9
-        },
-        {
-          "name": "中字头股票",
-          "pct": -0.9,
-          "net": -29.36,
-          "inflow": 118.3,
-          "outflow": 147.66,
-          "count": 134,
-          "leader": "中邮科技",
-          "leader_pct": 5.23
-        },
-        {
-          "name": "IP经济(谷子经济)",
-          "pct": -2.15,
-          "net": -27.58,
-          "inflow": 95.16,
-          "outflow": 122.74,
-          "count": 198,
-          "leader": "游族网络",
-          "leader_pct": 4.56
-        },
-        {
-          "name": "文化传媒概念",
-          "pct": -1.34,
-          "net": -20.99,
-          "inflow": 109.86,
-          "outflow": 130.85,
-          "count": 193,
-          "leader": "智度股份",
-          "leader_pct": 10.05
-        },
-        {
-          "name": "医药电商",
-          "pct": -1.44,
-          "net": -19.99,
-          "inflow": 42.56,
-          "outflow": 62.56,
-          "count": 188,
-          "leader": "特一药业",
-          "leader_pct": 4.0
-        },
-        {
-          "name": "西部大开发",
-          "pct": -1.01,
-          "net": -19.75,
-          "inflow": 473.14,
-          "outflow": 492.89,
-          "count": 639,
-          "leader": "*ST田野",
-          "leader_pct": 27.91
-        },
-        {
-          "name": "核电",
-          "pct": -0.77,
-          "net": -19.22,
-          "inflow": 197.66,
-          "outflow": 216.89,
-          "count": 352,
-          "leader": "远程股份",
-          "leader_pct": 10.03
-        }
-      ]
+      "total_count": 0,
+      "in_count": 0,
+      "out_count": 0,
+      "total_net": 0,
+      "top_in": [],
+      "top_out": []
     }
   },
   "limit_up_history": {
@@ -4467,6 +4225,10 @@
           "count": 2
         },
         {
+          "name": "自动化设",
+          "count": 2
+        },
+        {
           "name": "计算机设",
           "count": 2
         },
@@ -4484,10 +4246,6 @@
         },
         {
           "name": "专用设备",
-          "count": 1
-        },
-        {
-          "name": "其他电子",
           "count": 1
         }
       ],
@@ -4593,7 +4351,7 @@
               "name": "千里科技",
               "boards": 1,
               "stats": "1/1",
-              "industry": "摩托车及",
+              "industry": "乘用车",
               "price": 6.78,
               "pct": 10.06,
               "seal_yi": 0.88,
@@ -4801,7 +4559,7 @@
               "name": "睿能科技",
               "boards": 1,
               "stats": "1/1",
-              "industry": "其他电子",
+              "industry": "自动化设",
               "price": 17.97,
               "pct": 9.98,
               "seal_yi": 0.38,
@@ -5083,6 +4841,20 @@
       "reason": "涨停3家(最高2板) · 当日净流入+9.9亿 · 5日持续吸金+6.8亿"
     },
     {
+      "name": "自动化设",
+      "score": 36,
+      "stage": "资金异动",
+      "zt_count": 2,
+      "lianban_count": 0,
+      "max_boards": 1,
+      "leader": "雷赛智能",
+      "net_today": 21.53,
+      "pct_today": 1.44,
+      "net_5d": -5.71,
+      "pct_5d": 5.27,
+      "reason": "涨停2家 · 当日净流入+21.5亿"
+    },
+    {
       "name": "通信设备",
       "score": 28,
       "stage": "资金异动",
@@ -5109,20 +4881,6 @@
       "net_5d": -14.84,
       "pct_5d": 0.64,
       "reason": "涨停1家 · 当日净流入+27.9亿"
-    },
-    {
-      "name": "自动化设",
-      "score": 28,
-      "stage": "资金异动",
-      "zt_count": 1,
-      "lianban_count": 0,
-      "max_boards": 1,
-      "leader": "雷赛智能",
-      "net_today": 21.53,
-      "pct_today": 1.44,
-      "net_5d": -5.71,
-      "pct_5d": 5.27,
-      "reason": "涨停1家 · 当日净流入+21.5亿"
     },
     {
       "name": "房地产开",
