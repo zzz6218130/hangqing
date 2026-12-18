@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 20:13:02 CST",
+  "updated_at": "2026-12-18 09:10:20 CST",
   "latest_trade_date": "2026-12-17",
   "ssec": {
     "date": "2026-12-17",
@@ -8,112 +8,112 @@
   },
   "etf_breakdown": {
     "latest_daily": {
-      "date": "2026-12-15",
+      "date": "2026-12-17",
       "count": 8,
-      "total_flow": 35.48,
+      "total_flow": 19.29,
       "items": [
-        {
-          "code": "560010",
-          "name": "广发中证1000ETF",
-          "flow": 21.2,
-          "price": 2.573,
-          "delta_shares_wan": 82400.0
-        },
-        {
-          "code": "510500",
-          "name": "南方中证500ETF",
-          "flow": 10.2,
-          "price": 6.571,
-          "delta_shares_wan": 15520.0
-        },
         {
           "code": "510300",
           "name": "华泰柏瑞沪深300ETF",
-          "flow": 4.91,
-          "price": 4.045,
-          "delta_shares_wan": 12150.0
-        },
-        {
-          "code": "512100",
-          "name": "南方中证1000ETF",
-          "flow": 0.75,
-          "price": 2.514,
-          "delta_shares_wan": 3000.0
-        },
-        {
-          "code": "510310",
-          "name": "易方达沪深300ETF",
-          "flow": 0.64,
-          "price": 3.941,
-          "delta_shares_wan": 1620.0
-        },
-        {
-          "code": "510050",
-          "name": "华夏上证50ETF",
-          "flow": -0.03,
-          "price": 2.839,
-          "delta_shares_wan": -90.0
-        },
-        {
-          "code": "510330",
-          "name": "华夏沪深300ETF",
-          "flow": -0.34,
-          "price": 4.223,
-          "delta_shares_wan": -810.0
+          "flow": 27.87,
+          "price": 4.069,
+          "delta_shares_wan": 68490.0
         },
         {
           "code": "588000",
           "name": "华夏科创50ETF",
-          "flow": -1.86,
-          "price": 1.41,
-          "delta_shares_wan": -13200.0
+          "flow": 3.87,
+          "price": 1.416,
+          "delta_shares_wan": 27300.0
+        },
+        {
+          "code": "560010",
+          "name": "广发中证1000ETF",
+          "flow": 1.04,
+          "price": 2.597,
+          "delta_shares_wan": 4000.0
+        },
+        {
+          "code": "510310",
+          "name": "易方达沪深300ETF",
+          "flow": -0.43,
+          "price": 3.952,
+          "delta_shares_wan": -1080.0
+        },
+        {
+          "code": "510330",
+          "name": "华夏沪深300ETF",
+          "flow": -0.46,
+          "price": 4.241,
+          "delta_shares_wan": -1080.0
+        },
+        {
+          "code": "510050",
+          "name": "华夏上证50ETF",
+          "flow": -0.89,
+          "price": 2.841,
+          "delta_shares_wan": -3150.0
+        },
+        {
+          "code": "510500",
+          "name": "南方中证500ETF",
+          "flow": -3.45,
+          "price": 6.585,
+          "delta_shares_wan": -5240.0
+        },
+        {
+          "code": "512100",
+          "name": "南方中证1000ETF",
+          "flow": -8.25,
+          "price": 2.531,
+          "delta_shares_wan": -32600.0
         }
       ]
     },
     "rolling_5d": {
-      "start_date": "2026-12-09",
-      "end_date": "2026-12-15",
+      "start_date": "2026-12-10",
+      "end_date": "2026-12-17",
       "days": 5,
       "items": [
         {
           "code": "560010",
           "name": "广发中证1000ETF",
-          "flow": 74.08
-        },
-        {
-          "code": "588000",
-          "name": "华夏科创50ETF",
-          "flow": 27.72
+          "flow": 116.89
         },
         {
           "code": "510300",
           "name": "华泰柏瑞沪深300ETF",
-          "flow": 19.4
+          "flow": 55.88
         },
         {
-          "code": "510050",
-          "name": "华夏上证50ETF",
-          "flow": 2.4
-        },
-        {
-          "code": "510310",
-          "name": "易方达沪深300ETF",
-          "flow": 0.16
-        },
-        {
-          "code": "510330",
-          "name": "华夏沪深300ETF",
-          "flow": -0.2
+          "code": "588000",
+          "name": "华夏科创50ETF",
+          "flow": 49.45
         },
         {
           "code": "510500",
           "name": "南方中证500ETF",
-          "flow": -1.01
+          "flow": 30.02
+        },
+        {
+          "code": "510310",
+          "name": "易方达沪深300ETF",
+          "flow": 6.04
+        },
+        {
+          "code": "510050",
+          "name": "华夏上证50ETF",
+          "flow": 3.5
         },
         {
           "code": "512100",
           "name": "南方中证1000ETF",
-          "flow": -33.96
+          "flow": 1.26
+        },
+        {
+          "code": "510330",
+          "name": "华夏沪深300ETF",
+          "flow": -0.5
         }
       ]
     }
@@ -577,7 +577,7 @@
       "total_count": 387,
       "in_count": 46,
       "out_count": 341,
-      "total_net": -4747.0,
+      "total_net": -4742.49,
       "top_in": [
         {
           "name": "苹果概念",
