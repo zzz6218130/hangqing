@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-23 09:18:30 CST",
-  "latest_trade_date": "2026-12-22",
+  "updated_at": "2026-12-23 20:19:29 CST",
+  "latest_trade_date": "2026-12-23",
   "ssec": {
-    "date": "2026-12-22",
-    "close": 3603.06,
-    "pct": -0.58
+    "date": "2026-12-23",
+    "close": 3578.63,
+    "pct": -0.68
   },
   "etf_breakdown": {
     "latest_daily": {
@@ -119,33 +119,291 @@
     }
   },
   "sector_flow": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "source": "同花顺行业/概念资金流向",
     "industry_today": {
-      "total_count": 53,
-      "in_count": 0,
-      "out_count": 0,
-      "total_net": 0.0,
-      "top_in": [],
-      "top_out": []
+      "total_count": 90,
+      "in_count": 18,
+      "out_count": 72,
+      "total_net": -600.49,
+      "top_in": [
+        {
+          "name": "银行",
+          "pct": 1.18,
+          "net": 48.45,
+          "inflow": 146.44,
+          "outflow": 97.98,
+          "count": 84,
+          "leader": "长沙银行",
+          "leader_pct": 2.77
+        },
+        {
+          "name": "保险",
+          "pct": 1.12,
+          "net": 12.27,
+          "inflow": 25.87,
+          "outflow": 13.6,
+          "count": 5,
+          "leader": "中国人保",
+          "leader_pct": 2.85
+        },
+        {
+          "name": "贵金属",
+          "pct": -1.09,
+          "net": 4.16,
+          "inflow": 40.54,
+          "outflow": 36.38,
+          "count": 14,
+          "leader": "招金黄金",
+          "leader_pct": 0.43
+        },
+        {
+          "name": "白酒",
+          "pct": -1.86,
+          "net": 3.64,
+          "inflow": 51.65,
+          "outflow": 48.02,
+          "count": 19,
+          "leader": "泸州老窖",
+          "leader_pct": 1.22
+        },
+        {
+          "name": "电子化学品",
+          "pct": -2.34,
+          "net": 3.28,
+          "inflow": 57.09,
+          "outflow": 53.81,
+          "count": 46,
+          "leader": "优邦科技",
+          "leader_pct": 194.94
+        },
+        {
+          "name": "白色家电",
+          "pct": -1.26,
+          "net": 3.01,
+          "inflow": 37.47,
+          "outflow": 34.46,
+          "count": 44,
+          "leader": "三星新材",
+          "leader_pct": 10.0
+        },
+        {
+          "name": "工程机械",
+          "pct": -0.92,
+          "net": 2.94,
+          "inflow": 25.26,
+          "outflow": 22.32,
+          "count": 36,
+          "leader": "五新智能",
+          "leader_pct": 4.29
+        },
+        {
+          "name": "养殖业",
+          "pct": -1.23,
+          "net": 2.59,
+          "inflow": 18.02,
+          "outflow": 15.43,
+          "count": 36,
+          "leader": "好当家",
+          "leader_pct": 10.1
+        },
+        {
+          "name": "港口航运",
+          "pct": 0.05,
+          "net": 2.26,
+          "inflow": 25.59,
+          "outflow": 23.34,
+          "count": 36,
+          "leader": "宁波港",
+          "leader_pct": 4.01
+        },
+        {
+          "name": "石油加工贸易",
+          "pct": -1.85,
+          "net": 2.17,
+          "inflow": 13.78,
+          "outflow": 11.6,
+          "count": 27,
+          "leader": "中国石化",
+          "leader_pct": 1.91
+        },
+        {
+          "name": "小家电",
+          "pct": -2.0,
+          "net": 1.78,
+          "inflow": 35.3,
+          "outflow": 33.52,
+          "count": 26,
+          "leader": "德豪润达",
+          "leader_pct": 10.1
+        },
+        {
+          "name": "公路铁路运输",
+          "pct": -0.02,
+          "net": 1.71,
+          "inflow": 12.88,
+          "outflow": 11.17,
+          "count": 32,
+          "leader": "皖通高速",
+          "leader_pct": 2.77
+        }
+      ],
+      "top_out": [
+        {
+          "name": "通信设备",
+          "pct": -3.77,
+          "net": -73.79,
+          "inflow": 264.86,
+          "outflow": 338.65,
+          "count": 93,
+          "leader": "*ST春兴",
+          "leader_pct": 10.14
+        },
+        {
+          "name": "半导体",
+          "pct": -3.54,
+          "net": -64.13,
+          "inflow": 540.89,
+          "outflow": 605.02,
+          "count": 191,
+          "leader": "华亚智能",
+          "leader_pct": 9.99
+        },
+        {
+          "name": "元件",
+          "pct": -4.22,
+          "net": -52.28,
+          "inflow": 134.64,
+          "outflow": 186.91,
+          "count": 63,
+          "leader": "ST惠伦",
+          "leader_pct": -0.59
+        },
+        {
+          "name": "软件开发",
+          "pct": -3.3,
+          "net": -32.96,
+          "inflow": 101.11,
+          "outflow": 134.07,
+          "count": 139,
+          "leader": "新晨科技",
+          "leader_pct": 6.43
+        },
+        {
+          "name": "汽车零部件",
+          "pct": -2.45,
+          "net": -31.38,
+          "inflow": 122.49,
+          "outflow": 153.87,
+          "count": 278,
+          "leader": "绿控传动",
+          "leader_pct": 19.98
+        },
+        {
+          "name": "通用设备",
+          "pct": -3.09,
+          "net": -27.33,
+          "inflow": 129.67,
+          "outflow": 157.0,
+          "count": 255,
+          "leader": "铭利达",
+          "leader_pct": 8.7
+        },
+        {
+          "name": "IT服务",
+          "pct": -2.97,
+          "net": -24.46,
+          "inflow": 151.9,
+          "outflow": 176.36,
+          "count": 129,
+          "leader": "证通电子",
+          "leader_pct": 9.96
+        },
+        {
+          "name": "消费电子",
+          "pct": -3.69,
+          "net": -20.57,
+          "inflow": 89.1,
+          "outflow": 109.67,
+          "count": 96,
+          "leader": "ST联光",
+          "leader_pct": 9.97
+        },
+        {
+          "name": "电力",
+          "pct": -1.73,
+          "net": -19.13,
+          "inflow": 59.64,
+          "outflow": 78.77,
+          "count": 110,
+          "leader": "物产环能",
+          "leader_pct": 4.12
+        },
+        {
+          "name": "自动化设备",
+          "pct": -3.45,
+          "net": -17.85,
+          "inflow": 88.66,
+          "outflow": 106.51,
+          "count": 103,
+          "leader": "弘讯科技",
+          "leader_pct": 2.04
+        },
+        {
+          "name": "专用设备",
+          "pct": -2.7,
+          "net": -15.77,
+          "inflow": 56.75,
+          "outflow": 72.53,
+          "count": 202,
+          "leader": "山东墨龙",
+          "leader_pct": 8.0
+        },
+        {
+          "name": "军工装备",
+          "pct": -3.35,
+          "net": -13.68,
+          "inflow": 30.55,
+          "outflow": 44.23,
+          "count": 82,
+          "leader": "派克新材",
+          "leader_pct": 0.74
+        }
+      ]
     },
     "industry_5d": {
       "total_count": 90,
-      "in_count": 19,
-      "out_count": 71,
-      "total_net": -187.79,
+      "in_count": 23,
+      "out_count": 67,
+      "total_net": -18.8,
       "top_in": [
         {
+          "name": "通信设备",
+          "pct": -5.0,
+          "net": 69.14,
+          "inflow": 406.11,
+          "outflow": 336.97,
+          "count": 93
+        },
+        {
           "name": "IT服务",
-          "pct": -1.01,
+          "pct": -2.83,
           "net": 32.44,
           "inflow": 191.35,
           "outflow": 158.92,
           "count": 129
         },
         {
+          "name": "半导体",
+          "pct": -6.69,
+          "net": 28.37,
+          "inflow": 767.72,
+          "outflow": 739.35,
+          "count": 191
+        },
+        {
           "name": "消费电子",
-          "pct": 1.23,
+          "pct": -1.89,
           "net": 27.9,
           "inflow": 127.23,
           "outflow": 99.32,
@@ -153,15 +411,23 @@
         },
         {
           "name": "自动化设备",
-          "pct": 0.1,
+          "pct": -3.4,
           "net": 21.53,
           "inflow": 164.49,
           "outflow": 142.96,
           "count": 103
         },
         {
+          "name": "元件",
+          "pct": -8.49,
+          "net": 16.8,
+          "inflow": 205.96,
+          "outflow": 189.15,
+          "count": 63
+        },
+        {
           "name": "白色家电",
-          "pct": -1.26,
+          "pct": -2.55,
           "net": 11.91,
           "inflow": 57.14,
           "outflow": 45.23,
@@ -169,7 +435,7 @@
         },
         {
           "name": "汽车零部件",
-          "pct": 1.28,
+          "pct": -1.07,
           "net": 9.91,
           "inflow": 179.88,
           "outflow": 169.97,
@@ -177,7 +443,7 @@
         },
         {
           "name": "通用设备",
-          "pct": 0.85,
+          "pct": -2.0,
           "net": 9.15,
           "inflow": 160.83,
           "outflow": 151.68,
@@ -185,7 +451,7 @@
         },
         {
           "name": "电池",
-          "pct": -0.33,
+          "pct": -2.27,
           "net": 8.91,
           "inflow": 114.27,
           "outflow": 105.37,
@@ -193,81 +459,41 @@
         },
         {
           "name": "医疗服务",
-          "pct": 3.37,
+          "pct": 1.75,
           "net": 6.63,
           "inflow": 47.92,
           "outflow": 41.29,
           "count": 56
         },
         {
-          "name": "电子化学品",
-          "pct": -3.14,
-          "net": 6.35,
-          "inflow": 43.95,
-          "outflow": 37.6,
-          "count": 46
-        },
-        {
-          "name": "元件",
-          "pct": -4.34,
-          "net": 3.5,
-          "inflow": 136.4,
-          "outflow": 132.9,
-          "count": 63
-        },
-        {
-          "name": "能源金属",
-          "pct": 0.3,
-          "net": 3.22,
-          "inflow": 25.25,
-          "outflow": 22.03,
-          "count": 14
-        },
-        {
-          "name": "种植业与林业",
-          "pct": -0.99,
-          "net": 2.68,
-          "inflow": 15.25,
-          "outflow": 12.57,
-          "count": 29
+          "name": "光伏设备",
+          "pct": -5.78,
+          "net": 6.41,
+          "inflow": 53.41,
+          "outflow": 47.0,
+          "count": 73
         }
       ],
       "top_out": [
         {
-          "name": "IT服务",
-          "pct": -1.98,
-          "net": -24.82,
-          "inflow": 169.4,
-          "outflow": 194.22,
-          "count": 129
-        },
-        {
-          "name": "保险",
-          "pct": -2.51,
-          "net": -20.04,
-          "inflow": 20.43,
-          "outflow": 40.47,
-          "count": 5
-        },
-        {
           "name": "电力",
-          "pct": -3.54,
-          "net": -17.66,
-          "inflow": 95.83,
-          "outflow": 113.5,
+          "pct": -4.18,
+          "net": -16.79,
+          "inflow": 67.19,
+          "outflow": 83.97,
           "count": 110
         },
         {
           "name": "零售",
-          "pct": -3.12,
-          "net": -14.7,
-          "inflow": 42.26,
-          "outflow": 56.95,
+          "pct": -4.32,
+          "net": -14.38,
+          "inflow": 29.85,
+          "outflow": 44.24,
           "count": 71
         },
         {
           "name": "银行",
-          "pct": -0.41,
+          "pct": 0.92,
           "net": -12.63,
           "inflow": 94.14,
           "outflow": 106.78,
@@ -275,15 +501,23 @@
         },
         {
           "name": "证券",
-          "pct": -1.08,
+          "pct": -1.65,
           "net": -11.53,
           "inflow": 32.28,
           "outflow": 43.8,
           "count": 48
         },
         {
+          "name": "建筑装饰",
+          "pct": -4.23,
+          "net": -11.06,
+          "inflow": 38.53,
+          "outflow": 49.59,
+          "count": 144
+        },
+        {
           "name": "军工装备",
-          "pct": 1.03,
+          "pct": -1.97,
           "net": -10.75,
           "inflow": 31.82,
           "outflow": 42.57,
@@ -291,767 +525,306 @@
         },
         {
           "name": "化学制药",
-          "pct": -0.56,
+          "pct": -1.72,
           "net": -10.17,
           "inflow": 40.01,
           "outflow": 50.19,
           "count": 161
         },
         {
-          "name": "农产品加工",
-          "pct": -3.35,
-          "net": -9.9,
-          "inflow": 21.16,
-          "outflow": 31.06,
-          "count": 43
+          "name": "电网设备",
+          "pct": -4.63,
+          "net": -9.68,
+          "inflow": 51.9,
+          "outflow": 61.58,
+          "count": 140
         },
         {
           "name": "白酒",
-          "pct": -0.45,
+          "pct": -1.98,
           "net": -9.67,
           "inflow": 42.64,
           "outflow": 52.31,
           "count": 19
         },
         {
-          "name": "建筑材料",
-          "pct": -3.06,
-          "net": -9.27,
-          "inflow": 24.96,
-          "outflow": 34.23,
-          "count": 73
+          "name": "房地产",
+          "pct": -6.77,
+          "net": -9.16,
+          "inflow": 25.41,
+          "outflow": 34.56,
+          "count": 88
         },
         {
-          "name": "房地产",
-          "pct": -4.69,
-          "net": -8.23,
-          "inflow": 24.56,
-          "outflow": 32.79,
-          "count": 88
+          "name": "中药",
+          "pct": -3.65,
+          "net": -8.46,
+          "inflow": 15.58,
+          "outflow": 24.04,
+          "count": 68
+        },
+        {
+          "name": "文化传媒",
+          "pct": -2.48,
+          "net": -7.79,
+          "inflow": 67.36,
+          "outflow": 75.16,
+          "count": 85
         }
       ]
     },
     "concept_today": {
-      "total_count": 337,
-      "in_count": 0,
-      "out_count": 50,
-      "total_net": -2779.24,
-      "top_in": [],
+      "total_count": 387,
+      "in_count": 21,
+      "out_count": 366,
+      "total_net": -11498.25,
+      "top_in": [
+        {
+          "name": "高股息精选",
+          "pct": 0.09,
+          "net": 80.16,
+          "inflow": 321.31,
+          "outflow": 241.15,
+          "count": 285,
+          "leader": "东鹏控股",
+          "leader_pct": 10.05
+        },
+        {
+          "name": "同花顺中特估100",
+          "pct": -0.13,
+          "net": 46.82,
+          "inflow": 267.43,
+          "outflow": 220.61,
+          "count": 100,
+          "leader": "宁波港",
+          "leader_pct": 4.01
+        },
+        {
+          "name": "证金持股",
+          "pct": 0.64,
+          "net": 41.72,
+          "inflow": 136.55,
+          "outflow": 94.83,
+          "count": 33,
+          "leader": "中海油服",
+          "leader_pct": 2.2
+        },
+        {
+          "name": "跨境支付(CIPS)",
+          "pct": -1.02,
+          "net": 28.96,
+          "inflow": 197.25,
+          "outflow": 168.29,
+          "count": 73,
+          "leader": "东信和平",
+          "leader_pct": 10.03
+        },
+        {
+          "name": "超级品牌",
+          "pct": -0.55,
+          "net": 16.01,
+          "inflow": 101.45,
+          "outflow": 85.44,
+          "count": 49,
+          "leader": "ST易购",
+          "leader_pct": 2.04
+        },
+        {
+          "name": "同花顺漂亮100",
+          "pct": -0.93,
+          "net": 11.29,
+          "inflow": 432.98,
+          "outflow": 421.7,
+          "count": 100,
+          "leader": "招商银行",
+          "leader_pct": 2.31
+        },
+        {
+          "name": "净水概念",
+          "pct": -1.57,
+          "net": 8.91,
+          "inflow": 58.46,
+          "outflow": 49.56,
+          "count": 81,
+          "leader": "九阳股份",
+          "leader_pct": 10.01
+        },
+        {
+          "name": "家庭医生",
+          "pct": -2.12,
+          "net": 5.23,
+          "inflow": 28.78,
+          "outflow": 23.55,
+          "count": 27,
+          "leader": "海峡创新",
+          "leader_pct": 1.55
+        },
+        {
+          "name": "互联网保险",
+          "pct": -2.12,
+          "net": 5.19,
+          "inflow": 35.47,
+          "outflow": 30.28,
+          "count": 22,
+          "leader": "中国平安",
+          "leader_pct": 1.18
+        },
+        {
+          "name": "金属锌",
+          "pct": -1.43,
+          "net": 3.48,
+          "inflow": 49.48,
+          "outflow": 46.0,
+          "count": 43,
+          "leader": "盛龙股份",
+          "leader_pct": 0.76
+        },
+        {
+          "name": "空气能热泵",
+          "pct": -1.6,
+          "net": 3.31,
+          "inflow": 50.0,
+          "outflow": 46.69,
+          "count": 56,
+          "leader": "奇精机械",
+          "leader_pct": 4.48
+        },
+        {
+          "name": "黄金概念",
+          "pct": -1.29,
+          "net": 3.24,
+          "inflow": 82.05,
+          "outflow": 78.81,
+          "count": 82,
+          "leader": "中创环保",
+          "leader_pct": 19.96
+        }
+      ],
       "top_out": [
         {
           "name": "融资融券",
-          "pct": -1.63,
-          "net": -692.59,
-          "inflow": 3627.24,
-          "outflow": 4319.84,
+          "pct": -2.28,
+          "net": -495.84,
+          "inflow": 3287.89,
+          "outflow": 3783.73,
           "count": 3898,
-          "leader": "铭利达",
-          "leader_pct": 20.0
+          "leader": "优邦科技",
+          "leader_pct": 194.94
         },
         {
           "name": "深股通",
-          "pct": -1.65,
-          "net": -479.43,
-          "inflow": 1918.11,
-          "outflow": 2397.54,
+          "pct": -2.2,
+          "net": -315.16,
+          "inflow": 1758.88,
+          "outflow": 2074.04,
           "count": 1806,
-          "leader": "铭利达",
-          "leader_pct": 20.0
+          "leader": "绿控传动",
+          "leader_pct": 19.98
         },
         {
-          "name": "机器人概念",
-          "pct": -1.49,
-          "net": -258.16,
-          "inflow": 1174.03,
-          "outflow": 1432.2,
-          "count": 1249,
-          "leader": "铭利达",
-          "leader_pct": 20.0
-        },
-        {
-          "name": "沪股通",
-          "pct": -1.51,
-          "net": -214.16,
-          "inflow": 1752.79,
-          "outflow": 1966.95,
-          "count": 1615,
-          "leader": "海汽集团",
-          "leader_pct": 10.04
-        },
-        {
-          "name": "人民币贬值受益",
-          "pct": -1.68,
-          "net": -180.46,
-          "inflow": 725.85,
-          "outflow": 906.32,
-          "count": 614,
-          "leader": "力鼎光电",
-          "leader_pct": 9.99
-        },
-        {
-          "name": "比亚迪概念",
-          "pct": -1.5,
-          "net": -134.53,
-          "inflow": 580.23,
-          "outflow": 714.76,
-          "count": 700,
-          "leader": "铭利达",
-          "leader_pct": 20.0
-        },
-        {
-          "name": "锂电池概念",
-          "pct": -1.59,
-          "net": -115.66,
-          "inflow": 482.94,
-          "outflow": 598.6,
-          "count": 614,
-          "leader": "ST南都",
-          "leader_pct": 19.84
-        },
-        {
-          "name": "固态电池",
-          "pct": -1.55,
-          "net": -73.5,
-          "inflow": 248.11,
-          "outflow": 321.61,
-          "count": 300,
-          "leader": "ST南都",
-          "leader_pct": 19.84
-        },
-        {
-          "name": "宁德时代概念",
-          "pct": -1.6,
-          "net": -66.11,
-          "inflow": 292.07,
-          "outflow": 358.18,
-          "count": 306,
-          "leader": "铭利达",
-          "leader_pct": 20.0
-        },
-        {
-          "name": "医疗器械概念",
-          "pct": -1.51,
-          "net": -66.04,
-          "inflow": 233.1,
-          "outflow": 299.14,
-          "count": 419,
-          "leader": "石药景峰",
-          "leader_pct": 10.02
-        },
-        {
-          "name": "军民融合",
-          "pct": -1.65,
-          "net": -50.5,
-          "inflow": 143.38,
-          "outflow": 193.88,
-          "count": 240,
-          "leader": "远东传动",
+          "name": "芯片概念",
+          "pct": -3.01,
+          "net": -264.57,
+          "inflow": 1430.71,
+          "outflow": 1695.28,
+          "count": 948,
+          "leader": "劲嘉股份",
           "leader_pct": 10.06
         },
         {
-          "name": "核电",
-          "pct": -1.51,
-          "net": -47.96,
-          "inflow": 210.23,
-          "outflow": 258.19,
-          "count": 352,
-          "leader": "ST南都",
-          "leader_pct": 19.84
+          "name": "华为概念",
+          "pct": -2.94,
+          "net": -235.18,
+          "inflow": 953.71,
+          "outflow": 1188.88,
+          "count": 1009,
+          "leader": "东信和平",
+          "leader_pct": 10.03
+        },
+        {
+          "name": "机器人概念",
+          "pct": -2.71,
+          "net": -231.11,
+          "inflow": 961.3,
+          "outflow": 1192.41,
+          "count": 1249,
+          "leader": "*ST春兴",
+          "leader_pct": 10.14
+        },
+        {
+          "name": "5G",
+          "pct": -3.46,
+          "net": -197.63,
+          "inflow": 681.77,
+          "outflow": 879.39,
+          "count": 454,
+          "leader": "*ST春兴",
+          "leader_pct": 10.14
+        },
+        {
+          "name": "数据中心(AIDC)",
+          "pct": -3.05,
+          "net": -197.02,
+          "inflow": 898.3,
+          "outflow": 1095.32,
+          "count": 671,
+          "leader": "证通电子",
+          "leader_pct": 9.96
+        },
+        {
+          "name": "沪股通",
+          "pct": -2.03,
+          "net": -193.53,
+          "inflow": 1559.78,
+          "outflow": 1753.31,
+          "count": 1615,
+          "leader": "合富中国",
+          "leader_pct": 10.04
+        },
+        {
+          "name": "新能源汽车",
+          "pct": -2.68,
+          "net": -185.96,
+          "inflow": 752.73,
+          "outflow": 938.69,
+          "count": 1070,
+          "leader": "绿控传动",
+          "leader_pct": 19.98
+        },
+        {
+          "name": "共封装光学(CPO)",
+          "pct": -4.25,
+          "net": -169.37,
+          "inflow": 568.45,
+          "outflow": 737.82,
+          "count": 242,
+          "leader": "菲沃泰",
+          "leader_pct": 3.41
+        },
+        {
+          "name": "2026中报预增",
+          "pct": -2.09,
+          "net": -163.4,
+          "inflow": 769.16,
+          "outflow": 932.56,
+          "count": 514,
+          "leader": "绿控传动",
+          "leader_pct": 19.98
+        },
+        {
+          "name": "国企改革",
+          "pct": -1.76,
+          "net": -158.75,
+          "inflow": 958.77,
+          "outflow": 1117.52,
+          "count": 2940,
+          "leader": "东信和平",
+          "leader_pct": 10.03
         }
       ]
     }
   },
   "limit_up_history": {
-    "2026-12-16": {
-      "date": "2026-12-16",
-      "summary": {
-        "zt_count": 32,
-        "lianban_count": 5,
-        "first_board_count": 27,
-        "max_boards": 3,
-        "leaders": [
-          "首开股份"
-        ],
-        "zb_count": 21,
-        "zb_rate": 39.6,
-        "dt_count": 25,
-        "max_dt_boards": 3
-      },
-      "hot_industries": [
-        {
-          "name": "汽车零部",
-          "count": 3
-        },
-        {
-          "name": "房地产开",
-          "count": 2
-        },
-        {
-          "name": "环境治理",
-          "count": 2
-        },
-        {
-          "name": "电机Ⅱ",
-          "count": 2
-        },
-        {
-          "name": "自动化设",
-          "count": 2
-        },
-        {
-          "name": "计算机设",
-          "count": 2
-        },
-        {
-          "name": "软件开发",
-          "count": 2
-        },
-        {
-          "name": "造纸",
-          "count": 2
-        },
-        {
-          "name": "专业工程",
-          "count": 1
-        },
-        {
-          "name": "专用设备",
-          "count": 1
-        }
-      ],
-      "tiers": [
-        {
-          "boards": 3,
-          "count": 1,
-          "stocks": [
-            {
-              "code": "600376",
-              "name": "首开股份",
-              "boards": 3,
-              "stats": "3/3",
-              "industry": "房地产开",
-              "price": 3.17,
-              "pct": 10.07,
-              "seal_yi": 0.93,
-              "turnover_yi": 1.55,
-              "mkt_cap_yi": 81.8,
-              "turnover_rate": 1.89,
-              "first_time": "09:25",
-              "last_time": "09:25",
-              "open_times": 0
-            }
-          ]
-        },
-        {
-          "boards": 2,
-          "count": 4,
-          "stocks": [
-            {
-              "code": "002133",
-              "name": "广宇集团",
-              "boards": 2,
-              "stats": "2/2",
-              "industry": "房地产开",
-              "price": 2.77,
-              "pct": 9.92,
-              "seal_yi": 2.41,
-              "turnover_yi": 1.24,
-              "mkt_cap_yi": 21.3,
-              "turnover_rate": 5.82,
-              "first_time": "09:30",
-              "last_time": "09:30",
-              "open_times": 0
-            },
-            {
-              "code": "003021",
-              "name": "兆威机电",
-              "boards": 2,
-              "stats": "2/2",
-              "industry": "电机Ⅱ",
-              "price": 109.87,
-              "pct": 10.0,
-              "seal_yi": 1.99,
-              "turnover_yi": 20.12,
-              "mkt_cap_yi": 228.9,
-              "turnover_rate": 8.97,
-              "first_time": "09:31",
-              "last_time": "11:16",
-              "open_times": 1
-            },
-            {
-              "code": "600877",
-              "name": "电科芯片",
-              "boards": 2,
-              "stats": "2/2",
-              "industry": "半导体",
-              "price": 12.45,
-              "pct": 9.98,
-              "seal_yi": 0.91,
-              "turnover_yi": 8.29,
-              "mkt_cap_yi": 147.4,
-              "turnover_rate": 5.83,
-              "first_time": "09:51",
-              "last_time": "09:51",
-              "open_times": 0
-            },
-            {
-              "code": "603926",
-              "name": "铁流股份",
-              "boards": 2,
-              "stats": "2/2",
-              "industry": "汽车零部",
-              "price": 25.3,
-              "pct": 10.0,
-              "seal_yi": 0.38,
-              "turnover_yi": 5.24,
-              "mkt_cap_yi": 58.4,
-              "turnover_rate": 9.35,
-              "first_time": "10:44",
-              "last_time": "10:47",
-              "open_times": 1
-            }
-          ]
-        },
-        {
-          "boards": 1,
-          "count": 27,
-          "stocks": [
-            {
-              "code": "601777",
-              "name": "千里科技",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "乘用车",
-              "price": 6.78,
-              "pct": 10.06,
-              "seal_yi": 0.88,
-              "turnover_yi": 1.21,
-              "mkt_cap_yi": 306.5,
-              "turnover_rate": 0.39,
-              "first_time": "09:25",
-              "last_time": "09:25",
-              "open_times": 0
-            },
-            {
-              "code": "002045",
-              "name": "国光电器",
-              "boards": 1,
-              "stats": "4/2",
-              "industry": "消费电子",
-              "price": 11.13,
-              "pct": 9.98,
-              "seal_yi": 2.35,
-              "turnover_yi": 3.07,
-              "mkt_cap_yi": 62.5,
-              "turnover_rate": 4.9,
-              "first_time": "09:30",
-              "last_time": "09:30",
-              "open_times": 0
-            },
-            {
-              "code": "000676",
-              "name": "智度股份",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "广告营销",
-              "price": 6.79,
-              "pct": 10.05,
-              "seal_yi": 0.68,
-              "turnover_yi": 6.16,
-              "mkt_cap_yi": 85.0,
-              "turnover_rate": 7.35,
-              "first_time": "09:32",
-              "last_time": "09:38",
-              "open_times": 1
-            },
-            {
-              "code": "300508",
-              "name": "维宏股份",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "计算机设",
-              "price": 54.96,
-              "pct": 20.0,
-              "seal_yi": 0.29,
-              "turnover_yi": 10.7,
-              "mkt_cap_yi": 45.5,
-              "turnover_rate": 24.59,
-              "first_time": "09:32",
-              "last_time": "14:04",
-              "open_times": 2
-            },
-            {
-              "code": "603728",
-              "name": "鸣志电器",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "电机Ⅱ",
-              "price": 60.45,
-              "pct": 10.01,
-              "seal_yi": 0.98,
-              "turnover_yi": 11.86,
-              "mkt_cap_yi": 253.2,
-              "turnover_rate": 4.77,
-              "first_time": "09:33",
-              "last_time": "10:47",
-              "open_times": 1
-            },
-            {
-              "code": "002692",
-              "name": "远程股份",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "电网设备",
-              "price": 4.17,
-              "pct": 10.03,
-              "seal_yi": 0.11,
-              "turnover_yi": 3.9,
-              "mkt_cap_yi": 29.9,
-              "turnover_rate": 13.18,
-              "first_time": "09:34",
-              "last_time": "13:52",
-              "open_times": 5
-            },
-            {
-              "code": "000068",
-              "name": "华控赛格",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "环境治理",
-              "price": 2.92,
-              "pct": 10.19,
-              "seal_yi": 0.32,
-              "turnover_yi": 0.73,
-              "mkt_cap_yi": 29.4,
-              "turnover_rate": 2.52,
-              "first_time": "09:35",
-              "last_time": "09:35",
-              "open_times": 0
-            },
-            {
-              "code": "603196",
-              "name": "璞源材料",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "电池",
-              "price": 15.39,
-              "pct": 10.01,
-              "seal_yi": 0.29,
-              "turnover_yi": 1.22,
-              "mkt_cap_yi": 36.5,
-              "turnover_rate": 3.45,
-              "first_time": "09:38",
-              "last_time": "10:38",
-              "open_times": 1
-            },
-            {
-              "code": "002472",
-              "name": "双环传动",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "汽车零部",
-              "price": 49.78,
-              "pct": 10.01,
-              "seal_yi": 0.29,
-              "turnover_yi": 40.46,
-              "mkt_cap_yi": 376.8,
-              "turnover_rate": 10.87,
-              "first_time": "09:40",
-              "last_time": "14:38",
-              "open_times": 13
-            },
-            {
-              "code": "002212",
-              "name": "天融信",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "软件开发",
-              "price": 6.97,
-              "pct": 9.94,
-              "seal_yi": 1.08,
-              "turnover_yi": 6.81,
-              "mkt_cap_yi": 81.3,
-              "turnover_rate": 8.54,
-              "first_time": "09:42",
-              "last_time": "09:46",
-              "open_times": 1
-            },
-            {
-              "code": "000818",
-              "name": "航锦科技",
-              "boards": 1,
-              "stats": "4/3",
-              "industry": "化学原料",
-              "price": 11.33,
-              "pct": 10.0,
-              "seal_yi": 0.54,
-              "turnover_yi": 5.87,
-              "mkt_cap_yi": 74.6,
-              "turnover_rate": 8.29,
-              "first_time": "09:48",
-              "last_time": "09:49",
-              "open_times": 1
-            },
-            {
-              "code": "000546",
-              "name": "金圆股份",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "环境治理",
-              "price": 3.93,
-              "pct": 10.08,
-              "seal_yi": 0.26,
-              "turnover_yi": 0.69,
-              "mkt_cap_yi": 27.4,
-              "turnover_rate": 2.56,
-              "first_time": "09:50",
-              "last_time": "09:50",
-              "open_times": 0
-            },
-            {
-              "code": "300608",
-              "name": "思特奇",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "软件开发",
-              "price": 10.75,
-              "pct": 19.98,
-              "seal_yi": 0.71,
-              "turnover_yi": 4.75,
-              "mkt_cap_yi": 32.7,
-              "turnover_rate": 15.22,
-              "first_time": "09:54",
-              "last_time": "09:54",
-              "open_times": 0
-            },
-            {
-              "code": "603933",
-              "name": "睿能科技",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "自动化设",
-              "price": 17.97,
-              "pct": 9.98,
-              "seal_yi": 0.38,
-              "turnover_yi": 1.1,
-              "mkt_cap_yi": 37.3,
-              "turnover_rate": 3.06,
-              "first_time": "09:54",
-              "last_time": "09:54",
-              "open_times": 0
-            },
-            {
-              "code": "603399",
-              "name": "永杉锂业",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "能源金属",
-              "price": 10.74,
-              "pct": 10.04,
-              "seal_yi": 0.8,
-              "turnover_yi": 5.18,
-              "mkt_cap_yi": 55.0,
-              "turnover_rate": 9.62,
-              "first_time": "09:59",
-              "last_time": "10:03",
-              "open_times": 1
-            },
-            {
-              "code": "601908",
-              "name": "京运通",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "电力",
-              "price": 2.75,
-              "pct": 10.0,
-              "seal_yi": 0.39,
-              "turnover_yi": 3.02,
-              "mkt_cap_yi": 66.4,
-              "turnover_rate": 4.66,
-              "first_time": "10:47",
-              "last_time": "13:21",
-              "open_times": 1
-            },
-            {
-              "code": "600103",
-              "name": "青山纸业",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "造纸",
-              "price": 3.5,
-              "pct": 10.06,
-              "seal_yi": 0.96,
-              "turnover_yi": 12.33,
-              "mkt_cap_yi": 77.4,
-              "turnover_rate": 16.39,
-              "first_time": "11:01",
-              "last_time": "13:43",
-              "open_times": 1
-            },
-            {
-              "code": "000586",
-              "name": "汇源通信",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "通信设备",
-              "price": 10.24,
-              "pct": 9.99,
-              "seal_yi": 1.47,
-              "turnover_yi": 1.24,
-              "mkt_cap_yi": 19.6,
-              "turnover_rate": 6.68,
-              "first_time": "11:04",
-              "last_time": "11:05",
-              "open_times": 1
-            },
-            {
-              "code": "600793",
-              "name": "宜宾纸业",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "造纸",
-              "price": 15.1,
-              "pct": 9.98,
-              "seal_yi": 0.13,
-              "turnover_yi": 2.4,
-              "mkt_cap_yi": 26.7,
-              "turnover_rate": 9.34,
-              "first_time": "11:19",
-              "last_time": "13:21",
-              "open_times": 3
-            },
-            {
-              "code": "002641",
-              "name": "公元股份",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "装修建材",
-              "price": 3.53,
-              "pct": 9.97,
-              "seal_yi": 1.34,
-              "turnover_yi": 0.42,
-              "mkt_cap_yi": 39.9,
-              "turnover_rate": 1.1,
-              "first_time": "13:00",
-              "last_time": "13:00",
-              "open_times": 0
-            },
-            {
-              "code": "600592",
-              "name": "龙溪股份",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "通用设备",
-              "price": 16.87,
-              "pct": 9.97,
-              "seal_yi": 0.42,
-              "turnover_yi": 6.96,
-              "mkt_cap_yi": 67.4,
-              "turnover_rate": 10.74,
-              "first_time": "13:01",
-              "last_time": "13:01",
-              "open_times": 0
-            },
-            {
-              "code": "002009",
-              "name": "天奇股份",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "专用设备",
-              "price": 17.42,
-              "pct": 9.97,
-              "seal_yi": 0.86,
-              "turnover_yi": 9.69,
-              "mkt_cap_yi": 61.7,
-              "turnover_rate": 16.54,
-              "first_time": "13:02",
-              "last_time": "13:34",
-              "open_times": 1
-            },
-            {
-              "code": "002979",
-              "name": "雷赛智能",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "自动化设",
-              "price": 57.99,
-              "pct": 10.0,
-              "seal_yi": 0.54,
-              "turnover_yi": 16.88,
-              "mkt_cap_yi": 131.2,
-              "turnover_rate": 13.29,
-              "first_time": "13:12",
-              "last_time": "14:23",
-              "open_times": 3
-            },
-            {
-              "code": "301391",
-              "name": "卡莱特",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "计算机设",
-              "price": 72.86,
-              "pct": 19.99,
-              "seal_yi": 0.22,
-              "turnover_yi": 11.76,
-              "mkt_cap_yi": 67.6,
-              "turnover_rate": 19.14,
-              "first_time": "13:19",
-              "last_time": "13:19",
-              "open_times": 0
-            },
-            {
-              "code": "002467",
-              "name": "二六三",
-              "boards": 1,
-              "stats": "7/5",
-              "industry": "通信服务",
-              "price": 6.77,
-              "pct": 10.08,
-              "seal_yi": 0.9,
-              "turnover_yi": 30.34,
-              "mkt_cap_yi": 92.6,
-              "turnover_rate": 36.12,
-              "first_time": "14:28",
-              "last_time": "14:33",
-              "open_times": 3
-            },
-            {
-              "code": "603098",
-              "name": "森特股份",
-              "boards": 1,
-              "stats": "1/1",
-              "industry": "专业工程",
-              "price": 11.95,
-              "pct": 10.04,
-              "seal_yi": 0.37,
-              "turnover_yi": 1.51,
-              "mkt_cap_yi": 64.4,
-              "turnover_rate": 2.48,
-              "first_time": "14:32",
-              "last_time": "14:32",
-              "open_times": 0
-            },
-            {
-              "code": "603040",
-              "name": "新坐标",
-              "boards": 1,
-              "stats": "8/4",
-              "industry": "汽车零部",
-              "price": 53.83,
-              "pct": 9.99,
-              "seal_yi": 0.26,
-              "turnover_yi": 4.96,
-              "mkt_cap_yi": 106.2,
-              "turnover_rate": 4.92,
-              "first_time": "14:48",
-              "last_time": "14:48",
-              "open_times": 0
-            }
-          ]
-        }
-      ]
-    },
     "2026-12-17": {
       "date": "2026-12-17",
       "summary": {
@@ -4838,205 +4611,868 @@
           ]
         }
       ]
+    },
+    "2026-12-23": {
+      "date": "2026-12-23",
+      "summary": {
+        "zt_count": 32,
+        "lianban_count": 5,
+        "first_board_count": 27,
+        "max_boards": 5,
+        "leaders": [
+          "粤宏远Ａ"
+        ],
+        "zb_count": 18,
+        "zb_rate": 36.0,
+        "dt_count": 24,
+        "max_dt_boards": 5
+      },
+      "hot_industries": [
+        {
+          "name": "汽车零部",
+          "count": 4
+        },
+        {
+          "name": "家居用品",
+          "count": 3
+        },
+        {
+          "name": "包装印刷",
+          "count": 2
+        },
+        {
+          "name": "小家电",
+          "count": 2
+        },
+        {
+          "name": "通信设备",
+          "count": 2
+        },
+        {
+          "name": "IT服务Ⅱ",
+          "count": 1
+        },
+        {
+          "name": "军工电子",
+          "count": 1
+        },
+        {
+          "name": "农产品加",
+          "count": 1
+        },
+        {
+          "name": "医疗器械",
+          "count": 1
+        },
+        {
+          "name": "医药商业",
+          "count": 1
+        }
+      ],
+      "tiers": [
+        {
+          "boards": 5,
+          "count": 1,
+          "stocks": [
+            {
+              "code": "000573",
+              "name": "粤宏远Ａ",
+              "boards": 5,
+              "stats": "12/6",
+              "industry": "房地产开",
+              "price": 6.75,
+              "pct": 9.93,
+              "seal_yi": 2.34,
+              "turnover_yi": 4.2,
+              "mkt_cap_yi": 42.7,
+              "turnover_rate": 9.84,
+              "first_time": "09:30",
+              "last_time": "09:30",
+              "open_times": 0
+            }
+          ]
+        },
+        {
+          "boards": 2,
+          "count": 4,
+          "stocks": [
+            {
+              "code": "000795",
+              "name": "英洛华",
+              "boards": 2,
+              "stats": "2/2",
+              "industry": "金属新材",
+              "price": 10.09,
+              "pct": 10.03,
+              "seal_yi": 0.55,
+              "turnover_yi": 15.9,
+              "mkt_cap_yi": 112.6,
+              "turnover_rate": 14.23,
+              "first_time": "09:25",
+              "last_time": "14:07",
+              "open_times": 4
+            },
+            {
+              "code": "002918",
+              "name": "蒙娜丽莎",
+              "boards": 2,
+              "stats": "2/2",
+              "industry": "家居用品",
+              "price": 10.03,
+              "pct": 9.98,
+              "seal_yi": 3.5,
+              "turnover_yi": 2.81,
+              "mkt_cap_yi": 21.5,
+              "turnover_rate": 13.09,
+              "first_time": "09:30",
+              "last_time": "09:32",
+              "open_times": 2
+            },
+            {
+              "code": "002101",
+              "name": "广东鸿图",
+              "boards": 2,
+              "stats": "2/2",
+              "industry": "汽车零部",
+              "price": 8.81,
+              "pct": 9.99,
+              "seal_yi": 0.41,
+              "turnover_yi": 2.71,
+              "mkt_cap_yi": 58.3,
+              "turnover_rate": 4.74,
+              "first_time": "09:34",
+              "last_time": "09:34",
+              "open_times": 0
+            },
+            {
+              "code": "603696",
+              "name": "安记食品",
+              "boards": 2,
+              "stats": "2/2",
+              "industry": "调味发酵",
+              "price": 15.14,
+              "pct": 10.03,
+              "seal_yi": 0.29,
+              "turnover_yi": 6.23,
+              "mkt_cap_yi": 35.6,
+              "turnover_rate": 18.61,
+              "first_time": "10:32",
+              "last_time": "10:32",
+              "open_times": 0
+            }
+          ]
+        },
+        {
+          "boards": 1,
+          "count": 27,
+          "stocks": [
+            {
+              "code": "002969",
+              "name": "嘉美包装",
+              "boards": 1,
+              "stats": "1/1",
+              "industry": "包装印刷",
+              "price": 9.54,
+              "pct": 10.03,
+              "seal_yi": 4.96,
+              "turnover_yi": 1.3,
+              "mkt_cap_yi": 104.2,
+              "turnover_rate": 1.25,
+              "first_time": "09:25",
+              "last_time": "09:25",
+              "open_times": 0
+            },
+            {
+              "code": "002005",
+              "name": "德豪润达",
+              "boards": 1,
+              "stats": "4/2",
+              "industry": "小家电",
+              "price": 2.18,
+              "pct": 10.1,
+              "seal_yi": 0.41,
+              "turnover_yi": 0.35,
+              "mkt_cap_yi": 38.2,
+              "turnover_rate": 0.9,
+              "first_time": "09:25",
+              "last_time": "09:25",
+              "open_times": 0
+            },
+            {
+              "code": "002104",
+              "name": "恒宝股份",
+              "boards": 1,
+              "stats": "3/2",
+              "industry": "通信设备",
+              "price": 11.1,
+              "pct": 10.01,
+              "seal_yi": 1.7,
+              "turnover_yi": 4.11,
+              "mkt_cap_yi": 67.4,
+              "turnover_rate": 6.16,
+              "first_time": "09:30",
+              "last_time": "09:30",
+              "open_times": 0
+            },
+            {
+              "code": "603221",
+              "name": "爱丽家居",
+              "boards": 1,
+              "stats": "3/2",
+              "industry": "家居用品",
+              "price": 15.51,
+              "pct": 10.0,
+              "seal_yi": 0.42,
+              "turnover_yi": 0.98,
+              "mkt_cap_yi": 37.6,
+              "turnover_rate": 2.63,
+              "first_time": "09:30",
+              "last_time": "09:30",
+              "open_times": 0
+            },
+            {
+              "code": "002584",
+              "name": "西陇科学",
+              "boards": 1,
+              "stats": "1/1",
+              "industry": "电子化学",
+              "price": 8.36,
+              "pct": 10.0,
+              "seal_yi": 0.7,
+              "turnover_yi": 9.18,
+              "mkt_cap_yi": 40.2,
+              "turnover_rate": 23.17,
+              "first_time": "09:34",
+              "last_time": "13:51",
+              "open_times": 4
+            },
+            {
+              "code": "605108",
+              "name": "同庆楼",
+              "boards": 1,
+              "stats": "1/1",
+              "industry": "酒店餐饮",
+              "price": 13.5,
+              "pct": 10.02,
+              "seal_yi": 0.14,
+              "turnover_yi": 1.22,
+              "mkt_cap_yi": 35.0,
+              "turnover_rate": 3.56,
+              "first_time": "09:34",
+              "last_time": "09:36",
+              "open_times": 1
+            },
+            {
+              "code": "003043",
+              "name": "华亚智能",
+              "boards": 1,
+              "stats": "1/1",
+              "industry": "半导体",
+              "price": 45.9,
+              "pct": 9.99,
+              "seal_yi": 0.96,
+              "turnover_yi": 3.34,
+              "mkt_cap_yi": 44.5,
+              "turnover_rate": 7.64,
+              "first_time": "09:35",
+              "last_time": "09:36",
+              "open_times": 1
+            },
+            {
+              "code": "002519",
+              "name": "银河电子",
+              "boards": 1,
+              "stats": "1/1",
+              "industry": "军工电子",
+              "price": 4.91,
+              "pct": 10.09,
+              "seal_yi": 0.49,
+              "turnover_yi": 3.74,
+              "mkt_cap_yi": 55.2,
+              "turnover_rate": 6.87,
+              "first_time": "09:35",
+              "last_time": "09:35",
+              "open_times": 0
+            },
+            {
+              "code": "002197",
+              "name": "证通电子",
+              "boards": 1,
+              "stats": "1/1",
+              "industry": "IT服务Ⅱ",
+              "price": 9.72,
+              "pct": 9.95,
+              "seal_yi": 0.17,
+              "turnover_yi": 21.96,
+              "mkt_cap_yi": 51.9,
+              "turnover_rate": 43.06,
+              "first_time": "09:38",
+              "last_time": "14:55",
+              "open_times": 8
+            },
+            {
+              "code": "603578",
+              "name": "三星新材",
+              "boards": 1,
+              "stats": "5/4",
+              "industry": "家电零部",
+              "price": 10.34,
+              "pct": 10.0,
+              "seal_yi": 0.05,
+              "turnover_yi": 2.97,
+              "mkt_cap_yi": 18.6,
+              "turnover_rate": 16.37,
+              "first_time": "09:39",
+              "last_time": "13:47",
+              "open_times": 2
+            },
+            {
+              "code": "301655",
+              "name": "绿控传动",
+              "boards": 1,
+              "stats": "1/1",
+              "industry": "汽车零部",
+              "price": 21.38,
+              "pct": 19.98,
+              "seal_yi": 0.18,
+              "turnover_yi": 3.55,
+              "mkt_cap_yi": 9.6,
+              "turnover_rate": 37.94,
+              "first_time": "09:42",
+              "last_time": "13:18",
+              "open_times": 5
+            },
+            {
+              "code": "002191",
+              "name": "劲嘉股份",
+              "boards": 1,
+              "stats": "1/1",
+              "industry": "包装印刷",
+              "price": 3.61,
+              "pct": 10.06,
+              "seal_yi": 0.17,
+              "turnover_yi": 3.15,
+              "mkt_cap_yi": 50.6,
+              "turnover_rate": 6.3,
+              "first_time": "09:42",
+              "last_time": "14:27",
+              "open_times": 2
+            },
+            {
+              "code": "002086",
+              "name": "东方海洋",
+              "boards": 1,
+              "stats": "1/1",
+              "industry": "农产品加",
+              "price": 6.92,
+              "pct": 10.02,
+              "seal_yi": 3.23,
+              "turnover_yi": 30.98,
+              "mkt_cap_yi": 109.4,
+              "turnover_rate": 28.91,
+              "first_time": "09:43",
+              "last_time": "09:48",
+              "open_times": 1
+            },
+            {
+              "code": "001296",
+              "name": "长江材料",
+              "boards": 1,
+              "stats": "1/1",
+              "industry": "非金属材",
+              "price": 19.01,
+              "pct": 10.01,
+              "seal_yi": 0.12,
+              "turnover_yi": 1.55,
+              "mkt_cap_yi": 15.4,
+              "turnover_rate": 10.2,
+              "first_time": "09:43",
+              "last_time": "10:02",
+              "open_times": 2
+            },
+            {
+              "code": "002017",
+              "name": "东信和平",
+              "boards": 1,
+              "stats": "4/2",
+              "industry": "通信设备",
+              "price": 18.98,
+              "pct": 10.03,
+              "seal_yi": 0.11,
+              "turnover_yi": 22.05,
+              "mkt_cap_yi": 110.1,
+              "turnover_rate": 20.58,
+              "first_time": "09:46",
+              "last_time": "14:35",
+              "open_times": 10
+            },
+            {
+              "code": "603307",
+              "name": "扬州金泉",
+              "boards": 1,
+              "stats": "4/2",
+              "industry": "服装家纺",
+              "price": 34.43,
+              "pct": 10.0,
+              "seal_yi": 0.23,
+              "turnover_yi": 1.34,
+              "mkt_cap_yi": 33.4,
+              "turnover_rate": 4.11,
+              "first_time": "09:48",
+              "last_time": "09:50",
+              "open_times": 1
+            },
+            {
+              "code": "002889",
+              "name": "东方嘉盛",
+              "boards": 1,
+              "stats": "1/1",
+              "industry": "物流",
+              "price": 16.41,
+              "pct": 9.99,
+              "seal_yi": 0.25,
+              "turnover_yi": 8.54,
+              "mkt_cap_yi": 41.2,
+              "turnover_rate": 21.2,
+              "first_time": "09:57",
+              "last_time": "14:45",
+              "open_times": 5
+            },
+            {
+              "code": "603880",
+              "name": "南卫股份",
+              "boards": 1,
+              "stats": "1/1",
+              "industry": "医疗器械",
+              "price": 9.47,
+              "pct": 9.99,
+              "seal_yi": 0.07,
+              "turnover_yi": 2.06,
+              "mkt_cap_yi": 27.4,
+              "turnover_rate": 7.63,
+              "first_time": "10:04",
+              "last_time": "13:02",
+              "open_times": 3
+            },
+            {
+              "code": "600467",
+              "name": "好当家",
+              "boards": 1,
+              "stats": "1/1",
+              "industry": "渔业",
+              "price": 3.38,
+              "pct": 10.1,
+              "seal_yi": 1.13,
+              "turnover_yi": 9.15,
+              "mkt_cap_yi": 49.4,
+              "turnover_rate": 19.11,
+              "first_time": "10:21",
+              "last_time": "10:21",
+              "open_times": 0
+            },
+            {
+              "code": "603122",
+              "name": "合富中国",
+              "boards": 1,
+              "stats": "1/1",
+              "industry": "医药商业",
+              "price": 10.96,
+              "pct": 10.04,
+              "seal_yi": 0.62,
+              "turnover_yi": 5.31,
+              "mkt_cap_yi": 43.6,
+              "turnover_rate": 12.79,
+              "first_time": "11:01",
+              "last_time": "13:16",
+              "open_times": 1
+            },
+            {
+              "code": "001278",
+              "name": "一彬科技",
+              "boards": 1,
+              "stats": "1/1",
+              "industry": "汽车零部",
+              "price": 14.85,
+              "pct": 10.0,
+              "seal_yi": 0.31,
+              "turnover_yi": 0.7,
+              "mkt_cap_yi": 12.7,
+              "turnover_rate": 5.72,
+              "first_time": "13:00",
+              "last_time": "13:00",
+              "open_times": 0
+            },
+            {
+              "code": "003012",
+              "name": "东鹏控股",
+              "boards": 1,
+              "stats": "1/1",
+              "industry": "家居用品",
+              "price": 4.71,
+              "pct": 10.05,
+              "seal_yi": 0.1,
+              "turnover_yi": 1.76,
+              "mkt_cap_yi": 53.4,
+              "turnover_rate": 3.39,
+              "first_time": "13:06",
+              "last_time": "14:09",
+              "open_times": 8
+            },
+            {
+              "code": "002242",
+              "name": "九阳股份",
+              "boards": 1,
+              "stats": "1/1",
+              "industry": "小家电",
+              "price": 37.03,
+              "pct": 10.01,
+              "seal_yi": 2.03,
+              "turnover_yi": 50.32,
+              "mkt_cap_yi": 282.1,
+              "turnover_rate": 18.64,
+              "first_time": "13:22",
+              "last_time": "14:31",
+              "open_times": 4
+            },
+            {
+              "code": "603335",
+              "name": "迪生力",
+              "boards": 1,
+              "stats": "1/1",
+              "industry": "汽车零部",
+              "price": 5.92,
+              "pct": 10.04,
+              "seal_yi": 0.47,
+              "turnover_yi": 2.24,
+              "mkt_cap_yi": 25.3,
+              "turnover_rate": 9.14,
+              "first_time": "14:07",
+              "last_time": "14:07",
+              "open_times": 0
+            },
+            {
+              "code": "003039",
+              "name": "顺控发展",
+              "boards": 1,
+              "stats": "1/1",
+              "industry": "环境治理",
+              "price": 13.77,
+              "pct": 9.98,
+              "seal_yi": 0.66,
+              "turnover_yi": 3.02,
+              "mkt_cap_yi": 85.0,
+              "turnover_rate": 3.73,
+              "first_time": "14:30",
+              "last_time": "14:30",
+              "open_times": 0
+            },
+            {
+              "code": "002696",
+              "name": "百洋股份",
+              "boards": 1,
+              "stats": "4/2",
+              "industry": "饲料",
+              "price": 8.35,
+              "pct": 10.01,
+              "seal_yi": 0.1,
+              "turnover_yi": 9.42,
+              "mkt_cap_yi": 27.9,
+              "turnover_rate": 35.75,
+              "first_time": "14:30",
+              "last_time": "14:49",
+              "open_times": 2
+            },
+            {
+              "code": "300056",
+              "name": "中创环保",
+              "boards": 1,
+              "stats": "4/2",
+              "industry": "环保设备",
+              "price": 11.72,
+              "pct": 19.96,
+              "seal_yi": 0.26,
+              "turnover_yi": 8.53,
+              "mkt_cap_yi": 45.1,
+              "turnover_rate": 20.0,
+              "first_time": "14:40",
+              "last_time": "14:49",
+              "open_times": 1
+            }
+          ]
+        }
+      ]
     }
   },
-  "limit_up_latest_date": "2026-12-22",
+  "limit_up_latest_date": "2026-12-23",
   "emotion": {
-    "date": "2026-12-22",
-    "score": 38,
+    "date": "2026-12-23",
+    "score": 36,
     "stage": "退潮防守",
     "tone": "emerald",
     "advice": "炸板或跌停偏多，收缩仓位、回避中高位杂毛，等待新周期",
     "promotion_rates": [
       {
         "label": "1进2",
-        "numer": 10,
-        "denom": 77,
-        "rate": 13.0
-      },
-      {
-        "label": "2进3",
-        "numer": 1,
-        "denom": 3,
-        "rate": 33.3
-      },
-      {
-        "label": "3进4",
-        "numer": 1,
-        "denom": 5,
+        "numer": 4,
+        "denom": 20,
         "rate": 20.0
       },
       {
-        "label": "4进5+",
+        "label": "2进3",
+        "numer": 0,
+        "denom": 10,
+        "rate": 0.0
+      },
+      {
+        "label": "3进4",
         "numer": 0,
         "denom": 1,
         "rate": 0.0
+      },
+      {
+        "label": "4进5+",
+        "numer": 1,
+        "denom": 1,
+        "rate": 100.0
       }
     ]
   },
   "strongest_themes": [
     {
       "name": "汽车零部",
-      "score": 52,
+      "score": 40,
       "stage": "强势发酵",
-      "zt_count": 6,
+      "zt_count": 4,
       "lianban_count": 1,
       "max_boards": 2,
-      "leader": "埃泰克",
-      "net_today": 0.0,
-      "pct_today": 0.3,
+      "leader": "广东鸿图",
+      "net_today": -31.38,
+      "pct_today": -2.45,
       "net_5d": 9.91,
-      "pct_5d": 1.28,
-      "reason": "涨停6家(最高2板) · 5日持续吸金+9.9亿"
+      "pct_5d": -1.07,
+      "reason": "涨停4家(最高2板) · 当日资金分歧-31.4亿 · 5日持续吸金+9.9亿"
     },
     {
-      "name": "农化制品",
-      "score": 38,
-      "stage": "梯队活跃",
+      "name": "家居用品",
+      "score": 29,
+      "stage": "首日启动",
       "zt_count": 3,
-      "lianban_count": 2,
+      "lianban_count": 1,
       "max_boards": 2,
-      "leader": "红太阳",
-      "net_today": 0.0,
-      "pct_today": -0.0,
-      "net_5d": -5.17,
-      "pct_5d": 0.46,
+      "leader": "蒙娜丽莎",
+      "net_today": -2.91,
+      "pct_today": -0.99,
+      "net_5d": -1.59,
+      "pct_5d": -1.86,
       "reason": "涨停3家(最高2板)"
     },
     {
-      "name": "休闲食品",
-      "score": 27,
+      "name": "通信设备",
+      "score": 23,
       "stage": "首日启动",
       "zt_count": 2,
-      "lianban_count": 1,
-      "max_boards": 2,
-      "leader": "来伊份",
-      "net_today": 0.0,
-      "pct_today": 0.0,
-      "net_5d": 0.0,
-      "pct_5d": 0.0,
-      "reason": "涨停2家(最高2板)"
+      "lianban_count": 0,
+      "max_boards": 1,
+      "leader": "恒宝股份",
+      "net_today": -73.79,
+      "pct_today": -3.77,
+      "net_5d": 69.14,
+      "pct_5d": -5.0,
+      "reason": "涨停2家 · 当日资金分歧-73.8亿 · 5日持续吸金+69.1亿"
     },
     {
       "name": "房地产开",
-      "score": 26,
+      "score": 22,
       "stage": "梯队活跃",
       "zt_count": 1,
       "lianban_count": 1,
-      "max_boards": 4,
+      "max_boards": 5,
       "leader": "粤宏远Ａ",
-      "net_today": 0.0,
-      "pct_today": 0.0,
-      "net_5d": -8.23,
-      "pct_5d": -4.69,
-      "reason": "涨停1家(最高4板)"
+      "net_today": -8.71,
+      "pct_today": -3.17,
+      "net_5d": -9.16,
+      "pct_5d": -6.77,
+      "reason": "涨停1家(最高5板) · 当日资金分歧-8.7亿"
     },
     {
-      "name": "旅游及景",
-      "score": 24,
-      "stage": "梯队活跃",
-      "zt_count": 1,
-      "lianban_count": 1,
-      "max_boards": 3,
-      "leader": "凯撒旅业",
-      "net_today": 0.0,
-      "pct_today": 0.0,
-      "net_5d": 0.0,
-      "pct_5d": 0.0,
-      "reason": "涨停1家(最高3板)"
-    },
-    {
-      "name": "燃气Ⅱ",
+      "name": "调味发酵",
       "score": 20,
       "stage": "梯队活跃",
       "zt_count": 1,
       "lianban_count": 1,
       "max_boards": 2,
-      "leader": "新疆火炬",
+      "leader": "安记食品",
       "net_today": 0.0,
-      "pct_today": 0.1,
+      "pct_today": 0.0,
       "net_5d": 0.0,
       "pct_5d": 0.0,
       "reason": "涨停1家(最高2板)"
+    },
+    {
+      "name": "银行",
+      "score": 20,
+      "stage": "资金异动",
+      "zt_count": 0,
+      "lianban_count": 0,
+      "max_boards": 0,
+      "leader": "长沙银行",
+      "net_today": 48.45,
+      "pct_today": 1.18,
+      "net_5d": -12.63,
+      "pct_5d": 0.92,
+      "reason": "当日净流入+48.5亿"
     }
   ],
   "future_radar": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "stealth_inflow": [
       {
         "name": "IT服务",
         "net_5d": 32.44,
-        "pct_5d": -1.01,
-        "net_today": 0.0,
-        "pct_today": 0.0,
-        "leader": "--",
-        "signal": "5日净流入 +32.44亿，但5日仅涨 -1.01%，资金先于价格潜伏"
+        "pct_5d": -2.83,
+        "net_today": -24.46,
+        "pct_today": -2.97,
+        "leader": "证通电子",
+        "signal": "5日净流入 +32.44亿，但5日仅涨 -2.83%，资金先于价格潜伏"
       },
       {
         "name": "消费电子",
         "net_5d": 27.9,
-        "pct_5d": 1.23,
-        "net_today": 0.0,
-        "pct_today": 0.0,
-        "leader": "--",
-        "signal": "5日净流入 +27.90亿，但5日仅涨 +1.23%，资金先于价格潜伏"
+        "pct_5d": -1.89,
+        "net_today": -20.57,
+        "pct_today": -3.69,
+        "leader": "ST联光",
+        "signal": "5日净流入 +27.90亿，但5日仅涨 -1.89%，资金先于价格潜伏"
       },
       {
         "name": "自动化设备",
         "net_5d": 21.53,
-        "pct_5d": 0.1,
-        "net_today": 0.0,
-        "pct_today": 0.03,
-        "leader": "瑞晟智能",
-        "signal": "5日净流入 +21.53亿，但5日仅涨 +0.10%，资金先于价格潜伏"
+        "pct_5d": -3.4,
+        "net_today": -17.85,
+        "pct_today": -3.45,
+        "leader": "弘讯科技",
+        "signal": "5日净流入 +21.53亿，但5日仅涨 -3.40%，资金先于价格潜伏"
       },
       {
         "name": "白色家电",
         "net_5d": 11.91,
-        "pct_5d": -1.26,
-        "net_today": 0.0,
-        "pct_today": 0.22,
-        "leader": "奇精机械",
-        "signal": "5日净流入 +11.91亿，但5日仅涨 -1.26%，资金先于价格潜伏"
+        "pct_5d": -2.55,
+        "net_today": 3.01,
+        "pct_today": -1.26,
+        "leader": "三星新材",
+        "signal": "5日净流入 +11.91亿，但5日仅涨 -2.55%，资金先于价格潜伏"
       },
       {
         "name": "汽车零部件",
         "net_5d": 9.91,
-        "pct_5d": 1.28,
-        "net_today": 0.0,
-        "pct_today": 0.3,
-        "leader": "远东传动",
-        "signal": "5日净流入 +9.91亿，但5日仅涨 +1.28%，资金先于价格潜伏"
+        "pct_5d": -1.07,
+        "net_today": -31.38,
+        "pct_today": -2.45,
+        "leader": "绿控传动",
+        "signal": "5日净流入 +9.91亿，但5日仅涨 -1.07%，资金先于价格潜伏"
       },
       {
         "name": "通用设备",
         "net_5d": 9.15,
-        "pct_5d": 0.85,
-        "net_today": 0.0,
-        "pct_today": 0.0,
-        "leader": "--",
-        "signal": "5日净流入 +9.15亿，但5日仅涨 +0.85%，资金先于价格潜伏"
+        "pct_5d": -2.0,
+        "net_today": -27.33,
+        "pct_today": -3.09,
+        "leader": "铭利达",
+        "signal": "5日净流入 +9.15亿，但5日仅涨 -2.00%，资金先于价格潜伏"
       }
     ],
-    "divergence_buy": [],
-    "new_sprout": [
+    "divergence_buy": [
       {
-        "name": "休闲食品",
-        "zt_today": 2,
-        "zt_prev": 1,
-        "net_today": 0.0,
-        "pct_today": 0.0,
-        "leader": "来伊份",
-        "signal": "昨日涨停 1 家 → 今日突增至 2 家（领涨 来伊份），新题材试盘异动"
+        "name": "贵金属",
+        "net_today": 4.16,
+        "pct_today": -1.09,
+        "net_5d": -4.54,
+        "pct_5d": -4.54,
+        "leader": "招金黄金",
+        "signal": "指数 -1.09% 震荡洗盘，主力逆势吸筹 +4.16亿"
       },
       {
-        "name": "调味发酵",
+        "name": "白酒",
+        "net_today": 3.64,
+        "pct_today": -1.86,
+        "net_5d": -9.67,
+        "pct_5d": -1.98,
+        "leader": "泸州老窖",
+        "signal": "指数 -1.86% 震荡洗盘，主力逆势吸筹 +3.64亿"
+      },
+      {
+        "name": "电子化学品",
+        "net_today": 3.28,
+        "pct_today": -2.34,
+        "net_5d": 4.11,
+        "pct_5d": -6.57,
+        "leader": "优邦科技",
+        "signal": "指数 -2.34% 震荡洗盘，主力逆势吸筹 +3.28亿"
+      },
+      {
+        "name": "白色家电",
+        "net_today": 3.01,
+        "pct_today": -1.26,
+        "net_5d": 11.91,
+        "pct_5d": -2.55,
+        "leader": "三星新材",
+        "signal": "指数 -1.26% 震荡洗盘，主力逆势吸筹 +3.01亿"
+      },
+      {
+        "name": "工程机械",
+        "net_today": 2.94,
+        "pct_today": -0.92,
+        "net_5d": 2.08,
+        "pct_5d": -1.74,
+        "leader": "五新智能",
+        "signal": "指数 -0.92% 震荡洗盘，主力逆势吸筹 +2.94亿"
+      },
+      {
+        "name": "养殖业",
+        "net_today": 2.59,
+        "pct_today": -1.23,
+        "net_5d": -5.03,
+        "pct_5d": -4.62,
+        "leader": "好当家",
+        "signal": "指数 -1.23% 震荡洗盘，主力逆势吸筹 +2.59亿"
+      }
+    ],
+    "new_sprout": [
+      {
+        "name": "家居用品",
+        "zt_today": 3,
+        "zt_prev": 1,
+        "net_today": -2.91,
+        "pct_today": -0.99,
+        "leader": "蒙娜丽莎",
+        "signal": "昨日涨停 1 家 → 今日突增至 3 家（领涨 蒙娜丽莎），新题材试盘异动"
+      },
+      {
+        "name": "小家电",
         "zt_today": 2,
         "zt_prev": 0,
-        "net_today": 0.0,
-        "pct_today": 0.0,
-        "leader": "安记食品",
-        "signal": "昨日涨停 0 家 → 今日突增至 2 家（领涨 安记食品），新题材试盘异动"
+        "net_today": 1.78,
+        "pct_today": -2.0,
+        "leader": "九阳股份",
+        "signal": "昨日涨停 0 家 → 今日突增至 2 家（领涨 九阳股份），新题材试盘异动"
+      },
+      {
+        "name": "包装印刷",
+        "zt_today": 2,
+        "zt_prev": 0,
+        "net_today": -2.78,
+        "pct_today": -1.41,
+        "leader": "嘉美包装",
+        "signal": "昨日涨停 0 家 → 今日突增至 2 家（领涨 嘉美包装），新题材试盘异动"
+      },
+      {
+        "name": "通信设备",
+        "zt_today": 2,
+        "zt_prev": 0,
+        "net_today": -73.79,
+        "pct_today": -3.77,
+        "leader": "恒宝股份",
+        "signal": "昨日涨停 0 家 → 今日突增至 2 家（领涨 恒宝股份），新题材试盘异动"
       }
     ]
   }
