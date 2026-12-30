@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 09:13:57 CST",
+  "updated_at": "2026-12-30 09:13:58 CST",
   "proxy_note": "宽基指数ETF每日净申购额代理口径（亿元）+ 上证指数收盘与涨跌幅",
   "daily": [
     {
@@ -296,6 +296,14 @@
       "ssec": 3557.74,
       "pct": -0.72,
       "note": "GitHub Actions 自动更新（核心 8 只宽基ETF口径）：当日净流入 90.98 亿元。",
+      "url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/"
+    },
+    {
+      "date": "2026-12-29",
+      "flow": -2.49,
+      "ssec": 3562.5,
+      "pct": 0.25,
+      "note": "GitHub Actions 自动更新（核心 8 只宽基ETF口径）：当日净流出 2.49 亿元。",
       "url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/"
     }
   ]
