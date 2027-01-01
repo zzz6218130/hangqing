@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 20:21:02 CST",
+  "updated_at": "2027-01-01 09:20:25 CST",
   "latest_trade_date": "2026-12-31",
   "ssec": {
     "date": "2026-12-31",
@@ -8,112 +8,112 @@
   },
   "etf_breakdown": {
     "latest_daily": {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "count": 8,
-      "total_flow": 17.91,
+      "total_flow": 157.18,
       "items": [
-        {
-          "code": "510050",
-          "name": "华夏上证50ETF",
-          "flow": 6.06,
-          "price": 2.876,
-          "delta_shares_wan": 21060.0
-        },
         {
           "code": "510300",
           "name": "华泰柏瑞沪深300ETF",
-          "flow": 3.67,
-          "price": 4.032,
-          "delta_shares_wan": 9090.0
-        },
-        {
-          "code": "588000",
-          "name": "华夏科创50ETF",
-          "flow": 3.64,
-          "price": 1.29,
-          "delta_shares_wan": 28200.0
-        },
-        {
-          "code": "560010",
-          "name": "广发中证1000ETF",
-          "flow": 2.76,
-          "price": 2.462,
-          "delta_shares_wan": 11200.0
-        },
-        {
-          "code": "510500",
-          "name": "南方中证500ETF",
-          "flow": 1.2,
-          "price": 6.36,
-          "delta_shares_wan": 1880.0
-        },
-        {
-          "code": "510310",
-          "name": "易方达沪深300ETF",
-          "flow": 0.71,
-          "price": 3.917,
-          "delta_shares_wan": 1800.0
-        },
-        {
-          "code": "510330",
-          "name": "华夏沪深300ETF",
-          "flow": 0.23,
-          "price": 4.202,
-          "delta_shares_wan": 540.0
+          "flow": 146.78,
+          "price": 4.067,
+          "delta_shares_wan": 360900.0
         },
         {
           "code": "512100",
           "name": "南方中证1000ETF",
-          "flow": -0.34,
-          "price": 2.401,
-          "delta_shares_wan": -1400.0
+          "flow": 8.09,
+          "price": 2.452,
+          "delta_shares_wan": 33000.0
+        },
+        {
+          "code": "510500",
+          "name": "南方中证500ETF",
+          "flow": 7.06,
+          "price": 6.491,
+          "delta_shares_wan": 10880.0
+        },
+        {
+          "code": "510050",
+          "name": "华夏上证50ETF",
+          "flow": 3.1,
+          "price": 2.893,
+          "delta_shares_wan": 10710.0
+        },
+        {
+          "code": "560010",
+          "name": "广发中证1000ETF",
+          "flow": 2.66,
+          "price": 2.512,
+          "delta_shares_wan": 10600.0
+        },
+        {
+          "code": "510310",
+          "name": "易方达沪深300ETF",
+          "flow": 1.63,
+          "price": 3.949,
+          "delta_shares_wan": 4140.0
+        },
+        {
+          "code": "510330",
+          "name": "华夏沪深300ETF",
+          "flow": -2.59,
+          "price": 4.236,
+          "delta_shares_wan": -6120.0
+        },
+        {
+          "code": "588000",
+          "name": "华夏科创50ETF",
+          "flow": -9.56,
+          "price": 1.311,
+          "delta_shares_wan": -72900.0
         }
       ]
     },
     "rolling_5d": {
-      "start_date": "2026-12-23",
-      "end_date": "2026-12-30",
+      "start_date": "2026-12-24",
+      "end_date": "2026-12-31",
       "days": 5,
       "items": [
         {
-          "code": "510310",
-          "name": "易方达沪深300ETF",
-          "flow": 161.59
-        },
-        {
           "code": "510300",
           "name": "华泰柏瑞沪深300ETF",
-          "flow": 158.26
+          "flow": 193.65
         },
         {
           "code": "510330",
           "name": "华夏沪深300ETF",
-          "flow": 71.76
-        },
-        {
-          "code": "510050",
-          "name": "华夏上证50ETF",
-          "flow": 44.68
+          "flow": 69.5
         },
         {
           "code": "560010",
           "name": "广发中证1000ETF",
-          "flow": 11.04
+          "flow": 20.51
         },
         {
-          "code": "588000",
-          "name": "华夏科创50ETF",
-          "flow": 7.68
+          "code": "510310",
+          "name": "易方达沪深300ETF",
+          "flow": 19.05
         },
         {
-          "code": "512100",
-          "name": "南方中证1000ETF",
-          "flow": -44.8
+          "code": "510050",
+          "name": "华夏上证50ETF",
+          "flow": 12.53
         },
         {
           "code": "510500",
           "name": "南方中证500ETF",
-          "flow": -47.02
+          "flow": -1.08
+        },
+        {
+          "code": "512100",
+          "name": "南方中证1000ETF",
+          "flow": -3.71
+        },
+        {
+          "code": "588000",
+          "name": "华夏科创50ETF",
+          "flow": -6.06
         }
       ]
     }
@@ -574,12 +574,254 @@
       ]
     },
     "concept_today": {
-      "total_count": 0,
-      "in_count": 0,
-      "out_count": 0,
-      "total_net": 0,
-      "top_in": [],
-      "top_out": []
+      "total_count": 387,
+      "in_count": 371,
+      "out_count": 16,
+      "total_net": 12065.85,
+      "top_in": [
+        {
+          "name": "融资融券",
+          "pct": 2.08,
+          "net": 469.52,
+          "inflow": 3877.93,
+          "outflow": 3408.41,
+          "count": 3902,
+          "leader": "宇隆科技",
+          "leader_pct": 330.57
+        },
+        {
+          "name": "深股通",
+          "pct": 2.17,
+          "net": 292.42,
+          "inflow": 2055.61,
+          "outflow": 1763.2,
+          "count": 1806,
+          "leader": "迪普科技",
+          "leader_pct": 20.01
+        },
+        {
+          "name": "人工智能",
+          "pct": 3.44,
+          "net": 243.83,
+          "inflow": 1286.12,
+          "outflow": 1042.29,
+          "count": 1090,
+          "leader": "众诚科技",
+          "leader_pct": 29.97
+        },
+        {
+          "name": "机器人概念",
+          "pct": 2.58,
+          "net": 227.45,
+          "inflow": 1269.32,
+          "outflow": 1041.87,
+          "count": 1252,
+          "leader": "众诚科技",
+          "leader_pct": 29.97
+        },
+        {
+          "name": "华为概念",
+          "pct": 3.34,
+          "net": 222.05,
+          "inflow": 1215.09,
+          "outflow": 993.04,
+          "count": 1009,
+          "leader": "众诚科技",
+          "leader_pct": 29.97
+        },
+        {
+          "name": "DeepSeek概念",
+          "pct": 3.81,
+          "net": 204.65,
+          "inflow": 1006.65,
+          "outflow": 802.01,
+          "count": 771,
+          "leader": "众诚科技",
+          "leader_pct": 29.97
+        },
+        {
+          "name": "沪股通",
+          "pct": 1.82,
+          "net": 186.17,
+          "inflow": 1818.3,
+          "outflow": 1632.13,
+          "count": 1615,
+          "leader": "奇安信",
+          "leader_pct": 20.0
+        },
+        {
+          "name": "AI智能体",
+          "pct": 4.71,
+          "net": 182.99,
+          "inflow": 750.07,
+          "outflow": 567.08,
+          "count": 478,
+          "leader": "众诚科技",
+          "leader_pct": 29.97
+        },
+        {
+          "name": "AI应用",
+          "pct": 4.37,
+          "net": 156.05,
+          "inflow": 756.47,
+          "outflow": 600.43,
+          "count": 558,
+          "leader": "众诚科技",
+          "leader_pct": 29.97
+        },
+        {
+          "name": "国企改革",
+          "pct": 1.57,
+          "net": 152.93,
+          "inflow": 1260.3,
+          "outflow": 1107.37,
+          "count": 2938,
+          "leader": "锐捷网络",
+          "leader_pct": 14.9
+        },
+        {
+          "name": "芯片概念",
+          "pct": 2.52,
+          "net": 151.38,
+          "inflow": 1397.44,
+          "outflow": 1246.06,
+          "count": 950,
+          "leader": "众诚科技",
+          "leader_pct": 29.97
+        },
+        {
+          "name": "数据中心(AIDC)",
+          "pct": 2.95,
+          "net": 146.75,
+          "inflow": 1058.51,
+          "outflow": 911.76,
+          "count": 672,
+          "leader": "众诚科技",
+          "leader_pct": 29.97
+        }
+      ],
+      "top_out": [
+        {
+          "name": "证金持股",
+          "pct": 0.1,
+          "net": -6.75,
+          "inflow": 133.84,
+          "outflow": 140.59,
+          "count": 33,
+          "leader": "人民网",
+          "leader_pct": 5.76
+        },
+        {
+          "name": "有机硅概念",
+          "pct": 1.33,
+          "net": -2.63,
+          "inflow": 18.6,
+          "outflow": 21.23,
+          "count": 58,
+          "leader": "宏柏新材",
+          "leader_pct": 5.01
+        },
+        {
+          "name": "物业管理",
+          "pct": 0.58,
+          "net": -2.57,
+          "inflow": 85.55,
+          "outflow": 88.12,
+          "count": 182,
+          "leader": "粤宏远A",
+          "leader_pct": 9.99
+        },
+        {
+          "name": "两轮车",
+          "pct": 1.4,
+          "net": -1.9,
+          "inflow": 79.65,
+          "outflow": 81.55,
+          "count": 83,
+          "leader": "深中华A",
+          "leader_pct": 10.04
+        },
+        {
+          "name": "深圳国企改革",
+          "pct": 2.06,
+          "net": -1.34,
+          "inflow": 8.29,
+          "outflow": 9.64,
+          "count": 58,
+          "leader": "*ST英飞",
+          "leader_pct": 10.09
+        },
+        {
+          "name": "中韩自贸区",
+          "pct": 0.52,
+          "net": -0.83,
+          "inflow": 13.46,
+          "outflow": 14.29,
+          "count": 17,
+          "leader": "江丰电子",
+          "leader_pct": 5.16
+        },
+        {
+          "name": "垃圾分类",
+          "pct": 1.28,
+          "net": -0.65,
+          "inflow": 26.89,
+          "outflow": 27.54,
+          "count": 98,
+          "leader": "证通电子",
+          "leader_pct": 10.06
+        },
+        {
+          "name": "ST板块",
+          "pct": -0.02,
+          "net": -0.58,
+          "inflow": 24.86,
+          "outflow": 25.44,
+          "count": 195,
+          "leader": "ST信安",
+          "leader_pct": 19.32
+        },
+        {
+          "name": "预制菜",
+          "pct": 0.36,
+          "net": -0.41,
+          "inflow": 41.11,
+          "outflow": 41.51,
+          "count": 100,
+          "leader": "天地在线",
+          "leader_pct": 3.66
+        },
+        {
+          "name": "芬太尼",
+          "pct": 0.42,
+          "net": -0.4,
+          "inflow": 2.75,
+          "outflow": 3.15,
+          "count": 8,
+          "leader": "万孚生物",
+          "leader_pct": 2.9
+        },
+        {
+          "name": "供销社",
+          "pct": 1.43,
+          "net": -0.32,
+          "inflow": 5.46,
+          "outflow": 5.78,
+          "count": 15,
+          "leader": "中农联合",
+          "leader_pct": 4.64
+        },
+        {
+          "name": "大豆",
+          "pct": 1.43,
+          "net": -0.32,
+          "inflow": 3.72,
+          "outflow": 4.04,
+          "count": 15,
+          "leader": "中粮科工",
+          "leader_pct": 3.49
+        }
+      ]
     }
   },
   "limit_up_history": {
